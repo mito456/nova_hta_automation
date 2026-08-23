@@ -1,0 +1,488 @@
+{
+  "timestamp": "2026-08-21T18:13:30.835573+00:00",
+  "model": "gemini-3.6-flash",
+  "fallback_model": "gemini-3.5-flash",
+  "documents_sampled": 7,
+  "documents_verified": 7,
+  "total_fields_compared": 42,
+  "fields_agreed": 24,
+  "agreement_rate": 57.1,
+  "field_level_agreement": {
+    "lifecycle_stage": {
+      "agreed": 2,
+      "total": 7,
+      "rate": 28.6
+    },
+    "document_type": {
+      "agreed": 4,
+      "total": 7,
+      "rate": 57.1
+    },
+    "document_role": {
+      "agreed": 5,
+      "total": 7,
+      "rate": 71.4
+    },
+    "version_status": {
+      "agreed": 3,
+      "total": 7,
+      "rate": 42.9
+    },
+    "confidentiality": {
+      "agreed": 5,
+      "total": 7,
+      "rate": 71.4
+    },
+    "relevance": {
+      "agreed": 5,
+      "total": 7,
+      "rate": 71.4
+    },
+    "appraisal_id": {
+      "agreed": 4,
+      "total": 7,
+      "rate": 57.1
+    },
+    "asset_name": {
+      "agreed": 6,
+      "total": 7,
+      "rate": 85.7
+    }
+  },
+  "results": [
+    {
+      "label": "TA664_published_final",
+      "doc_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "TA664",
+        "asset_name": "Liraglutide"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "TA664",
+        "asset_name": "Liraglutide"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "published",
+          "gemini": "published",
+          "match": true
+        },
+        "document_type": {
+          "rule": "final_guidance",
+          "gemini": "final_guidance",
+          "match": true
+        },
+        "document_role": {
+          "rule": "primary_decision",
+          "gemini": "primary_decision",
+          "match": true
+        },
+        "version_status": {
+          "rule": "final",
+          "gemini": "final",
+          "match": true
+        },
+        "confidentiality": {
+          "rule": "public",
+          "gemini": "public",
+          "match": true
+        },
+        "relevance": {
+          "rule": "high",
+          "gemini": "high",
+          "match": true
+        }
+      },
+      "field_agreement": "6/6",
+      "appraisal_id_match": true,
+      "asset_name_match": true,
+      "gemini_reasoning": "The document is a published Technology Appraisal Guidance (TA664) for Liraglutide dated 9 December 2020, containing final recommendations and committee discussion details.",
+      "elapsed_seconds": 20.7
+    },
+    {
+      "label": "TA875_published_final",
+      "doc_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "TA875",
+        "asset_name": "Semaglutide"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "TA875",
+        "asset_name": "Semaglutide"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "published",
+          "gemini": "published",
+          "match": true
+        },
+        "document_type": {
+          "rule": "final_guidance",
+          "gemini": "final_guidance",
+          "match": true
+        },
+        "document_role": {
+          "rule": "primary_decision",
+          "gemini": "primary_decision",
+          "match": true
+        },
+        "version_status": {
+          "rule": "final",
+          "gemini": "final",
+          "match": true
+        },
+        "confidentiality": {
+          "rule": "public",
+          "gemini": "public",
+          "match": true
+        },
+        "relevance": {
+          "rule": "high",
+          "gemini": "high",
+          "match": true
+        }
+      },
+      "field_agreement": "6/6",
+      "appraisal_id_match": true,
+      "asset_name_match": true,
+      "gemini_reasoning": "The document is a published Technology Appraisal Guidance (TA875) for Semaglutide, outlining official NICE recommendations and committee discussions.",
+      "elapsed_seconds": 7.3
+    },
+    {
+      "label": "TA664_draft_conflict",
+      "doc_id": "e95f38900b538cf7a35b6e471394df2e0cbd0e487d20d397a8e96ff955a94cb9",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "published",
+        "document_type": "draft_guidance",
+        "document_role": "primary_decision",
+        "version_status": "historical",
+        "confidentiality": "public",
+        "relevance": "medium",
+        "appraisal_id": "TA664",
+        "asset_name": "Liraglutide"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "in_development",
+        "document_type": "committee_papers",
+        "document_role": "supporting_evidence",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": null,
+        "asset_name": "Liraglutide"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "published",
+          "gemini": "in_development",
+          "match": false
+        },
+        "document_type": {
+          "rule": "draft_guidance",
+          "gemini": "committee_papers",
+          "match": false
+        },
+        "document_role": {
+          "rule": "primary_decision",
+          "gemini": "supporting_evidence",
+          "match": false
+        },
+        "version_status": {
+          "rule": "historical",
+          "gemini": "final",
+          "match": false
+        },
+        "confidentiality": {
+          "rule": "public",
+          "gemini": "public",
+          "match": true
+        },
+        "relevance": {
+          "rule": "medium",
+          "gemini": "high",
+          "match": false
+        }
+      },
+      "field_agreement": "1/6",
+      "appraisal_id_match": false,
+      "asset_name_match": true,
+      "gemini_reasoning": "The document is a Lead Team presentation slide deck from December 2019 for the committee meeting on 'Liraglutide for managing overweight and obesity'. It outlines key clinical issues and trial considerations for evaluation.",
+      "elapsed_seconds": 8.3
+    },
+    {
+      "label": "ID6516_indev_projinfo",
+      "doc_id": "672c6a371aae74d2ed040be55af9acaebe340d85c1bfe692ecb6698fa5500134",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "in_development",
+        "document_type": "project_information",
+        "document_role": "background",
+        "version_status": "draft",
+        "confidentiality": "non_confidential",
+        "relevance": "medium",
+        "appraisal_id": "ID6516",
+        "asset_name": "Orforglipron"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "topic_prioritisation",
+        "document_type": "evidence_review",
+        "document_role": "background",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": null,
+        "asset_name": "Orforglipron"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "in_development",
+          "gemini": "topic_prioritisation",
+          "match": false
+        },
+        "document_type": {
+          "rule": "project_information",
+          "gemini": "evidence_review",
+          "match": false
+        },
+        "document_role": {
+          "rule": "background",
+          "gemini": "background",
+          "match": true
+        },
+        "version_status": {
+          "rule": "draft",
+          "gemini": "final",
+          "match": false
+        },
+        "confidentiality": {
+          "rule": "non_confidential",
+          "gemini": "public",
+          "match": false
+        },
+        "relevance": {
+          "rule": "medium",
+          "gemini": "high",
+          "match": false
+        }
+      },
+      "field_agreement": "1/6",
+      "appraisal_id_match": false,
+      "asset_name_match": true,
+      "gemini_reasoning": "This is an NIHR Innovation Observatory briefing paper on Orforglipron for obesity/overweight in Phase III development, providing early horizon scanning background evidence for topic identification and prioritisation.",
+      "elapsed_seconds": 12.6
+    },
+    {
+      "label": "ID6706_awaiting",
+      "doc_id": "b08beb7fd6b185d41aae3ba345157745626219ca2588971b0324452b5d630b89",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "awaiting_development",
+        "document_type": "company_submission",
+        "document_role": "primary_evidence",
+        "version_status": "draft",
+        "confidentiality": "non_confidential",
+        "relevance": "high",
+        "appraisal_id": "ID6706",
+        "asset_name": "Orforglipron sleep apnoea"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "topic_prioritisation",
+        "document_type": "evidence_review",
+        "document_role": "background",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": null,
+        "asset_name": "Orforglipron"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "awaiting_development",
+          "gemini": "topic_prioritisation",
+          "match": false
+        },
+        "document_type": {
+          "rule": "company_submission",
+          "gemini": "evidence_review",
+          "match": false
+        },
+        "document_role": {
+          "rule": "primary_evidence",
+          "gemini": "background",
+          "match": false
+        },
+        "version_status": {
+          "rule": "draft",
+          "gemini": "final",
+          "match": false
+        },
+        "confidentiality": {
+          "rule": "non_confidential",
+          "gemini": "public",
+          "match": false
+        },
+        "relevance": {
+          "rule": "high",
+          "gemini": "high",
+          "match": true
+        }
+      },
+      "field_agreement": "1/6",
+      "appraisal_id_match": false,
+      "asset_name_match": false,
+      "gemini_reasoning": "This is a horizon scanning briefing document produced by the NIHR Innovation Observatory to support early topic identification and prioritisation for Orforglipron in treating obstructive sleep apnoea.",
+      "elapsed_seconds": 67.6
+    },
+    {
+      "label": "HTG293_htg_final",
+      "doc_id": "195bc309e75711e4878716b6ef9ff02602e6c46b7c45ea5c18865a20cb636f72",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "health_technology_guidance",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "HTG293",
+        "asset_name": "Laparoscopic gastric plication"
+      },
+      "gemini_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": "HTG293",
+        "asset_name": "Laparoscopic gastric plication"
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "health_technology_guidance",
+          "gemini": "published",
+          "match": false
+        },
+        "document_type": {
+          "rule": "final_guidance",
+          "gemini": "final_guidance",
+          "match": true
+        },
+        "document_role": {
+          "rule": "primary_decision",
+          "gemini": "primary_decision",
+          "match": true
+        },
+        "version_status": {
+          "rule": "final",
+          "gemini": "final",
+          "match": true
+        },
+        "confidentiality": {
+          "rule": "public",
+          "gemini": "public",
+          "match": true
+        },
+        "relevance": {
+          "rule": "high",
+          "gemini": "high",
+          "match": true
+        }
+      },
+      "field_agreement": "5/6",
+      "appraisal_id_match": true,
+      "asset_name_match": true,
+      "gemini_reasoning": "The document is a published NICE HealthTech guidance document (HTG293) containing final recommendations regarding laparoscopic gastric plication for treating severe obesity.",
+      "elapsed_seconds": 11.5
+    },
+    {
+      "label": "NG246_guideline",
+      "doc_id": "cf550c8504b7a5082154f2289665dab812cc9236b9381f8ea641e3f5ee1d4561",
+      "status": "verified",
+      "rule_values": {
+        "lifecycle_stage": "guideline",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "current",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": null,
+        "asset_name": null
+      },
+      "gemini_values": {
+        "lifecycle_stage": "published",
+        "document_type": "final_guidance",
+        "document_role": "primary_decision",
+        "version_status": "final",
+        "confidentiality": "public",
+        "relevance": "high",
+        "appraisal_id": null,
+        "asset_name": null
+      },
+      "match_details": {
+        "lifecycle_stage": {
+          "rule": "guideline",
+          "gemini": "published",
+          "match": false
+        },
+        "document_type": {
+          "rule": "final_guidance",
+          "gemini": "final_guidance",
+          "match": true
+        },
+        "document_role": {
+          "rule": "primary_decision",
+          "gemini": "primary_decision",
+          "match": true
+        },
+        "version_status": {
+          "rule": "current",
+          "gemini": "final",
+          "match": false
+        },
+        "confidentiality": {
+          "rule": "public",
+          "gemini": "public",
+          "match": true
+        },
+        "relevance": {
+          "rule": "high",
+          "gemini": "high",
+          "match": true
+        }
+      },
+      "field_agreement": "4/6",
+      "appraisal_id_match": true,
+      "asset_name_match": true,
+      "gemini_reasoning": "The document is a published NICE clinical/public health guideline (NG246) titled 'Overweight and obesity management', containing standard final recommendations for practice.",
+      "elapsed_seconds": 18.9
+    }
+  ]
+}

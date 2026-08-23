@@ -10,12 +10,6 @@ venv/
 # Secrets - never commit
 .env
 
-# Pipeline outputs (large, regenerated from source docs)
-data/*.jsonl
-data/*.json
-data/reports/
-reports/
-
 # Source documents (too large for git)
 Diet Nutrition and Obesity Produts 2/
 Diet Nutrition and Obesity Produts/

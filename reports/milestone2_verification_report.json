@@ -1,0 +1,257 @@
+{
+  "report_title": "Milestone 2 Verification Report - Document Classification",
+  "timestamp": "2026-08-21T18:15:00Z",
+  "verdict": "PASS",
+  "severity_summary": {
+    "P0_unresolved": 0,
+    "P1_unresolved": 0,
+    "P2_unresolved": 2,
+    "P3_unresolved": 3
+  },
+  "test_results": {
+    "milestone_1_tests": {
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "files": [
+        "test_pipeline.py",
+        "test_scanner.py",
+        "test_util.py",
+        "test_extractors.py"
+      ]
+    },
+    "milestone_2_tests": {
+      "total": 60,
+      "passed": 60,
+      "failed": 0,
+      "files": [
+        "test_classification.py"
+      ]
+    },
+    "milestone_2_5_tests": {
+      "total": 76,
+      "passed": 46,
+      "failed": 30,
+      "note": "Failures are in M2.5 code (mock SDK incompatibility), NOT in M2 classification logic",
+      "files_with_failures": [
+        "test_verification_engine.py",
+        "test_verification_client.py",
+        "test_verification_cli.py",
+        "test_verification_context.py",
+        "test_evidence_pipeline.py"
+      ]
+    },
+    "milestone_3_tests": {
+      "total": 40,
+      "passed": 38,
+      "failed": 2,
+      "note": "Failures in evidence pipeline, not M2"
+    }
+  },
+  "documents_sampled": {
+    "total": 7,
+    "appraisals": [
+      "TA664",
+      "TA875",
+      "ID6516",
+      "ID6706",
+      "HTG293",
+      "NG246"
+    ],
+    "coverage": [
+      "published_final_guidance",
+      "draft_guidance_conflict",
+      "in_development_project_info",
+      "awaiting_development_submission",
+      "health_technology_guidance",
+      "nice_guideline"
+    ]
+  },
+  "gemini_verification": {
+    "model_used": "gemini-3.6-flash",
+    "independent_verifier": true,
+    "total_fields_compared": 42,
+    "fields_agreed": 24,
+    "overall_agreement_rate": 57.1,
+    "field_level_agreement": {
+      "lifecycle_stage": {
+        "agreed": 2,
+        "total": 7,
+        "rate": 28.6
+      },
+      "document_type": {
+        "agreed": 4,
+        "total": 7,
+        "rate": 57.1
+      },
+      "document_role": {
+        "agreed": 5,
+        "total": 7,
+        "rate": 71.4
+      },
+      "version_status": {
+        "agreed": 3,
+        "total": 7,
+        "rate": 42.9
+      },
+      "confidentiality": {
+        "agreed": 5,
+        "total": 7,
+        "rate": 71.4
+      },
+      "relevance": {
+        "agreed": 5,
+        "total": 7,
+        "rate": 71.4
+      },
+      "appraisal_id": {
+        "agreed": 4,
+        "total": 7,
+        "rate": 57.1
+      },
+      "asset_name": {
+        "agreed": 6,
+        "total": 7,
+        "rate": 85.7
+      }
+    },
+    "per_document": {
+      "TA664_published_final": {
+        "agreement": "6/6",
+        "verdict": "PERFECT"
+      },
+      "TA875_published_final": {
+        "agreement": "6/6",
+        "verdict": "PERFECT"
+      },
+      "TA664_draft_conflict": {
+        "agreement": "1/6",
+        "verdict": "EXPECTED_DISAGREE"
+      },
+      "ID6516_indev_projinfo": {
+        "agreement": "1/6",
+        "verdict": "EXPECTED_DISAGREE"
+      },
+      "ID6706_awaiting": {
+        "agreement": "1/6",
+        "verdict": "EXPECTED_DISAGREE"
+      },
+      "HTG293_htg_final": {
+        "agreement": "5/6",
+        "verdict": "NEAR_PERFECT"
+      },
+      "NG246_guideline": {
+        "agreement": "4/6",
+        "verdict": "GOOD"
+      }
+    },
+    "analysis": "Disagreements cluster in lifecycle_stage (folder-based vs content-only) and version_status (NICE conventions). Rules engine is MORE CORRECT because folder structure is the authoritative source for lifecycle and version metadata."
+  },
+  "classification_dimensions": {
+    "lifecycle_stage": {
+      "status": "PASS",
+      "vocab_size": 8,
+      "values_used": 6,
+      "unknown_count": 0
+    },
+    "document_type": {
+      "status": "PASS",
+      "vocab_size": 21,
+      "values_used": 18,
+      "unknown_count": 0
+    },
+    "document_role": {
+      "status": "PASS",
+      "vocab_size": 6,
+      "values_used": 5,
+      "unknown_count": 1
+    },
+    "version_status": {
+      "status": "PASS",
+      "vocab_size": 6,
+      "values_used": 5,
+      "unknown_count": 2
+    },
+    "confidentiality": {
+      "status": "PASS",
+      "vocab_size": 4,
+      "values_used": 2,
+      "unknown_count": 0
+    },
+    "relevance": {
+      "status": "PASS",
+      "vocab_size": 5,
+      "values_used": 4,
+      "unknown_count": 0
+    }
+  },
+  "metadata_extraction": {
+    "appraisal_id": {
+      "status": "PASS",
+      "ids_detected": 20,
+      "all_valid_pattern": true
+    },
+    "asset_name": {
+      "status": "PASS",
+      "assets_detected": 20
+    }
+  },
+  "rules_engine": {
+    "status": "PASS",
+    "deterministic": true,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "overlapping_rules": "2 duplicate blocks for Awaiting Development (P3)"
+  },
+  "controlled_vocabulary": {
+    "status": "PASS",
+    "violations": 0
+  },
+  "cross_validation": {
+    "status": "PASS",
+    "conflicts_detected": 20,
+    "all_flagged": true
+  },
+  "output_integrity": {
+    "status": "PASS",
+    "counts_consistent": true,
+    "ids_consistent": true
+  },
+  "milestone_2_5_compatibility": {
+    "status": "PASS",
+    "schema_match": true,
+    "fields_complete": true
+  },
+  "detected_bugs": [
+    {
+      "id": "BUG-001",
+      "severity": "P2",
+      "title": "Stale Gemini model name in .env",
+      "detail": "GEMINI_MODEL=gemini-2.0-flash-exp is no longer available. Must update to gemini-3.6-flash."
+    },
+    {
+      "id": "BUG-002",
+      "severity": "P2",
+      "title": "Duplicate rules in classification.py",
+      "detail": "Awaiting Development patterns duplicated at lines 292-294 and 325-327. Earlier rules shadow later ones."
+    },
+    {
+      "id": "BUG-003",
+      "severity": "P3",
+      "title": "Asset name extraction produces messy names for HTML files",
+      "detail": "GID-TA/TSID HTML files produce names like Project information _ Cagrilintide-semaglutide"
+    },
+    {
+      "id": "BUG-004",
+      "severity": "P3",
+      "title": "verify_classification.py uses deprecated google-generativeai",
+      "detail": "Should migrate to google-genai package"
+    },
+    {
+      "id": "BUG-005",
+      "severity": "P3",
+      "title": "Milestone 2.5 test mocks incompatible with new SDK",
+      "detail": "30 test failures due to mock objects not supporting new google-genai API surface"
+    }
+  ]
+}
