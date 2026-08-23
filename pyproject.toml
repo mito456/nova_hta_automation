@@ -1,0 +1,27 @@
+[project]
+name = "hta-predictor"
+version = "0.1.0"
+description = "Deterministic, traceable ingestion pipeline for NICE obesity/weight-management documents."
+requires-python = ">=3.10"
+dependencies = [
+    "PyMuPDF>=1.24",
+    "google-generativeai>=0.8.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["hta_predictor"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
