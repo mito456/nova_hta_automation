@@ -1,0 +1,296 @@
+<title>Prediction Readiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#FBFBF9; --card:#FFFFFF; --sunk:#F2F2EE;
+  --ink:#12171C; --ink-2:#39424B; --slate:#5A6570; --slate-2:#8A939C;
+  --line:#DEDED7; --line-2:#EAEAE4;
+  --accent:#0F6E63; --accent-soft:#E4F0EE;
+  --amber:#A9701A; --amber-soft:#F7EEDC;
+  --rust:#9C3B2E; --rust-soft:#F7E7E3;
+  --green:#2E6B4F; --green-soft:#E3EFE8;
+  --bar-a:#0F6E63; --bar-b:#A9701A; --bar-c:#C9C9C1;
+  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:"Newsreader",Iowan Old Style,Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+  --bar-a:#5FCFBE; --bar-b:#D9A54E; --bar-c:#39424B;
+}}
+:root[data-theme="dark"]{
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+  --bar-a:#5FCFBE; --bar-b:#D9A54E; --bar-c:#39424B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;
+  line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px 96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);padding:1.5px 5px;border-radius:3px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin:0}
+p{margin:0 0 14px}
+.lede p:last-child,section p:last-child{margin-bottom:0}
+
+header.top{padding:56px 0 30px;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(32px,5vw,50px);line-height:1.06;letter-spacing:-.018em;margin:14px 0 0}
+header.top .sub{font-family:var(--serif);font-size:19.5px;color:var(--ink-2);max-width:60ch;margin:18px 0 0}
+
+.verdict{margin:34px 0 0;padding:26px 28px;background:var(--rust-soft);border-left:3px solid var(--rust);border-radius:0 6px 6px 0}
+.verdict h2{font-size:19px;margin-bottom:10px}
+.verdict p{color:var(--ink-2);max-width:66ch}
+.verdict strong{color:var(--ink)}
+
+section{margin-top:60px}
+.sec-h{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sec-h h2{font-size:26px;letter-spacing:-.012em}
+.sec-h .note{font-size:13.5px;color:var(--slate);margin:7px 0 0;max-width:60ch}
+h3.sub{font-size:17px;margin:30px 0 10px}
+
+/* funnel */
+.funnel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px 28px;margin:22px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:20px}
+.frow:last-child{margin-bottom:0}
+.flab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.flab b{font-size:14px;font-weight:700}
+.flab .n{font-family:var(--mono);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.fbar{height:13px;border-radius:3px;background:var(--sunk);overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:3px}
+.fnote{font-size:12.5px;color:var(--slate);line-height:1.5}
+
+/* gaps */
+.gap{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin-bottom:16px;
+  border-left:3px solid var(--slate-2)}
+.gap.crit{border-left-color:var(--rust)}
+.gap.high{border-left-color:var(--amber)}
+.gap.med{border-left-color:var(--accent)}
+.gap-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:9px}
+.gap-h h3{font-size:16.5px;font-family:var(--sans);font-weight:700}
+.tag{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 7px;border-radius:3px;white-space:nowrap}
+.tag.crit{background:var(--rust-soft);color:var(--rust)}
+.tag.high{background:var(--amber-soft);color:var(--amber)}
+.tag.med{background:var(--accent-soft);color:var(--accent)}
+.gap p{font-size:14.2px;color:var(--ink-2);max-width:70ch}
+.ev{margin:13px 0 0;padding:12px 15px;background:var(--sunk);border-radius:5px;font-family:var(--mono);
+  font-size:12px;line-height:1.75;color:var(--ink-2);overflow-x:auto}
+.ev b{color:var(--ink)}
+.fix{margin:13px 0 0;font-size:13.8px;color:var(--ink-2);padding-left:15px;border-left:2px solid var(--accent)}
+.fix b{color:var(--accent);font-weight:700}
+
+/* roadmap */
+.road{counter-reset:s;display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:19px 0;border-top:1px solid var(--line-2)}
+.step:first-child{border-top:0}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--accent);background:var(--accent-soft);width:27px;height:27px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step h3{font-size:15.5px;font-family:var(--sans);font-weight:700;margin-bottom:5px}
+.step p{font-size:14px;color:var(--ink-2);max-width:66ch}
+.step .cost{font-family:var(--mono);font-size:11.5px;color:var(--slate);margin-top:7px;display:block}
+
+.good{background:var(--green-soft);border-left:3px solid var(--green);border-radius:0 6px 6px 0;
+  padding:22px 26px;margin-top:22px}
+.good h3{font-size:16px;font-family:var(--sans);font-weight:700;margin-bottom:8px;color:var(--ink)}
+.good ul{margin:0;padding-left:19px;color:var(--ink-2);font-size:14px}
+.good li{margin:5px 0}
+
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-top:18px}
+th,td{text-align:left;padding:11px 15px;border-top:1px solid var(--line-2)}
+th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);font-weight:700;
+  background:var(--sunk);border-top:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.no td{color:var(--slate-2)}
+tr.no td:first-child{text-decoration:line-through;text-decoration-color:var(--slate-2)}
+
+footer{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--slate-2);
+  font-family:var(--mono);line-height:1.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:640px){.wrap{padding:0 18px 64px}.step{grid-template-columns:1fr;gap:10px}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Gap analysis &middot; NICE obesity HTA pipeline</p>
+  <h1>Prediction Readiness</h1>
+  <p class="sub">What actually stands between this repository and the thing it is named after. Every number below was measured against the corpus, not estimated.</p>
+</header>
+
+<div class="verdict">
+  <h2>The binding constraint is not extraction quality</h2>
+  <p>The pipeline works. Given a document it produces grounded, citable facts. The problem is arithmetic: <strong>this corpus contains at most nine appraisals with a knowable outcome, and realistically six usable ones.</strong> Six rows will not train anything. Extracting the remaining documents perfectly does not change that — it is a property of the corpus, not the code.</p>
+  <p>So the honest reframing is: this is not a dataset for a prediction <em>model</em>. It is the evidence base for a structured comparator — <em>&ldquo;here is what NICE accepted and rejected in the six comparable obesity appraisals, with citations.&rdquo;</em> That is genuinely valuable, and it is reachable. A trained classifier is not, without a much larger corpus.</p>
+</div>
+
+<section>
+  <div class="sec-h">
+    <h2>Why three appraisals was never the issue</h2>
+    <p class="note">The Semaglutide run covered three. Here is what the whole corpus can offer.</p>
+  </div>
+
+  <div class="funnel">
+    <div class="frow">
+      <div class="flab"><b>Appraisal IDs detected across the corpus</b><span class="n">21</span></div>
+      <div class="fbar"><i style="width:100%;background:var(--bar-c)"></i></div>
+      <p class="fnote">Includes topic-prioritisation stubs and in-development projects.</p>
+    </div>
+    <div class="frow">
+      <div class="flab"><b>Have a final guidance or FAD &mdash; i.e. a decision exists</b><span class="n">9</span></div>
+      <div class="fbar"><i style="width:43%;background:var(--bar-b)"></i></div>
+      <p class="fnote">The other 12 are still in development, awaiting development, or were never selected. There is no outcome to learn from.</p>
+    </div>
+    <div class="frow">
+      <div class="flab"><b>Usable drug appraisals with a substantive decision</b><span class="n">6</span></div>
+      <div class="fbar"><i style="width:29%;background:var(--bar-a)"></i></div>
+      <p class="fnote">Drops the no-ID group, HTG293 (a surgical procedure, not a drug) and TA910 (terminated with no evidence submission, so nothing was appraised).</p>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Appraisal</th><th>Asset</th><th class="n">Docs</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>TA1026</td><td>Tirzepatide</td><td class="n">47</td><td>decision</td></tr>
+      <tr><td>TA494</td><td>Naltrexone&ndash;bupropion</td><td class="n">28</td><td>decision</td></tr>
+      <tr><td>TA664</td><td>Liraglutide</td><td class="n">23</td><td>decision</td></tr>
+      <tr><td>TA875</td><td>Semaglutide</td><td class="n">23</td><td>decision &middot; <b>done</b></td></tr>
+      <tr><td>TA1152</td><td>Semaglutide (CV)</td><td class="n">17</td><td>decision &middot; <b>done</b></td></tr>
+      <tr><td>TA749</td><td>Liraglutide 12&ndash;17</td><td class="n">1</td><td>decision, 1 doc only</td></tr>
+      <tr class="no"><td>TA910</td><td>Semaglutide 12&ndash;17</td><td class="n">5</td><td>terminated &mdash; no submission</td></tr>
+      <tr class="no"><td>HTG293</td><td>Gastric plication</td><td class="n">5</td><td>device, not a drug</td></tr>
+      <tr class="no"><td>ID6516 &hellip; TSID11827</td><td>13 others</td><td class="n">25</td><td>no decision yet</td></tr>
+    </tbody>
+  </table></div>
+
+  <p style="margin-top:18px;color:var(--slate);font-size:13.5px">Three of the six done. The remaining three &mdash; Tirzepatide, Naltrexone&ndash;bupropion, Liraglutide &mdash; are the highest-value work left, and TA1026 alone has twice the documents of TA875.</p>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>Gaps, in priority order</h2>
+    <p class="note">Ordered by what blocks the most downstream value, not by effort.</p>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-h"><h3>Committee papers are 84% unreachable</h3><span class="tag crit">critical</span></div>
+    <p>Committee papers hold the company submission, the ERG/EAG critique and the full ICER tables &mdash; the densest evidence in the corpus. The 50-page-per-document cap makes most of it structurally invisible, and the keyword scorer misses two-thirds of what remains.</p>
+    <div class="ev">9 committee-paper documents &nbsp;&middot;&nbsp; <b>2,877 pages</b> total<br>
+      reachable under the 50-page cap &nbsp;&middot;&nbsp; <b>450 pages (16%)</b><br>
+      TA875 committee papers: 65 pages mention an ICER &rarr; <b>22 selected (34%)</b><br>
+      TA1152 committee papers: 53 pages mention an ICER &rarr; <b>18 selected (34%)</b></div>
+    <p class="fix"><b>Fix</b> &mdash; treat long documents as multiple chunks rather than one capped selection, and add a targeted pass that pulls every page matching an ICER/QALY/cost-effectiveness pattern regardless of score. Cheap: this is page selection, not model work.</p>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-h"><h3>Nothing converts prose into typed fields</h3><span class="tag crit">critical</span></div>
+    <p>Every extracted value is a sentence. There is no stage anywhere in the pipeline that turns <code>"company base case &pound;14,827 per QALY"</code> into <code>icer_value=14827</code>, <code>currency=GBP</code>, <code>basis=company_base_case</code>, <code>comparator="diet+exercise"</code>. Until that exists, nothing downstream can compare two appraisals numerically.</p>
+    <div class="ev">58 evidence items &nbsp;&middot;&nbsp; 43 contain a number &nbsp;&middot;&nbsp; <b>0 are machine-comparable</b></div>
+    <p class="fix"><b>Fix</b> &mdash; a normalisation milestone (call it M4) that parses the verified values into a typed schema. The quote stays attached, so provenance survives.</p>
+  </div>
+
+  <div class="gap crit">
+    <div class="gap-h"><h3>The outcome is never recorded</h3><span class="tag crit">critical</span></div>
+    <p>The pipeline captures what the evidence said, but not what NICE decided. There is no field anywhere for <em>recommended / recommended with restrictions / not recommended / terminated</em>, no committee threshold, no date. That is the target variable &mdash; the thing any prediction would be predicting &mdash; and it is absent.</p>
+    <p class="fix"><b>Fix</b> &mdash; a small labelled table, one row per appraisal. With six appraisals this is an afternoon of careful reading, not an engineering project.</p>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-h"><h3>Evidence is per-document; decisions are per-appraisal</h3><span class="tag high">high</span></div>
+    <p>Extraction emits rows keyed by <code>document_id</code>. A prediction needs one row per appraisal, which means reconciling facts that appear in several documents at different stages &mdash; the ACD ICER, the FAD ICER and the published ICER are three versions of one number, and the last one is the one that counts. Nothing performs that roll-up or knows which document supersedes which.</p>
+    <p>Cross-appraisal links are missing too: ID6611 is a scheduled review of TA875, and TA1152 arose from a review proposal covering TA875 and TA910. Those relationships exist in the text and are never captured.</p>
+    <p class="fix"><b>Fix</b> &mdash; an aggregation step keyed on <code>appraisal_id</code>, with document precedence by <code>version_status</code> and publication date.</p>
+  </div>
+
+  <div class="gap high">
+    <div class="gap-h"><h3>Spreadsheet extraction breaks the citation model</h3><span class="tag high">high</span></div>
+    <p>The XLSX extractor flattens an entire workbook into a single page record. One resource-impact template becomes a 1.5&nbsp;million character &ldquo;page one&rdquo;. Page-level citation &mdash; the guarantee the whole pipeline is built on &mdash; is meaningless there, and no context window will hold it.</p>
+    <div class="ev">resource-impact-template-excel-13616751853.xlsx &rarr; <b>1,527,462 chars on page 1</b><br>
+      supporting-documentation-3.xlsx &rarr; <b>1,489,454 chars on page 1</b><br>
+      7 XLSX files total; the largest three are effectively unusable</div>
+    <p class="fix"><b>Fix</b> &mdash; emit one page record per worksheet, and skip hidden analyst sheets. The costing templates carry real unit costs worth having.</p>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-h"><h3>The conflict flag carries no information</h3><span class="tag med">medium</span></div>
+    <p><code>detect_conflicts()</code> marked 34 of 58 items as conflicting, including all four TA875 ICERs against one another. They are different comparators and scenarios, not contradictions. The check compares any two same-field items under 70% word overlap, while the prompt explicitly asks for one item per distinct value &mdash; so better extraction produces more false conflicts.</p>
+    <div class="ev">59% of items flagged &nbsp;&middot;&nbsp; <b>0 verified true contradictions</b></div>
+    <p class="fix"><b>Fix</b> &mdash; only compare items that describe the same quantity: same field, same comparator, same population. Or drop the flag until a real definition exists.</p>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-h"><h3>A catch-all rule promotes clerical files to decisions</h3><span class="tag med">medium</span></div>
+    <p><code>(None, published, primary_decision, 0.5)</code> assigns <code>primary_decision</code> to anything in a published folder that matched no earlier rule. Interests registers and stakeholder matrices land as decision documents. In the Semaglutide slice alone this hit four files. They are currently saved from extraction only because <code>relevance=exclude</code> catches them separately &mdash; two bugs cancelling out.</p>
+    <p class="fix"><b>Fix</b> &mdash; make the fallback <code>unknown</code> with low confidence so it surfaces for review instead of asserting the strongest label in the vocabulary.</p>
+  </div>
+
+  <div class="gap med">
+    <div class="gap-h"><h3>Smaller items</h3><span class="tag med">medium</span></div>
+    <p><b>real_world_evidence</b> has never been extracted once across either run &mdash; 14 of 15 fields have fired at least once. Either the corpus genuinely lacks it or the field is unreachable as prompted; worth one deliberate check.</p>
+    <p><b>Two documents need OCR</b> and are flagged but never processed. Small, bounded, and currently invisible to everything downstream.</p>
+    <p><b>Recall is entirely unmeasured.</b> Nothing anywhere establishes how much of a document's extractable content is actually retrieved. A gold-standard set for one document would give every future change a number to move.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>What is already solid</h2>
+    <p class="note">Worth stating, because the gaps above are long and the foundation is not the problem.</p>
+  </div>
+  <div class="good">
+    <h3>Do not rebuild these</h3>
+    <ul>
+      <li><b>Ingestion is clean</b> &mdash; 210 documents, 8,494 pages, zero parse failures, deterministic IDs that survive re-runs.</li>
+      <li><b>Quote verification works and fails correctly</b> &mdash; 58/58 exact matches, and it caught a genuine page-attribution error during this run rather than waving it through.</li>
+      <li><b>The full test suite passes</b> &mdash; 299 tests green once dependencies are installed. The failure report in <code>data/</code> is stale; those fixes already landed.</li>
+      <li><b>Cost is not a constraint</b> &mdash; a complete corpus run is roughly 2.45M input tokens. The previous run died on free-tier quota, not budget.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>Suggested order</h2>
+    <p class="note">Sequenced so each step makes the next one cheaper.</p>
+  </div>
+  <div class="road">
+    <div class="step"><div><h3>Label the six outcomes by hand</h3>
+      <p>One row per appraisal: decision, restrictions, threshold, date. Do it before any more extraction &mdash; it tells you which fields actually discriminate between a yes and a no, and therefore what is worth extracting well.</p>
+      <span class="cost">half a day &middot; no code</span></div></div>
+    <div class="step"><div><h3>Fix page selection for committee papers</h3>
+      <p>Chunk long documents instead of capping them, and force-include ICER-pattern pages. This is where the economics live and it is currently 84% dark.</p>
+      <span class="cost">1&ndash;2 days &middot; pure Python, no model calls</span></div></div>
+    <div class="step"><div><h3>Extract the remaining three appraisals</h3>
+      <p>Tirzepatide (TA1026), Naltrexone&ndash;bupropion (TA494), Liraglutide (TA664). Use the hardened prompts. TA1026 is the largest single appraisal in the corpus.</p>
+      <span class="cost">~2.5M input tokens &middot; hours of wall time</span></div></div>
+    <div class="step"><div><h3>Build the normalisation layer</h3>
+      <p>Parse verified values into typed fields, keeping the quote attached. This is what turns evidence into a comparison table.</p>
+      <span class="cost">3&ndash;5 days</span></div></div>
+    <div class="step"><div><h3>Aggregate to one row per appraisal</h3>
+      <p>Roll documents up with precedence by version status and date, so the published ICER wins over the consultation-stage one.</p>
+      <span class="cost">2&ndash;3 days</span></div></div>
+    <div class="step"><div><h3>Then decide what &ldquo;prediction&rdquo; means</h3>
+      <p>With six labelled rows and a real feature table in front of you, the honest options become clear &mdash; a structured comparator, a rules-and-thresholds heuristic, or a decision to widen the corpus beyond obesity to reach a trainable size.</p>
+      <span class="cost">a conversation, not a sprint</span></div></div>
+  </div>
+</section>
+
+<footer>
+  All figures measured against data/ on 24 August 2026 &mdash; document, page and appraisal counts from the M1/M2 manifests;<br>
+  page-selection recall measured by running select_pages_for_extraction over the two largest committee-paper documents;<br>
+  token volume measured by running the repository&rsquo;s own selectors across the full corpus.
+</footer>
+</div>

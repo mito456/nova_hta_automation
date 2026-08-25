@@ -1,0 +1,845 @@
+<title>Semaglutide Evidence Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#FBFBF9; --card:#FFFFFF; --sunk:#F2F2EE;
+  --ink:#12171C; --ink-2:#39424B; --slate:#5A6570; --slate-2:#8A939C;
+  --line:#DEDED7; --line-2:#EAEAE4;
+  --accent:#0F6E63; --accent-soft:#E4F0EE;
+  --amber:#A9701A; --amber-soft:#F7EEDC;
+  --rust:#9C3B2E; --rust-soft:#F7E7E3;
+  --green:#2E6B4F; --green-soft:#E3EFE8;
+  --del:#9C3B2E; --ins:#0F6E63;
+  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:"Newsreader",Iowan Old Style,Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#31281645;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+  --del:#D98675; --ins:#5FCFBE;
+}}
+:root[data-theme="dark"]{
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+  --del:#D98675; --ins:#5FCFBE;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin:0}
+
+/* header */
+header.top{padding:56px 0 32px;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.015em;margin:14px 0 0}
+header.top .sub{font-family:var(--serif);font-size:19px;color:var(--ink-2);max-width:60ch;margin:16px 0 0}
+.byline{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12.5px;color:var(--slate);
+  font-family:var(--mono)}
+
+/* ask */
+.ask{margin:36px 0 0;padding:24px 26px;background:var(--accent-soft);border-left:3px solid var(--accent);
+  border-radius:0 6px 6px 0}
+.ask h2{font-size:18px;margin-bottom:8px}
+.ask p{margin:0;color:var(--ink-2);max-width:66ch}
+.ask ol{margin:14px 0 0;padding-left:20px;color:var(--ink-2)}
+.ask li{margin:6px 0}
+.ask li b{color:var(--ink)}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:40px 0 0}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;
+  display:flex;flex-direction:column;gap:8px}
+.tier .stat{font-family:var(--mono);font-size:27px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.tier h3{font-size:14.5px;font-family:var(--sans);font-weight:700}
+.tier p{margin:0;font-size:13.5px;color:var(--slate);line-height:1.5}
+.tier.ok{border-top:3px solid var(--green)} .tier.ok .stat{color:var(--green)}
+.tier.you{border-top:3px solid var(--amber)} .tier.you .stat{color:var(--amber)}
+.tier.unk{border-top:3px solid var(--slate-2)} .tier.unk .stat{color:var(--slate)}
+
+/* sections */
+section{margin-top:64px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sec-h h2{font-size:25px;letter-spacing:-.01em}
+.sec-h .note{font-size:13px;color:var(--slate);max-width:52ch;margin:0}
+.prog{font-family:var(--mono);font-size:12px;color:var(--slate);font-variant-numeric:tabular-nums;
+  background:var(--sunk);padding:5px 10px;border-radius:20px;white-space:nowrap}
+
+/* doc card */
+.doc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin-top:18px}
+.doc-h h3{font-size:16.5px;font-family:var(--mono);font-weight:500;letter-spacing:-.01em;word-break:break-word}
+.doc-h .path{font-size:12px;color:var(--slate-2);margin:5px 0 0;word-break:break-word;line-height:1.45}
+.doc-h .meta{display:flex;align-items:center;gap:9px;margin:9px 0 0;font-size:11.5px;color:var(--slate);
+  font-family:var(--mono)}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--slate-2);display:inline-block}
+.src{margin:16px 0 0;padding:0;background:var(--sunk);border-radius:6px;overflow:hidden}
+.src figcaption{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);
+  font-weight:600;padding:9px 14px 0}
+.src blockquote{margin:0;padding:6px 14px 14px;font-family:var(--serif);font-size:14px;
+  color:var(--ink-2);line-height:1.55}
+
+/* redlines */
+.rls{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rl{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--line-2)}
+.rl-b{flex:1;min-width:0}
+.rl-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.fld{font-weight:700;color:var(--ink);font-size:12.5px}
+.chip{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:2.5px 7px;border-radius:3px;white-space:nowrap}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.rust{background:var(--rust-soft);color:var(--rust)}
+.chip.slate{background:var(--sunk);color:var(--slate)}
+.conf{font-family:var(--mono);font-size:11px;color:var(--slate-2);font-variant-numeric:tabular-nums}
+.swap{margin:8px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.7;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.swap del{color:var(--del);text-decoration-thickness:1.5px;opacity:.85}
+.swap ins{color:var(--ins);text-decoration:none;font-weight:700;
+  background:var(--accent-soft);padding:1px 6px;border-radius:3px}
+.arw{color:var(--slate-2)}
+.why{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);max-width:72ch;line-height:1.55}
+
+/* tick */
+.tick{position:relative;display:inline-flex;flex:0 0 auto;cursor:pointer;padding-top:2px}
+.tick input{position:absolute;opacity:0;width:0;height:0}
+.tick span{width:17px;height:17px;border:1.5px solid var(--slate-2);border-radius:4px;display:block;
+  transition:background .12s,border-color .12s}
+.tick input:checked+span{background:var(--accent);border-color:var(--accent)}
+.tick input:checked+span::after{content:"";position:absolute;left:5.5px;top:5px;width:4px;height:8px;
+  border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tick input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.done{opacity:.42}
+
+/* evidence table */
+.tbl-wrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:840px}
+td,th{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line-2)}
+tr.grp th{background:var(--sunk);border-top:1px solid var(--line);padding:9px 14px}
+tr.grp code{font-weight:700;color:var(--accent);font-size:12px;letter-spacing:.03em}
+tr.grp .n{font-family:var(--mono);font-size:10.5px;color:var(--slate);margin-left:9px}
+.c-tick{width:34px}
+.c-src{width:172px;white-space:nowrap}
+.c-src .ap{font-weight:700;color:var(--ink);font-size:11.5px}
+.c-src .pg{font-family:var(--mono);font-size:11px;color:var(--slate);margin-left:7px}
+.c-src .fn{display:block;font-size:10.5px;color:var(--slate-2);margin-top:4px;font-family:var(--mono);
+  overflow:hidden;text-overflow:ellipsis}
+.c-val{width:31%}
+.c-val .val{margin:0 0 6px;font-size:13.5px;color:var(--ink);line-height:1.5}
+.c-q blockquote{margin:0;font-family:var(--serif);font-size:13.5px;color:var(--ink-2);line-height:1.55;
+  padding-left:11px;border-left:2px solid var(--accent)}
+
+/* issues */
+.issues{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.issue{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rust);
+  border-radius:0 8px 8px 0;padding:18px 22px}
+.issue h3{font-size:15px;font-family:var(--sans);font-weight:700;margin-bottom:6px}
+.issue p{margin:0;color:var(--ink-2);font-size:14px;max-width:72ch}
+.issue p+p{margin-top:8px}
+.issue code{background:var(--sunk);padding:1.5px 5px;border-radius:3px;color:var(--ink)}
+
+/* files */
+.files{margin-top:18px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.file{display:flex;gap:16px;align-items:baseline;padding:13px 18px;background:var(--card);
+  border-top:1px solid var(--line-2);flex-wrap:wrap}
+.file:first-child{border-top:0}
+.file code{color:var(--accent);font-weight:500;font-size:12.5px;flex:0 0 auto}
+.file span{font-size:13px;color:var(--slate);flex:1;min-width:200px}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--slate-2);
+  font-family:var(--mono);line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:640px){.wrap{padding:0 18px 64px}.swap{font-size:11.5px}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Verification review &middot; Milestones 2.5 &amp; 3</p>
+  <h1>Semaglutide Evidence Audit</h1>
+  <p class="sub">A first end-to-end run of classification verification and evidence extraction, scoped to one drug. Every quote is machine-verified against the source page. The classification calls are not &mdash; that is what needs your eye.</p>
+  <p class="byline"><span>44 documents verified</span><span class="dot"></span><span>308 field verdicts</span><span class="dot"></span><span>58 evidence items</span><span class="dot"></span><span>TA875 &middot; TA910 &middot; TA1152</span></p>
+</header>
+
+<div class="ask">
+  <h2>What I need from you</h2>
+  <p>The pipeline can prove its quotes are real. It cannot prove its judgement is right. Three things, roughly 30&nbsp;minutes:</p>
+  <ol>
+    <li><b>Are the 32 classification corrections right?</b> Each one has the source text above it. Tick what you agree with.</li>
+    <li><b>Spot-check five or six evidence items.</b> Does the plain-language value faithfully represent the quote beside it?</li>
+    <li><b>Tell me what is missing.</b> Recall is the one thing nothing here measures &mdash; if these documents should have yielded facts that are absent, that is the most useful thing you can say.</li>
+  </ol>
+</div>
+
+<div class="tiers">
+  <div class="tier ok"><span class="stat">58/58</span><h3>Mechanically proven</h3><p>Every evidence quote is an exact match against its cited source page. Re-checkable with <code>scripts/audit_semaglutide_output.py</code>, which imports nothing from the pipeline.</p></div>
+  <div class="tier you"><span class="stat">32</span><h3>Needs your judgement</h3><p>Classification corrections across 19 documents. Each cites a page and gives a reason. No human has confirmed any of them yet.</p></div>
+  <div class="tier unk"><span class="stat">?</span><h3>Unmeasured</h3><p>Recall. 58 facts were found; nobody knows how many were missed. There is no gold-standard set to score against.</p></div>
+</div>
+
+<section>
+  <div class="sec-h">
+    <div><h2>Classification corrections</h2><p class="note">Where the rules-based classifier disagreed with the actual page text. Struck value is what the regex produced; highlighted value is proposed.</p></div>
+    <span class="prog" id="p1">0 / 32 reviewed</span>
+  </div>
+  <article class="doc">
+<header class="doc-h">
+<h3>Project information _ Cagrilintide–semaglutide for managing overweight and obesity [GID-TA12443] _ Guidance _ NICE.html</h3>
+<p class="path">Technology appraisal guidance/Awaiting Development/Project information _ Cagrilintide–semaglutide for managing overweight and obesity [GID-TA12443] _ Guidance _ NICE.html</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id a1619d102c6d</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>You are here: Home NICE Guidance Conditions and diseases Diabetes and other endocrinal, nutritional and metabolic conditions Diet, nutrition and obesity Cagrilintide–semaglutide for managing overweight and obesity [GID-TA12443] Awaiting development Reference number: GID-TA12443 Expected publication date: TBC Project information Project documents Status: Awaiting development Technology type: Medicine Decision: Selected Prioritisation programme: Medicines evaluation Rationale: Criteria within the VPAG met as a new ac…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d1"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">asset_name</code><span class="chip amber">disagree</span><span class="conf">conf 0.92</span></div>
+<div class="swap"><del>Project information _ Cagrilintide–semaglutide for managing overweight and obesity</del><span class="arw">&rarr;</span><ins>Cagrilintide–semaglutide</ins></div>
+<p class="why">Page title names the technology as &#x27;Cagrilintide-semaglutide&#x27;; the original value retained the &#x27;Project information _&#x27; page-title prefix from the filename.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>Project information _ ID6611 Obesity, overweight - semaglutide (including review of TA875) _ Guidance _ NICE.html</h3>
+<p class="path">Technology appraisal guidance/Awaiting Development/Project information _ ID6611 Obesity, overweight - semaglutide (including review of TA875) _ Guidance _ NICE.html</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id c080f394038e</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>You are here: Home NICE Guidance Conditions and diseases Diabetes and other endocrinal, nutritional and metabolic conditions Diet, nutrition and obesity ID6611 Obesity, overweight - semaglutide (including review of TA875) Awaiting development Reference number: GID-TA11851 Expected publication date: TBC Project information Status: Awaiting development Technology type: Medicine Decision: Selected Prioritisation programme: Medicines evaluation Rationale: review of TA875 Process: STA Standard Project Team Project lead …</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d2"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">appraisal_id</code><span class="chip slate">uncertain</span><span class="conf">conf 0.60</span></div>
+<div class="swap"><del>ID6611</del><span class="arw">&rarr;</span><ins>ID6611</ins></div>
+<p class="why">Title carries ID6611 but the page states &#x27;Reference number: GID-TA11851&#x27;; two identifiers exist for this topic and the source does not resolve which is canonical.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d3"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">asset_name</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>Project information _  Obesity, overweight - semaglutide (including review of TA875)</del><span class="arw">&rarr;</span><ins>Semaglutide</ins></div>
+<p class="why">Page title is &#x27;ID6611 Obesity, overweight - semaglutide (including review of TA875)&#x27;; the original value is the raw HTML page title, not an asset name.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>Project information _ Semaglutide for managing overweight and obesity in children 6 to 11 years [TSID12381] _ Guidance _ NICE.html</h3>
+<p class="path">Technology appraisal guidance/Awaiting Development/Project information _ Semaglutide for managing overweight and obesity in children 6 to 11 years [TSID12381] _ Guidance _ NICE.html</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id 17eb38b8171f</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>You are here: Home NICE Guidance Conditions and diseases Diabetes and other endocrinal, nutritional and metabolic conditions Diet, nutrition and obesity Semaglutide for managing overweight and obesity in children 6 to 11 years [TSID12381] Awaiting development Reference number: GID-TA12020 Expected publication date: TBC Project information Status: Awaiting development Technology type: Medicine Decision: Selected Prioritisation programme: Medicines evaluation Rationale: Criteria within the 2024 Voluntary Scheme for P…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d4"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">asset_name</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>Project information _ Semaglutide for managing overweight and obesity in children 6 to 11 years</del><span class="arw">&rarr;</span><ins>Semaglutide</ins></div>
+<p class="why">Page title is &#x27;Semaglutide for managing overweight and obesity in children 6 to 11 years&#x27;; original value retained the page-title prefix.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>40713-Semaglutide-for-Weight-Management-V1.0-OCT2025-NON-CONF.pdf</h3>
+<p class="path">Technology appraisal guidance/In Development/Semaglutide 7.2mg (ID6699)/Project documents/Topic prioritisation/40713-Semaglutide-for-Weight-Management-V1.0-OCT2025-NON-CONF.pdf</p>
+<p class="meta"><span>6 pages</span><span class="dot"></span><span>id aa80e2cdc3d1</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>This briefing reflects the evidence available at the time of writing and a limited literature search. It is not intended to be a definitive statement on the safety, efficacy or effectiveness of the health technology covered and should not be used for commercial purposes or commissioning without additional information. A version of the briefing was sent to the company for a factual accuracy check. The company was available to comment. Copyright © National Institute for Health and Care Research Innovation Observatory…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d5"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>company_submission</del><span class="arw">&rarr;</span><ins>research</ins></div>
+<p class="why">Page 1 is a NIHR Innovation Observatory horizon-scanning briefing (&#x27;Copyright National Institute for Health and Care Research Innovation Observatory&#x27;), not a company evidence submission.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d6"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.80</span></div>
+<div class="swap"><del>primary_evidence</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">A third-party horizon-scan briefing supports rather than constitutes the primary evidence base.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>appraisal-consultation-committee-papers-pdf-11381311261.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/appraisal-consultation-committee-papers-pdf-11381311261.pdf</p>
+<p class="meta"><span>538 pages</span><span class="dot"></span><span>id de6313da5487</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>© National Institute for Health and Care Excellence [2022]. All rights reserved. See Notice of Rights. The content in this publication is owned by multiple parties and may not be re-used without the permission of the relevant copyright owner. Single Technology Appraisal Semaglutide for managing overweight and obesity [ID3850] Committee Papers</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d7"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>appraisal_consultation_document</del><span class="arw">&rarr;</span><ins>committee_papers</ins></div>
+<p class="why">Page 1 title block reads &#x27;Single Technology Appraisal / Semaglutide for managing overweight and obesity [ID3850] / Committee Papers&#x27;.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>final-appraisal-determination-committee-papers-pdf-11381312557.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/final-appraisal-determination-committee-papers-pdf-11381312557.pdf</p>
+<p class="meta"><span>96 pages</span><span class="dot"></span><span>id 9b9a83e9205d</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>© National Institute for Health and Care Excellence [2022]. All rights reserved. See Notice of Rights. The content in this publication is owned by multiple parties and may not be re-used without the permission of the relevant copyright owner. Single Technology Appraisal Semaglutide for managing overweight and obesity [ID3850] Committee Papers</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d8"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>final_appraisal_determination</del><span class="arw">&rarr;</span><ins>committee_papers</ins></div>
+<p class="why">Page 1 reads &#x27;Committee Papers&#x27;; the body is stakeholder comments with NICE responses, not the FAD itself.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d9"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>primary_evidence</ins></div>
+<p class="why">Committee papers are evidence placed before the committee, not the decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>1.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/History/Draft guidance/1.pdf</p>
+<p class="meta"><span>47 pages</span><span class="dot"></span><span>id aa0d6692c666</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>© NICE 2021. All rights reserved. Subject to notice of rights. The content in this publication is owned by multiple parties and may not be re-used without the permission of the relevant copyright owner. Lead team presentation Lead Team: Abdallah Al-Mohammad, Richard Ballerand, G.J. Melendez-Torres ERG: Southampton Health Technology Assessments Centre Chair: Jane Adam Technical team: Albany Meikle, Joanna Richardson, Janet Robertson Company: Novo Nordisk January 18 2022 Semaglutide for managing overweight and obesit…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d10"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>committee_papers</ins></div>
+<p class="why">Page 1 reads &#x27;Lead team presentation&#x27; with lead team, ERG and chair named - a committee slide deck, not draft guidance.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d11"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>primary_evidence</ins></div>
+<p class="why">A lead-team presentation is evidence to the committee, not a decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>129.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/History/Draft guidance/129.pdf</p>
+<p class="meta"><span>26 pages</span><span class="dot"></span><span>id 3baf9f669115</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>CONFIDENTIAL UNTIL PUBLISHED Appraisal consultation document – Semaglutide for managing overweight and obesity Page 1 of 26 Issue date: February 2022 © NICE 2022. All rights reserved. Subject to Notice of rights. NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE Appraisal consultation document Semaglutide for managing overweight and obesity The Department of Health and Social Care has asked the National Institute for Health and Care Excellence (NICE) to produce guidance on using semaglutide in the NHS in England. T…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d12"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>appraisal_consultation_document</ins></div>
+<p class="why">Page 1 header reads &#x27;Appraisal consultation document - Semaglutide for managing overweight and obesity&#x27;; page 2 states &#x27;this document is not NICE&#x27;s final guidance&#x27;.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d13"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>primary_evidence</ins></div>
+<p class="why">An ACD is a consultation-stage evidence document, not the final decision.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d14"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">version_status</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>historical</del><span class="arw">&rarr;</span><ins>consultation</ins></div>
+<p class="why">Page 2: &#x27;The recommendations in section 1 may change after consultation&#x27;; closing date for comments given on p2.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>register-of-interests.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/History/Expected publication/register-of-interests.pdf</p>
+<p class="meta"><span>4 pages</span><span class="dot"></span><span>id 843210997696</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Technology Advisory Committee A – interests register 1 of 4 Technology Advisory Committee A Interests Register Semaglutide for managing overweight and obesity [ID3850] Publication Date: 8 March 2023 Name Role with NICE Type of interest Description of interest Interest arose Interest declared Interest ceased Comments Dr Michael Holmes Committee member Indirect - financial Dr Holmes is collaborating with Novo Nordisk in an academic collaboration at the University of Oxford. This is in relation to a proteomics dataset…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d15"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip rust">rule bug</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>administrative</ins></div>
+<p class="why">Page 1 is a &#x27;Technology Advisory Committee A Interests Register&#x27; - a declarations register. Role primary_decision comes from the catch-all published-lifecycle rule, not from content.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>1-2.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/History/Final draft guidance/1-2.pdf</p>
+<p class="meta"><span>38 pages</span><span class="dot"></span><span>id a52820466610</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>© NICE 2021. All rights reserved. Subject to notice of rights. The content in this publication is owned by multiple parties and may not be re-used without the permission of the relevant copyright owner. Chair presentation Lead Team: Abdallah Al-Mohammad, Richard Ballerand, G.J. Melendez-Torres ERG: Southampton Health Technology Assessments Centre Chair: Jane Adam Technical team: Albany Meikle, Joanna Richardson, Janet Robertson Company: Novo Nordisk March 15 2022 Semaglutide for managing overweight and obesity 2022…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d16"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>committee_papers</ins></div>
+<p class="why">Page 1 reads &#x27;Chair presentation&#x27; with lead team, ERG and chair named - a committee slide deck.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d17"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>primary_evidence</ins></div>
+<p class="why">A chair presentation is evidence to the committee, not a decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>final-matrix-2.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide (TA875)/History/Invitation to participate/final-matrix-2.pdf</p>
+<p class="meta"><span>2 pages</span><span class="dot"></span><span>id 8cfc6983c63b</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Appendix C stakeholder list for the technology appraisal of semaglutide for managing overweight and obesity ID3850 Issue date: May 2021 © National Institute for Health and Care Excellence 2020. All rights reserved Page 1 of 2 NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE Single Technology Appraisal Semaglutide for managing overweight and obesity ID3850 stakeholder list Consultees Commentators (no right to submit or appeal) Company • Novo Nordisk (semaglutide) Patient/carer groups • Black Health Agency for Equal…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d18"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip rust">rule bug</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>administrative</ins></div>
+<p class="why">Page 1 is &#x27;Appendix C stakeholder list&#x27; - a consultee/commentator roster. Role primary_decision comes from the catch-all published-lifecycle rule.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>final-matrix.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for 12-17 (TA910)/History/Invitation to participate/final-matrix.pdf</p>
+<p class="meta"><span>3 pages</span><span class="dot"></span><span>id 8a9f4232eb38</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Appendix C Stakeholder list for the evaluation of semaglutide for managing overweight and obesity in young people aged 12 to 17 ID6139 Issue date: March 2023 © National Institute for Health and Care Excellence 2023. All rights reserved. Page 1 of 3 NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE Single Technology Appraisal Semaglutide for managing overweight and obesity in young people aged 12 to 17 ID6139 Stakeholder List Consultees Commentators (no right to submit or appeal) Company • Novo Nordisk (semaglutide)…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d19"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip rust">rule bug</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>administrative</ins></div>
+<p class="why">Page 1 is &#x27;Appendix C Stakeholder list for the evaluation of semaglutide ... ID6139&#x27;. Role primary_decision comes from the catch-all published-lifecycle rule.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>801.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Final draft guidance/801.pdf</p>
+<p class="meta"><span>4 pages</span><span class="dot"></span><span>id 5a72a6326ec8</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Technology appraisals: Guidance development Equality impact assessment for the single technology appraisal of semaglutide for reducing the risk of major adverse cardiovascular events in people with cardiovascular disease and overweight or obesity 1 of 4 Issue date: March 2026 NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE HEALTH TECHNOLOGY APPRAISAL PROGRAMME Equality impact assessment – Guidance development STA – Semaglutide for reducing the risk of major adverse cardiovascular events in people with cardiovascu…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d20"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>equality_impact_assessment</ins></div>
+<p class="why">Page 1 header reads &#x27;Equality impact assessment - Guidance development&#x27;; filename &#x27;801.pdf&#x27; carries no signal so the folder rule mislabelled it.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d21"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">An EIA supports the appraisal; it is not the decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>supporting-documentation-3.xlsx</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Final draft guidance/supporting-documentation-3.xlsx</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id eef079e1753f</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Analyst please hide sheet once complete. Notes for analysts: how to complete this sheet The topic-specific sections where formulae may need to be changed are highlighted in yellow Dropdowns Dropdowns Current selections Current selections Costing template Inputs Unit costs Admin cost staff grade 1) Ensure the formulae in D13 to E18are updated. The formula in D13 to be amended is below - amend the red &#x27;2&#x27; where necessary. Typically use 2 and 3 or 5 and 6. Per 100,000 population PER100K Organisation type Dropdown code…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d22"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>resource_impact</ins></div>
+<p class="why">Sheet content is a NICE resource-impact costing template (population data, unit costs, organisation dropdowns), not draft guidance.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d23"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.80</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">A costing template supports implementation; it is not a decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>supporting-documentation.docx</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Final draft guidance/supporting-documentation.docx</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id 0bb6e070d25c</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Semaglutide for preventing major cardiovascular events in people with cardiovascular disease and overweight or obesity dd Month 2026 Resource impact summary report This summary report is based on the NICE assumptions used in the resource impact template. Users can amend the ‘Inputs and eligible population’ and ‘Unit costs’ worksheets in the template to reflect local data and assumptions. Guidance recommendation(s) See NICE&#x27;s recommendation(s) on Semaglutide for preventing major cardiovascular events in people with …</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d24"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>draft_guidance</del><span class="arw">&rarr;</span><ins>resource_impact</ins></div>
+<p class="why">Page 1 reads &#x27;Resource impact summary report ... based on the NICE assumptions used in the resource impact template&#x27;.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d25"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.85</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">A resource impact summary supports implementation; it is not a decision document.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>final-matrix.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Invitation to participate/final-matrix.pdf</p>
+<p class="meta"><span>4 pages</span><span class="dot"></span><span>id 611561b3f343</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Appendix C Stakeholder list for the evaluation of semaglutide for preventing major cardiovascular events in people with cardiovascular disease and overweight or obesity [ID6441] Issue date: June 2025 © National Institute for Health and Care Excellence 2025. All rights reserved. 1 of 4 NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE Single Technology Appraisal Semaglutide for preventing major cardiovascular events in people with cardiovascular disease and overweight or obesity [ID6441] Stakeholder List Provisional…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d26"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip rust">rule bug</span><span class="conf">conf 0.95</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>administrative</ins></div>
+<p class="why">Page 1 is &#x27;Appendix C Stakeholder list ... [ID6441]&#x27;. Role primary_decision comes from the catch-all published-lifecycle rule.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>supporting-documentation-2.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Invitation to participate/supporting-documentation-2.pdf</p>
+<p class="meta"><span>11 pages</span><span class="dot"></span><span>id fba25ef477c8</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>Review proposal outcome: semaglutide for managing overweight and obesity [TA875 and TA910] © NICE 2025. All rights reserved. Subject to Notice of rights. 1 of 11 Review proposal of semaglutide for managing overweight and obesity [TA875 and TA910] Review proposal outcome This document outlines the review proposal and outcome for semaglutide for managing overweight and obesity in adults (TA875) and in young people aged 12 to 17 years (TA910). The proposal included incorporating the licence extension of semaglutide fo…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d27"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip slate">uncertain</span><span class="conf">conf 0.65</span></div>
+<div class="swap"><del>administrative</del><span class="arw">&rarr;</span><ins>other</ins></div>
+<p class="why">Page 1 reads &#x27;Review proposal outcome: semaglutide for managing overweight and obesity [TA875 and TA910]&#x27; - a substantive review-scheduling decision, which has no exact match in the controlled vocabulary.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d28"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.80</span></div>
+<div class="swap"><del>primary_decision</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">The document records the outcome of a review proposal affecting TA875/TA910; it informs but does not constitute an appraisal decision.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d29"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">relevance</code><span class="chip amber">disagree</span><span class="conf">conf 0.75</span></div>
+<div class="swap"><del>exclude</del><span class="arw">&rarr;</span><ins>medium</ins></div>
+<p class="why">Contains substantive statements about whether TA875 and TA910 will be updated; not administrative noise to be excluded.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>26956-Semaglutide-for-Obesity-with-Cardiovascular-Disease-V1.0-OCT2023-NON-CONF.pdf</h3>
+<p class="path">Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/History/Topic selection/26956-Semaglutide-for-Obesity-with-Cardiovascular-Disease-V1.0-OCT2023-NON-CONF.pdf</p>
+<p class="meta"><span>7 pages</span><span class="dot"></span><span>id e73e4ae2e162</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>This briefing reflects the evidence available at the time of writing and a limited literature search. It is not intended to be a definitive statement on the safety, efficacy or effectiveness of the health technology covered and should not be used for commercial purposes or commissioning without additional information. A version of the briefing was sent to the company for a factual accuracy check. The company was available to comment. Copyright © National Institute for Health and Care Research Innovation Observatory…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d30"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_type</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>company_submission</del><span class="arw">&rarr;</span><ins>research</ins></div>
+<p class="why">Page 1 is a NIHR Innovation Observatory briefing (&#x27;Copyright National Institute for Health and Care Research Innovation Observatory&#x27;), not a company evidence submission.</p>
+</div></li><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d31"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">document_role</code><span class="chip amber">disagree</span><span class="conf">conf 0.80</span></div>
+<div class="swap"><del>primary_evidence</del><span class="arw">&rarr;</span><ins>supporting_evidence</ins></div>
+<p class="why">A horizon-scan briefing supports topic selection rather than serving as primary appraisal evidence.</p>
+</div></li></ul></article>
+<article class="doc">
+<header class="doc-h">
+<h3>Project information _ Semaglutide for treating obesity-related heart failure with preserved ejection fraction [TSID11788] _ Guidance _ NICE.html</h3>
+<p class="path">Technology appraisal guidance/Topic Prioritisation/Project information _ Semaglutide for treating obesity-related heart failure with preserved ejection fraction [TSID11788] _ Guidance _ NICE.html</p>
+<p class="meta"><span>1 pages</span><span class="dot"></span><span>id 099655b6f9f1</span></p>
+</header>
+<figure class="src"><figcaption>source &mdash; page 1</figcaption><blockquote>You are here: Home NICE Guidance Conditions and diseases Cardiovascular conditions Heart failure Semaglutide for treating obesity-related heart failure with preserved ejection fraction [TSID11788] Topic prioritisation Project information Status: Topic prioritisation Technology type: Medicine Decision: Not selected Reason for decision: Not eligible for Health Technology Evaluation guidance Rationale: Following information received from the company that the extension to their marketing authorisation for semaglutide w…</blockquote></figure>
+<ul class="rls"><li class="rl">
+<label class="tick"><input type="checkbox" data-k="d32"><span></span></label>
+<div class="rl-b">
+<div class="rl-h"><code class="fld">asset_name</code><span class="chip amber">disagree</span><span class="conf">conf 0.90</span></div>
+<div class="swap"><del>Project information _ Semaglutide for treating obesity-related heart failure with preserved ejection fraction</del><span class="arw">&rarr;</span><ins>Semaglutide</ins></div>
+<p class="why">Page title is &#x27;Semaglutide for treating obesity-related heart failure with preserved ejection fraction&#x27;; original value retained the page-title prefix.</p>
+</div></li></ul></article>
+</section>
+
+<section>
+  <div class="sec-h">
+    <div><h2>Extracted evidence</h2><p class="note">Left column is the normalised value for a database. Right column is the untouched source sentence &mdash; that is the half that is verified.</p></div>
+    <span class="prog" id="p2">0 / 58 reviewed</span>
+  </div>
+  <div class="tbl-wrap"><table><tbody><tr class="grp"><th colspan="4"><code>recommendation</code><span class="n">5</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e1"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p1</span><span class="fn">674.pdf</span></td>
+<td class="c-val"><p class="val">Final draft guidance recommends semaglutide up to 2.4 mg once weekly for reducing MACE risk in adults with established CVD and BMI of at least 27.</p></td>
+<td class="c-q"><blockquote>Semaglutide (up to a maintenance dose of 2.4 mg once weekly) can be used, within its marketing authorisation, alongside a reduced-calorie diet and increased physical activity, as an option for reducing the risk of a major adverse cardiovascular event (that is, cardiovascular death, non- fatal myocardial infarction or non-fatal stroke) in adults with both:</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e2"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p4</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Semaglutide up to 2.4 mg once weekly is recommended for reducing the risk of major adverse cardiovascular events in adults with established CVD and BMI of at least 27.</p></td>
+<td class="c-q"><blockquote>Semaglutide (up to a maintenance dose of 2.4 mg once weekly) can be used, within its marketing authorisation, alongside a reduced-calorie diet and increased physical activity, as an option for reducing the risk of a major adverse cardiovascular event (that is, cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with both:</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e3"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p4</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Semaglutide is recommended for weight management in adults only if used for a maximum of 2 years within a specialist weight management service providing multidisciplinary management.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Semaglutide is recommended as an option for weight management, including weight loss and weight maintenance, alongside a reduced-calorie diet and increased physical activity in adults, only if: • it is used for a maximum of 2 years, and within a specialist weight management service providing multidisciplinary management of overweight or obesity (including but not limited to tiers 3 and 4), and</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e4"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p4</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Stopping rule: consider stopping semaglutide if less than 5% of initial weight is lost after 6 months.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Consider stopping semaglutide if less than 5% of the initial weight has been lost after 6 months of treatment.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e5"><span></span></label></td>
+<td class="c-src"><code class="ap">TA910</code><span class="pg">p3</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">NICE was unable to make a recommendation because Novo Nordisk did not intend to make an evidence submission; the appraisal was terminated.</p></td>
+<td class="c-q"><blockquote>NICE is unable to make a recommendation about the use in the NHS of semaglutide for managing overweight and obesity in young people aged 12 to 17 years. This is because Novo Nordisk has confirmed that it does not intend to make an evidence submission for the appraisal.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>icer</code><span class="n">5</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e6"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p15</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">ICERs ranged from £6,878 (EAG approach) to £14,594 (company approach) per QALY gained.</p></td>
+<td class="c-q"><blockquote>When including this assumption, the ICERs ranged from £6,878 (using the EAG&#x27;s approach to adjusting cardiovascular-event rates) to £14,594 (using the company&#x27;s approach to adjusting cardiovascular-event rates).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e7"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p24</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Versus liraglutide: company base case dominant; ERG base case £600 per QALY gained.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>the company&#x27;s base-case ICER was dominant (that is, semaglutide is more effective and costs less than liraglutide). The ERG&#x27;s base-case ICER was £600 per QALY gained.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e8"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p25</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Versus diet plus exercise in the company&#x27;s original target population: company base case £14,827 per QALY; ERG base case £16,337 per QALY.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>For this population, the company&#x27;s base-case ICER was £14,827 per QALY gained and the ERG&#x27;s base-case ICER was £16,337 per QALY gained.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e9"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p25</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Scenario: mean starting BMI of 32.5 raises the ICER from £16,337 to £22,192 per QALY gained.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Scenario analyses done by the ERG showed that, if the mean starting BMI was 32.5 kg/m 2, the ICER increased from the base case of £16,337 per QALY gained (including a mean starting BMI of 38.7 kg/m 2) to £22,192 per QALY gained.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e10"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p25</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Scenario: loss of weight advantage over 2 years raises the ICER to £21,060; including people with type 2 diabetes raises it to £21,277 per QALY gained.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The ERG&#x27;s scenario analysis assuming a loss of weight advantage over 2 years rather than 3 years increased the ICER to £21,060 per QALY gained. The company&#x27;s scenario analysis including people with type 2 diabetes in the model increased the ICER to £21,277 per QALY gained.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>economic_evidence</code><span class="n">6</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e11"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p3</span><span class="fn">resource-impact-summary-report-pdf</span></td>
+<td class="c-val"><p class="val">Additional healthy lifestyle counselling cost was uncertain but would need to be substantial to change cost effectiveness, because ICERs were low.</p></td>
+<td class="c-q"><blockquote>The evaluation committee concluded that the additional cost of introducing healthy lifestyle counselling for people having semaglutide compared with standard care was uncertain. But it also concluded that, because the incremental cost-effectiveness ratios were low, the additional cost would need to be substantial for semaglutide not to be cost effective.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e12"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p12</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">The company developed a state-transition model with people entering in the established CVD health state.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The company developed a state-transition model. People entered the model in the &#x27;established CVD&#x27; health state (see section 3.1).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e13"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p15</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Preferred ICERs were substantially lower than £20,000 per QALY gained.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The lead team discussed that its preferred ICERs were substantially lower than £20,000 per quality-adjusted life year (QALY) gained.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e14"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p3</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">A local resource impact template is used because semaglutide and liraglutide list-price discounts are commercial in confidence.</p></td>
+<td class="c-q"><blockquote>This report is supported by a local resource impact template because semaglutide and liraglutide have discounts to their list price which is commercial in confidence.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e15"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p16</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">The company submitted a cohort-transition model with 11 health states covering 2 subgroups.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The company submitted a cohort-transition model with 11 health states to estimate the cost effectiveness of semaglutide in 2 subgroups:</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e16"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p23</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Because of uncertainty the committee required high confidence the ICER was at the lower end of the £20,000 to £30,000 per QALY acceptability range.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Based on these uncertainties, the committee agreed that it needed a high level of confidence that the ICER was at the lower end of the range for acceptable cost effectiveness (£20,000 to £30,000 per QALY gained).</blockquote></td></tr><tr class="grp"><th colspan="4"><code>costs</code><span class="n">8</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e17"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p3</span><span class="fn">674.pdf</span></td>
+<td class="c-val"><p class="val">List price at final draft guidance stage: 2.4 mg £175.80, 1.7 mg £124.53, 0.25/0.5/1.0 mg £73.25 per pack.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The list price of semaglutide 2.4 mg is £175.80 per pack, of 1.7 mg is £124.53 per pack, and of 0.25 mg, 0.5 mg and 1.0 mg is £73.25 per pack (excluding VAT; BNF online accessed March 2026). Each pack contains 1 pen that delivers 4 doses.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e18"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p3</span><span class="fn">674.pdf</span></td>
+<td class="c-val"><p class="val">At final draft guidance stage the arrangement was termed a commercial access agreement, later published as a commercial arrangement.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The company has a commercial access agreement. This makes semaglutide available to the NHS with a discount. The details of this agreement are commercial in confidence.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e19"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p4</span><span class="fn">resource-impact-summary-report-pdf</span></td>
+<td class="c-val"><p class="val">A commercial arrangement makes semaglutide available to the NHS at a discount.</p></td>
+<td class="c-q"><blockquote>The company has a commercial arrangement. This makes semaglutide available to the NHS at a discount.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e20"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p6</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">List price: 2.4 mg £175.80 per pack; 1.7 mg £124.53; 0.25/0.5/1.0 mg £73.25 (excluding VAT, BNF March 2026).</p></td>
+<td class="c-q"><blockquote>The list price of semaglutide 2.4 mg is £175.80 per pack, of 1.7 mg is £124.53 per pack, and of 0.25 mg, 0.5 mg and 1.0 mg is £73.25 per pack (excluding VAT; BNF online accessed March 2026). Each pack contains 1 pen that delivers 4 doses.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e21"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p6</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">List price: 2.4 mg £175.80 per pack; 1.7 mg £124.53 per pack; 0.25/0.5/1.0 mg £73.25 per pack (excluding VAT).</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The list price of semaglutide (Wegovy) 2.4 mg is £175.80 per pack, of 1.7 mg is £124.53 per pack, and of 0.25 mg, 0.5 mg and 1.0 mg is £73.25 per pack (excluding VAT; company communication). Each pack contains 1 pen that delivers 4 doses.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e22"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p9</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">Home-delivery dispensing in secondary care incurs £50 per month administrative costs after the stopping rule is reached.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Medicines prescribed in secondary care and dispensed by home delivery incur £50 per month administrative costs to cover any prescribing overheads after reaching any stopping rule, but have no administration costs when being dispensed in secondary care before reaching the stopping rule.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e23"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p9</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">20% VAT is incurred for all drugs prescribed and administered in secondary care.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>20% VAT is incurred for all drugs prescribed and administered in secondary care, but this can be amended locally.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e24"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p24</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">ERG assumed an annual sleep apnoea cost of £274 versus the company&#x27;s £1,081.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>the annual cost of sleep apnoea is £274 (compared with the company&#x27;s assumption of £1,081).</blockquote></td></tr><tr class="grp"><th colspan="4"><code>resource_use</code><span class="n">8</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e25"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p4</span><span class="fn">resource-impact-summary-report-pdf</span></td>
+<td class="c-val"><p class="val">Around 2.5 million people in England have established cardiovascular disease; about half have a BMI of 27.0 or more.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>There are around 2.5 million people in England with established cardiovascular disease. About half of these people have a body mass index (BMI) of 27.0 kg/m 2 or more.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e26"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p4</span><span class="fn">resource-impact-summary-report-pdf</span></td>
+<td class="c-val"><p class="val">Total eligible population is around 1.21 million, falling to around 1.14 million by year 3 as GLP-1 use in other indications increases.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>This gives a total eligible population of around 1.21 million people in England. But this population will reduce further over time as GLP-1 use in other indications increases to around 1.14 million people by year 3.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e27"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p2</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">By 2027-28 around 4.2 million people are eligible; about 49,000 will access specialist weight management each year.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Around 4.2 million people with at least 1 weight-related comorbidity and a BMI of at least 35.0 kg/m2 or between 30.0 kg/m2 and 34.9 kg/m2 who meet the criteria for referral to specialist weight management services are eligible for treatment with semaglutide and about 49,000 people will access specialist weight management each year after adjusting for predicted population growth.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e28"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p2</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">Around 46,500 people will have semaglutide each year by 2027-28.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Around 46,500 people will have semaglutide each year after adjusting for predicted population growth in as shown in table 1.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e29"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p6</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">Over 40 years for 45,000 treated people, 18.6 cardiovascular events and 192.0 knee replacements are avoided.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Table 3 shows the number of cardiac events and knee replacement surgeries saved over a 40 year period if 45,000 people are treated with semaglutide.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e30"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p7</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">Specialist weight management capacity is expected to rise from around 45,000 to around 49,000 over 5 years.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Capacity in specialist weight management services is expected to increase from around 45,000 to around 49,000 over the next 5 years.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e31"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p7</span><span class="fn">resource-impact-report-pdf-1543105</span></td>
+<td class="c-val"><p class="val">Around 12,963,000 adults in England have a BMI of 30.0-39.9; around 8,996,000 of them have 1 or more weight-related comorbidities.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>There are around 12,963,000 adults in England with a BMI of 30.0 kg/m2 to 39.9 kg/m2. Of these adults there are around 8,996,000 with 1 or more weight-related comorbidities</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e32"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p26</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Significantly expanding the treated population would have big implications for NHS service delivery.</p></td>
+<td class="c-q"><blockquote>There would therefore be big implications for NHS service delivery if the population were to be significantly expanded as in the company&#x27;s original target population.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>patient_population</code><span class="n">5</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e33"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p5</span><span class="fn">674.pdf</span></td>
+<td class="c-val"><p class="val">SELECT enrolled 17,604 people with a BMI of at least 27 kg/m2 and established CVD.</p></td>
+<td class="c-q"><blockquote>It enrolled 17,604 people with a BMI of at least 27 kg/m2 and established CVD.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e34"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p9</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">SELECT enrolled 17,604 people with BMI of at least 27 and established CVD.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>It enrolled 17,604 people with a BMI of at least 27 kg/m 2 and established CVD.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e35"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p16</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Population: established CVD (previous MI, stroke or PAD) and a BMI of at least 27.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>Clinical trial evidence shows that semaglutide plus standard care reduces the risk of a MACE compared with placebo plus standard care for people with established CVD (previous MI, stroke or PAD) and a BMI of at least 27 kg/m 2.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e36"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p12</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">The appropriate population is people at the highest risk for the adverse effects of obesity, i.e. those eligible for specialist weight management services.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The committee concluded that the appropriate population for semaglutide comprises people at the highest risk for the adverse effects of obesity. This is the population eligible for specialist weight management services.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e37"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p13</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">STEP 1 BMI distribution: 6.0% overweight, 32.8% obesity category 1, 61.2% obesity categories 2 or 3.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>In the trial, 6.0% of people were categorised as having overweight (BMI of 27.0 kg/m 2 to 29.9 kg/m 2), 32.8% were categorised as having obesity category 1 (BMI of 30.0 kg/m 2 to 34.9 kg/m 2) and 61.2% were categorised as having obesity categories 2 or 3 (BMI of at least 35.0 kg/m 2).</blockquote></td></tr><tr class="grp"><th colspan="4"><code>intervention</code><span class="n">2</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e38"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p6</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Semaglutide (Wegovy, Novo Nordisk), indicated as an adjunct to reduced-calorie diet and increased physical activity to reduce MACE risk in adults with established CVD and BMI &gt;=27.</p></td>
+<td class="c-q"><blockquote>Semaglutide (Wegovy, Novo Nordisk) is indicated &#x27;as an adjunct to a reduced- calorie diet and increased physical activity to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established cardiovascular disease and either obesity or overweight (body mass index [BMI] ≥27 kg/m 2)&#x27;.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e39"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p6</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Semaglutide (Wegovy, Novo Nordisk), indicated as an adjunct to reduced-calorie diet and increased physical activity for weight management in adults with BMI &gt;=30, or &gt;=27 to &lt;30 with at least one weight-related comorbidity.</p></td>
+<td class="c-q"><blockquote>Semaglutide (Wegovy, Novo Nordisk) is &#x27;indicated as an adjunct to a reduced- calorie diet and increased physical activity for weight management, including weight loss and weight maintenance, in adults with an initial Body Mass Index (BMI) of ≥30 kg/m 2 (obesity), or ≥27 kg/m 2 to &lt;30 kg/m 2 (overweight) in the presence of at least one weight-related comorbidity&#x27;.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>comparator</code><span class="n">3</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e40"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p9</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Comparator was placebo plus standard care (n=8,801) versus semaglutide plus standard care (n=8,803).</p></td>
+<td class="c-q"><blockquote>The trial compared subcutaneous once-weekly semaglutide plus standard care (n=8,803) with placebo plus standard care (n=8,801).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e41"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p12</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Comparators: weight management support, diet and exercise (BMI &gt;=30 plus comorbidity); liraglutide plus weight management support (BMI &gt;=35 with non-diabetic hyperglycaemia and high CV risk).</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The committee concluded that the appropriate comparators for semaglutide were: • weight management support, diet and exercise for people with a BMI of 30 kg/m 2 or more and at least 1 weight-related comorbidity • liraglutide plus weight management support, diet and exercise for people with a BMI of 35 kg/m 2 or more, non-diabetic hyperglycaemia and a high risk of cardiovascular disease.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e42"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p12</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Orlistat was excluded as a comparator because it is not often used in practice.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The company proposed that orlistat should not be considered a comparator for semaglutide because it is not often used in practice.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>clinical_effectiveness</code><span class="n">4</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e43"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p5</span><span class="fn">674.pdf</span></td>
+<td class="c-val"><p class="val">Statistically significant reduction in first MACE: HR 0.80 (95% CI 0.72 to 0.90).</p></td>
+<td class="c-q"><blockquote>There was a statistically significant reduction in the risk of first MACE with semaglutide compared with placebo (hazard ratio [HR] 0.80; 95% confidence interval [CI] 0.72 to 0.90).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e44"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p9</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Statistically significant reduction in first MACE with semaglutide versus placebo: HR 0.80 (95% CI 0.72 to 0.90).</p></td>
+<td class="c-q"><blockquote>There was a statistically significant reduction in the risk of first MACE with semaglutide compared with placebo (hazard ratio [HR] 0.80; 95% confidence interval [CI] 0.72 to 0.90).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e45"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p15</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Versus placebo in STEP 1 full trial population, the difference in mean percentage change in body weight at 68 weeks was -12.4%.</p></td>
+<td class="c-q"><blockquote>Weight-related outcomes favoured semaglutide compared with placebo in the full trial population. The difference in mean percentage change in body weight at 68 weeks was -12.4%.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e46"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p16</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Versus liraglutide in STEP 8, the difference in mean percentage change in body weight at 68 weeks was -9.38%.</p></td>
+<td class="c-q"><blockquote>Results for the full trial population supported the results from the indirect treatment comparison. The difference in mean percentage change in body weight at 68 weeks was -9.38%.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>magnitude_of_benefit</code><span class="n">5</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e47"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p9</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Secondary endpoints on MACE components: non-fatal MI HR 0.72 (95% CI 0.61 to 0.85); non-fatal stroke HR 0.93 (95% CI 0.74 to 1.15).</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>• non-fatal MI (HR 0.72, 95% CI 0.61 to 0.85) • non-fatal stroke (HR 0.93, 95% CI 0.74 to 1.15)</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e48"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p10</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Coronary revascularisation HR 0.77 (0.68-0.87); hospitalisation for unstable angina HR 0.87 (0.67-1.13); heart failure hospitalisation HR 0.79 (0.60-1.03).</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>• coronary revascularisation (HR 0.77, 95% CI 0.68 to 0.87) • hospitalisation for unstable angina (HR 0.87, 95% CI 0.67 to 1.13) • heart failure hospitalisation or urgent heart failure visit (HR 0.79, 95% CI 0.60 to 1.03)</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e49"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p10</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">Cardiovascular death HR 0.85 (95% CI 0.71 to 1.01); all-cause death HR 0.81 (95% CI 0.77 to 0.93).</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>• cardiovascular death (HR 0.85, 95% CI 0.71 to 1.01) • all-cause death (HR 0.81; 95% CI: 0.77 to 0.93).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e50"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p15</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Shift from non-diabetic hyperglycaemia to normoglycaemia: 79.8% with semaglutide vs 39.1% with placebo (40.7% treatment difference) in the full trial population.</p></td>
+<td class="c-q"><blockquote>The proportion who shifted from non-diabetic hyperglycaemia to normoglycaemia in the full trial population was 79.8% with semaglutide compared with 39.1% with placebo (40.7% treatment difference).</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e51"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p15</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Shift from non-diabetic hyperglycaemia to normoglycaemia: 79.2% with semaglutide vs 20.0% with placebo (59.2% treatment difference) in the post-hoc subgroup.</p></td>
+<td class="c-q"><blockquote>The proportion who shifted from non- diabetic hyperglycaemia to normoglycaemia in the post-hoc population was 79.2% with semaglutide compared with 20.0% with placebo (59.2% treatment difference).</blockquote></td></tr><tr class="grp"><th colspan="4"><code>uncertainty</code><span class="n">4</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e52"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p13</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">The company&#x27;s estimates of treatment stopping, and hence semaglutide costs, were uncertain.</p></td>
+<td class="c-q"><blockquote>It noted that, without this analysis, the company&#x27;s estimates of treatment stopping, and so the costs associated with semaglutide, were uncertain.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e53"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p19</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">Assumptions about the rate of weight regain after stopping treatment were very uncertain.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The clinical experts noted that the assumptions around the rate of weight gain after treatment were very uncertain.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e54"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p22</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">No data were available on the effect of semaglutide on long-term cardiovascular outcomes.</p><span class="chip rust" title="flagged conflict by detect_conflicts">conflict</span></td>
+<td class="c-q"><blockquote>The committee accepted that there was no data available on the effect of semaglutide treatment on long-term cardiovascular outcomes.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e55"><span></span></label></td>
+<td class="c-src"><code class="ap">TA910</code><span class="pg">p3</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">The company judged there was not enough evidence for risk equations linking weight loss to long-term outcomes, or for utility estimates, in ages 12 to 17.</p></td>
+<td class="c-q"><blockquote>Novo Nordisk considers that, at this time, there is not enough evidence to support economic modelling for this population. In particular, there is not enough evidence for the risk equations that explore the link between weight loss and long-term outcomes in young people aged 12 to 17 years and utility estimates that adequately capture the full impact on their quality of life.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>evidence_duration</code><span class="n">1</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e56"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p19</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">No evidence exists for longer-term use of semaglutide, including maintenance treatment.</p></td>
+<td class="c-q"><blockquote>There is no evidence for longer-term use of semaglutide available, including evidence for maintenance treatment.</blockquote></td></tr><tr class="grp"><th colspan="4"><code>commercial_arrangement</code><span class="n">2</span></th></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e57"><span></span></label></td>
+<td class="c-src"><code class="ap">TA1152</code><span class="pg">p6</span><span class="fn">semaglutide-for-reducing-the-risk-</span></td>
+<td class="c-val"><p class="val">A commercial arrangement makes semaglutide available to the NHS at a discount; details are commercial in confidence.</p></td>
+<td class="c-q"><blockquote>The company has a commercial arrangement. This makes semaglutide available to the NHS with a discount. The details of this arrangement are commercial in confidence.</blockquote></td></tr><tr>
+<td class="c-tick"><label class="tick"><input type="checkbox" data-k="e58"><span></span></label></td>
+<td class="c-src"><code class="ap">TA875</code><span class="pg">p6</span><span class="fn">semaglutide-for-managing-overweigh</span></td>
+<td class="c-val"><p class="val">A commercial arrangement provides semaglutide to the NHS at a discount whose size is commercial in confidence.</p></td>
+<td class="c-q"><blockquote>The company has a commercial arrangement. This makes semaglutide available to the NHS with a discount. The size of the discount is commercial in confidence.</blockquote></td></tr></tbody></table></div>
+</section>
+
+<section>
+  <div class="sec-h"><div><h2>Known problems</h2><p class="note">Found while running this, not caused by it.</p></div></div>
+  <div class="issues">
+    <div class="issue">
+      <h3>The conflict detector fires on 59% of items</h3>
+      <p><code>detect_conflicts()</code> flagged 34 of 58 items, including all four TA875 ICERs against each other. They are not contradictory &mdash; they are different comparators and scenarios.</p>
+      <p>It flags any two same-field items sharing under 70% word overlap, but the extraction prompt explicitly asks for separate items per distinct value. Richer extraction makes this fire <em>more</em>. The flag currently carries no information.</p>
+    </div>
+    <div class="issue">
+      <h3>A catch-all rule mislabels clerical documents as decisions</h3>
+      <p><code>(None, published, primary_decision, 0.5)</code> in <code>classification.py</code> assigns <code>primary_decision</code> to anything in a published folder that matched no earlier rule. Interests registers and stakeholder matrices are landing as decision documents. Four cases here, marked <em>rule bug</em> rather than <em>disagree</em>.</p>
+    </div>
+    <div class="issue">
+      <h3>Values are prose, not columns &mdash; and there is no outcome label</h3>
+      <p>Every value is a sentence. Nothing parses <em>&ldquo;company base case &pound;14,827 per QALY&rdquo;</em> into a typed field, and nothing records the appraisal outcome. Both are needed before any of this feeds a prediction model.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><div><h2>Files</h2><p class="note">Everything below is in the repo.</p></div></div>
+  <div class="files">
+    <div class="file"><code>data/semaglutide/extracted_evidence.jsonl</code><span>58 evidence items &mdash; the main output</span></div>
+    <div class="file"><code>data/classification_disagreements.jsonl</code><span>the 32 corrections, machine-readable</span></div>
+    <div class="file"><code>data/classification_verification.jsonl</code><span>all 308 verdicts including agreements</span></div>
+    <div class="file"><code>data/classification_verified.jsonl</code><span>original labels plus verification columns; originals untouched</span></div>
+    <div class="file"><code>scripts/audit_semaglutide_output.py</code><span>independent re-verification &mdash; run this first</span></div>
+    <div class="file"><code>prompts/m25_verification.md</code><span>hardened verification prompt</span></div>
+    <div class="file"><code>prompts/m3_extraction.md</code><span>hardened extraction prompt</span></div>
+  </div>
+</section>
+
+<footer>
+  Produced by Claude Opus 5 reading pages.jsonl directly, standing in for the Gemini calls.<br>
+  Page selection, quote verification, consensus and all writers are the repository&rsquo;s own code &mdash; only the model judgement was substituted.<br>
+  Ticks are stored in this browser only. Nothing is sent anywhere.
+</footer>
+</div>
+
+<script>
+(function(){
+  var K="sema-review-v1", st={};
+  try{ st=JSON.parse(localStorage.getItem(K)||"{}")||{}; }catch(err){ st={}; }
+  function count(pre,el,tot){
+    var n=0,i;for(i in st){if(st[i]&&i.charAt(0)===pre)n++;}
+    var t=document.getElementById(el); if(t)t.textContent=n+" / "+tot+" reviewed";
+  }
+  var boxes=document.querySelectorAll('input[type=checkbox][data-k]');
+  Array.prototype.forEach.call(boxes,function(b){
+    var k=b.getAttribute("data-k");
+    if(st[k]){ b.checked=true; mark(b,true); }
+    b.addEventListener("change",function(){
+      st[k]=b.checked; mark(b,b.checked);
+      try{ localStorage.setItem(K,JSON.stringify(st)); }catch(err){}
+      count("d","p1",32); count("e","p2",58);
+    });
+  });
+  function mark(b,on){
+    var row=b.closest("li.rl")||b.closest("tr");
+    if(row)row.classList.toggle("done",on);
+  }
+  count("d","p1",32); count("e","p2",58);
+})();
+</script>
