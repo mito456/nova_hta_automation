@@ -1,0 +1,118 @@
+"""TA1152 (semaglutide, cardiovascular indication) prose extraction.
+
+The only appraisal in the corpus with a hard clinical outcome (MACE) rather
+than a weight surrogate, and the only one run as a streamlined evaluation.
+"""
+FG = "dc2ace84"     # Guidance/ -> published_guidance / final_publication
+FDG = "2a968d69"    # 674.pdf final draft guidance -> fad_fdg
+SCOPE = "d3cefdff"  # final-scope.pdf -> scoping
+
+PROSE = [
+# ---- ground_truth ---------------------------------------------------------
+("ground_truth.recommendation_class", "recommended_with_restrictions", FG, 4,
+ "Semaglutide (up to a maintenance dose of 2.4 mg once weekly) can be used, within its marketing authorisation, alongside a reduced-calorie diet and increased physical activity, as an option for reducing the risk of a major adverse cardiovascular event (that is, cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with both:",
+ 0.98, "committee"),
+("ground_truth.restriction_components.bmi_floor", 27.0, FG, 16,
+ "Clinical trial evidence shows that semaglutide plus standard care reduces the risk of a MACE compared with placebo plus standard care for people with established CVD (previous MI, stroke or PAD) and a BMI of at least 27 kg/m 2.",
+ 0.96, "committee"),
+("ground_truth.restriction_components.commercial_arrangement_condition", True, FG, 4,
+ "Semaglutide can only be used if the company provides it according to the commercial arrangement.",
+ 0.96, "committee"),
+("ground_truth.implementation_period_months", 3, FG, 5,
+ "Semaglutide must be funded in England within 90 days of final publication of this guidance.",
+ 0.95, "committee"),
+("ground_truth.recommendation_rationale", "cost-effectiveness estimates within the acceptable range", FG, 5,
+ "The cost-effectiveness estimates for semaglutide are within the range that NICE considers an acceptable use of NHS resources. So, it can be used.",
+ 0.97, "committee"),
+
+# ---- appraisal / process --------------------------------------------------
+("appraisal.evaluation_process_type", "streamlined_evaluation", FG, 8,
+ "This topic was done as a streamlined evaluation by the committee chair, vice chair and a subset of committee members (from here, the lead team).",
+ 0.97, "committee"),
+
+# ---- decision_population --------------------------------------------------
+("decision_population.marketing_authorisation_population", "established CVD and BMI >=27", FG, 6,
+ "Semaglutide (Wegovy, Novo Nordisk) is indicated 'as an adjunct to a reduced- calorie diet and increased physical activity to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established cardiovascular disease and either obesity or overweight (body mass index [BMI] ≥27 kg/m 2)'.",
+ 0.97, "marketing_authorisation"),
+("decision_population.comparators_accepted_by_committee", "standard care (lifestyle changes plus medicines to reduce cardiovascular risk)", FG, 8,
+ "Standard care for CVD includes lifestyle changes and medicines aimed at reducing the risk of secondary cardiovascular events. Lifestyle changes include improving diet, increasing physical activity, reducing alcohol intake, stopping smoking and managing weight.",
+ 0.96, "committee"),
+("decision_population.care_pathway_position", "additional option alongside standard care for secondary prevention", FG, 8,
+ "Semaglutide is positioned as another treatment option alongside standard care for the secondary prevention of cardiovascular events.",
+ 0.96, "committee"),
+("decision_population.treatment_setting_proposed", "not specified", FG, 5,
+ "This guidance does not specify which setting semaglutide should be used in.",
+ 0.95, "committee"),
+("decision_population.list_price", "£175.80 (2.4mg), £124.53 (1.7mg), £73.25 (0.25/0.5/1.0mg) per pack", FG, 6,
+ "The list price of semaglutide 2.4 mg is £175.80 per pack, of 1.7 mg is £124.53 per pack, and of 0.25 mg, 0.5 mg and 1.0 mg is £73.25 per pack (excluding VAT; BNF online accessed March 2026).",
+ 0.98, "company"),
+("decision_population.commercial_arrangement_present", True, FG, 6,
+ "The company has a commercial arrangement. This makes semaglutide available to the NHS with a discount. The details of this arrangement are commercial in confidence.",
+ 0.97, "company"),
+("decision_population.commercial_arrangement_type_changed", "termed a 'commercial access agreement' at final draft guidance, 'commercial arrangement' when published", FDG, 3,
+ "The company has a commercial access agreement. This makes semaglutide available to the NHS with a discount. The details of this agreement are commercial in confidence.",
+ 0.93, "company"),
+
+# ---- clinical_evidence ----------------------------------------------------
+("clinical_evidence.primary_endpoint_type", "hard_clinical_outcome_mace", FG, 9,
+ "The primary endpoint was the time from randomisation to first occurrence of a major adverse cardiovascular event (MACE) after randomisation. This was a composite endpoint consisting of cardiovascular death, non-fatal MI or non-fatal stroke.",
+ 0.98, "company"),
+("clinical_evidence.trials[SELECT].design", "rct_double_blind", FG, 9,
+ "The company presented evidence for semaglutide in this indication from SELECT, a multinational randomised double-blind placebo-controlled phase 3 trial.",
+ 0.97, "company"),
+("clinical_evidence.trials[SELECT].sample_size_total", 17604, FG, 9,
+ "It enrolled 17,604 people with a BMI of at least 27 kg/m 2 and established CVD.",
+ 0.97, "company"),
+("clinical_evidence.trials[SELECT].arms", "semaglutide plus standard care n=8,803 vs placebo plus standard care n=8,801", FG, 9,
+ "The trial compared subcutaneous once-weekly semaglutide plus standard care (n=8,803) with placebo plus standard care (n=8,801).",
+ 0.97, "company"),
+("clinical_evidence.hard_outcome_effect.mace_hr", 0.80, FG, 9,
+ "There was a statistically significant reduction in the risk of first MACE with semaglutide compared with placebo (hazard ratio [HR] 0.80; 95% confidence interval [CI] 0.72 to 0.90).",
+ 0.98, "company"),
+("clinical_evidence.secondary_outcomes.non_fatal_mi_hr", 0.72, FG, 9,
+ "• non-fatal MI (HR 0.72, 95% CI 0.61 to 0.85)",
+ 0.94, "company"),
+("clinical_evidence.secondary_outcomes.all_cause_death_hr", 0.81, FG, 10,
+ "• all-cause death (HR 0.81; 95% CI: 0.77 to 0.93).",
+ 0.94, "company"),
+("clinical_evidence.trials[SELECT].exclusion_criteria", "people with diabetes excluded; recent cardiovascular events within 60 days excluded", FG, 10,
+ "SELECT excluded people with diabetes, but they are not excluded from the marketing authorisation for this indication.",
+ 0.96, "company"),
+("clinical_evidence.generalisability_concerns", "diabetes and recent-event populations excluded from the trial but not from the marketing authorisation", FG, 11,
+ "semaglutide seen in SELECT was likely to be generalisable to people with diabetes. So, it also concluded that this population should not be excluded from the recommendation.",
+ 0.95, "committee"),
+("clinical_evidence.mechanism_independent_of_weight_loss", True, FG, 11,
+ "The EAG noted that the clinical effectiveness of semaglutide in reducing the risk of MACE was seen shortly after starting treatment, before any substantial effect on weight loss was reported. This shows that there is a mechanism of action independent of weight loss.",
+ 0.96, "eag_erg"),
+
+# ---- economic_evidence ----------------------------------------------------
+("economic_evidence.model.model_type", "cohort_state_transition", FG, 12,
+ "The company developed a state-transition model. People entered the model in the 'established CVD' health state (see section 3.1).",
+ 0.96, "company"),
+("economic_evidence.extrapolation.uses_risk_equations", False, FG, 12,
+ "The risk of a further cardiovascular event (first modelled event) was estimated using parametric survival (time-to-event) extrapolations fitted to data from SELECT.",
+ 0.94, "company"),
+("economic_evidence.results.icers[range]", "£6,878 (EAG approach) to £14,594 (company approach) per QALY", FG, 15,
+ "When including this assumption, the ICERs ranged from £6,878 (using the EAG's approach to adjusting cardiovascular-event rates) to £14,594 (using the company's approach to adjusting cardiovascular-event rates).",
+ 0.98, "committee"),
+("economic_evidence.costs.service_delivery_costs_included", "none", FG, 14,
+ "The company's model did not include any healthy lifestyle counselling costs in either the semaglutide or placebo arms.",
+ 0.96, "company"),
+("economic_evidence.costs.service_delivery_cost_contested", True, FG, 15,
+ "The lead team concluded that the additional cost of introducing healthy lifestyle counselling for people having semaglutide compared with standard care was uncertain.",
+ 0.95, "committee"),
+
+# ---- uncertainty_and_reasoning --------------------------------------------
+("uncertainty_and_reasoning.acceptable_icer_threshold_stated", 20000, FG, 15,
+ "The lead team discussed that its preferred ICERs were substantially lower than £20,000 per quality-adjusted life year (QALY) gained.",
+ 0.97, "committee"),
+("uncertainty_and_reasoning.uncertainty_tolerated_because_icer_low", True, FG, 15,
+ "Substantial increases in the costs associated with semaglutide would be needed for it to no longer be considered cost effective. So, the uncertainties around time on semaglutide and costs of healthy lifestyle counselling were acceptable.",
+ 0.96, "committee"),
+("uncertainty_and_reasoning.long_term_effect_uncertainty", "moderate", FG, 13,
+ "It noted that, without this analysis, the company's estimates of treatment stopping, and so the costs associated with semaglutide, were uncertain.",
+ 0.94, "committee"),
+("uncertainty_and_reasoning.equality_issues[ethnicity]", "higher CVD risk at lower BMI in some ethnic groups; not acted on because below-27 BMI is outside the marketing authorisation", FG, 15,
+ "The lead team noted that people from South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean ethnic backgrounds are at a higher risk for CVD at lower BMI thresholds. This means that BMI-based criteria for treatment eligibility may not account for ethnic variations in risk.",
+ 0.96, "committee"),
+]

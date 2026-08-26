@@ -1,0 +1,652 @@
+{
+ "icers": [
+  {
+   "value": 8505.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "8",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14675.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "9",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13952.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "10",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14524.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "11",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14897.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "12",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 12021.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "15",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16666.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51: Scenario analyses results",
+   "comparator": "16",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 170,
+    "table_or_figure_ref": "Table 51: Scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 18751.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with BMI ≥35",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14758.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with previous myocardial infarction",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16773.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with previous stroke",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16092.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with symptomatic peripheral arterial disease",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 12684.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with heart failure",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 11961.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Subgroup analyses – cost-effectiveness results",
+   "comparator": "People with eGFR<60",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 174,
+    "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14702.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "Company’s base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 20071.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "Key issue 5: Only modelled CV events where hazard rates were statistically significantly different for patients treated with semaglutide or placebo in the SELECT trial",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16238.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "Key issue 6: Diabetes is not included as a CV event risk modifier",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 6442.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "Key issue 6: Semaglutide treatment discontinuation does not remove the benefit of semaglutide in reducing CV event risk",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14730.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "Key issue 7: AE costs and AE utility losses were not included in the economic model.",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 9110.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "EAG’s preferred base-case deterministic",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 9189.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+   "comparator": "EAG’s preferred base-case probabilistic",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 343,
+    "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14702.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 11 Company’s deterministic base-case cost-effectiveness results",
+   "comparator": "Semaglutide in addition to established clinical management",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 396,
+    "table_or_figure_ref": "Table 11 Company’s deterministic base-case cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14832.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 12 Company’s probabilistic base-case cost-effectiveness results",
+   "comparator": "Semaglutide in addition to established clinical management",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 396,
+    "table_or_figure_ref": "Table 12 Company’s probabilistic base-case cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 8505.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 14 Company scenario analyses results",
+   "comparator": "8",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 399,
+    "table_or_figure_ref": "Table 14 Company scenario analyses results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 20071.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+   "comparator": "1",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 402,
+    "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16238.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+   "comparator": "2",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 402,
+    "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 6442.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+   "comparator": "3",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 402,
+    "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14566.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+   "comparator": "4",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 402,
+    "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14730.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+   "comparator": "5",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 402,
+    "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  }
+ ],
+ "key_issues": [],
+ "documents": [
+  {
+   "document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+   "file_name": "committee-papers-pdf-15676237117.pdf",
+   "page_count": 466,
+   "sections": [
+    {
+     "start_page": 3,
+     "end_page": 210,
+     "document_type": "company_submission_document_b",
+     "stage": "submission",
+     "asserted_by": "company",
+     "header": "Company evidence submission for semaglutide for preventing major cardiovascular events in ",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 211,
+     "end_page": 247,
+     "document_type": "clarification_questions_and_responses",
+     "stage": "clarification",
+     "asserted_by": "company",
+     "header": "Clarification questions Page 1 of 37 NATIONAL INSTITUTE FOR HEALTH AND",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 248,
+     "end_page": 330,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Professional organisation submission Semaglutide for preventing major cardiovascular event",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 331,
+     "end_page": 423,
+     "document_type": "eag_erg_report",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "Confidential until published Semaglutide for preventing major CV events in people with CVD",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 424,
+     "end_page": 466,
+     "document_type": "eag_erg_factual_accuracy_check",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "EAG report – factual accuracy check and confidential information check: EAG response (5 De",
+     "is_pre_decision": true
+    }
+   ],
+   "icers": 28,
+   "redacted": 0,
+   "key_issues": 0,
+   "seconds": 16.7
+  }
+ ],
+ "generated_at": "2026-08-26T07:56:16.932407+00:00"
+}

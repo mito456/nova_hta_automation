@@ -1,0 +1,829 @@
+{
+ "icers": [
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 3: Incremental cost-effectiveness results",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 90,
+    "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 3: Incremental cost-effectiveness results",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 90,
+    "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 4: Pairwise cost-effectiveness results: NB32 versus standard management",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 90,
+    "table_or_figure_ref": "Table 4: Pairwise cost-effectiveness results: NB32 versus standard management",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 32084.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 5: Pairwise cost-effectiveness results: NB32 versus orlistat",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 90,
+    "table_or_figure_ref": "Table 5: Pairwise cost-effectiveness results: NB32 versus orlistat",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 72: Base case results",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 294,
+    "table_or_figure_ref": "Table 72: Base case results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 72: Base case results",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 294,
+    "table_or_figure_ref": "Table 72: Base case results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 73: Pairwise cost-effectiveness results: NB32 versus standard",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 294,
+    "table_or_figure_ref": "Table 73: Pairwise cost-effectiveness results: NB32 versus standard",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 32084.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 74: Pairwise cost-effectiveness results: NB32 versus orlistat",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 294,
+    "table_or_figure_ref": "Table 74: Pairwise cost-effectiveness results: NB32 versus orlistat",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 299,
+    "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 299,
+    "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 4993.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 299,
+    "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13936.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 299,
+    "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 32084.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "0",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 41016.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "1",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 29739.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "2",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 36096.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "3",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 36771.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "4",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 36492.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "5",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 28323.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "6",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 53514.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 79: Scenario analysis results",
+   "comparator": "7",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 307,
+    "table_or_figure_ref": "Table 79: Scenario analysis results",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5059.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 80: Base case results – T2DM patients at baseline only",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 309,
+    "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14797.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 80: Base case results – T2DM patients at baseline only",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 309,
+    "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 6283.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 81: Base case results – non-T2DM patients at baseline only",
+   "comparator": "ORL",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 309,
+    "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 15339.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 81: Base case results – non-T2DM patients at baseline only",
+   "comparator": "NB32",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 309,
+    "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 374,
+    "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 374,
+    "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5633.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 374,
+    "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14079.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 374,
+    "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 389,
+    "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 389,
+    "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5625.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 389,
+    "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13820.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 389,
+    "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 5538.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 390,
+    "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13647.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 390,
+    "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 6047.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+   "comparator": "ORL",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 390,
+    "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 15047.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+   "comparator": "NB32",
+   "base_case_owner": "scenario",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 390,
+    "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+    "value_status": "reported",
+    "asserted_by": "scenario",
+    "extraction_confidence": 0.96
+   }
+  }
+ ],
+ "key_issues": [],
+ "documents": [
+  {
+   "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+   "file_name": "Appraisal consultation document large.pdf",
+   "page_count": 614,
+   "sections": [
+    {
+     "start_page": 10,
+     "end_page": 14,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Source: Patient organisation submission – Helping Overcome Obesity Problems (HOOP) Confide",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 15,
+     "end_page": 68,
+     "document_type": "eag_erg_report",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "Source: see section 4.2 of the ERG report Confidential 12",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 69,
+     "end_page": 411,
+     "document_type": "company_submission_document_b",
+     "stage": "submission",
+     "asserted_by": "company",
+     "header": "Company evidence submission for ID757 Page 1 of 267 NATIONAL INSTITUTE FOR HEALTH AND",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 412,
+     "end_page": 599,
+     "document_type": "expert_statement",
+     "stage": "technical_engagement",
+     "asserted_by": "clinical_expert",
+     "header": "Appendix D – clinical expert statement template NATIONAL INSTITUTE FOR HEALTH AND CARE EXC",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 600,
+     "end_page": 606,
+     "document_type": "clarification_questions_and_responses",
+     "stage": "clarification",
+     "asserted_by": "company",
+     "header": "clarification question B19).” This statement is misleading, as the reason for not providin",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 607,
+     "end_page": 614,
+     "document_type": "eag_erg_factual_accuracy_check",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "2 This document contains errata in respect of the ERG report in response to the company’s ",
+     "is_pre_decision": true
+    }
+   ],
+   "icers": 36,
+   "redacted": 0,
+   "key_issues": 0,
+   "seconds": 20.1
+  }
+ ],
+ "generated_at": "2026-08-26T07:56:16.932637+00:00"
+}

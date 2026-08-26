@@ -1,0 +1,2583 @@
+{
+ "icers": [
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Scenario based on ERG base case",
+   "base_case_owner": "committee_preferred",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 15,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "committee_preferred",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14827.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Scenarios based on company base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 17,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Scenarios based on ERG base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 17,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Scenario based on ERG base case",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 20,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Company base case",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": true,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 600.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "ERG base case",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ people with non-diabetic hyperglycaemia do not develop T2D immediately after a CVD event",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": true,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ mean increase in weight by 0.3 kg per year",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": true,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ mean decrease in weight after age 66: 0.3 kg per year",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": true,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ age at which weight no longer decreases: 66 years",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": true,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 600.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+annual cost of sleep apnoea",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 27,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14827.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Company base case (deterministic)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14733.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Company base case (probabilistic)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 23686.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "1-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 19860.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "2-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 19486.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "No stopping rule (for <5% weight loss after 6 months)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 21277.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Using STEP 2 data (including T2D population) in model",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16613.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Using STEP 2 data in illustrative diabetes model",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 18337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "T2D incidence: Framingham offspring risk equation",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13597.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "1st CVD event incidence: Framingham heart study risk equation",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 15154.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Recurrent CVD event in T2D incidence: Framingham recurring coronary heart disease risk equation",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 28,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "ERG base case (deterministic)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 22192.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Mean starting BMI 32.5",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14980.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Mean starting BMI 37.5",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 12867.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Mean starting BMI 42.5",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 25746.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "1-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 21060.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "2-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13501.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "4-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 17747.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Treatment duration: 3 years",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 18376.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Exclude CVD benefits",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 26668.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Exclude CVD and diabetes benefits",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 29,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14827.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "Company base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 15336.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ people with non-diabetic hyperglycaemia do not develop T2D immediately after a CVD event",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 13925.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ mean increase in weight by 0.3kg per year",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14393.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ mean decrease in weight after age 66: 0.3kg per year",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 14414.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+ age at which weight no longer decreases: 66 years",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "+annual cost of sleep apnoea",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16337.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "ERG base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+    "source_document_type": "final_draft_guidance",
+    "source_document_stage": "fad_fdg",
+    "is_pre_decision": false,
+    "page_number": 35,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 1665.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 15: Summary list of published cost-effectiveness studies",
+   "comparator": "Ara et al.105 +",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 83,
+    "table_or_figure_ref": "Table 15: Summary list of published cost-effectiveness studies",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 7742.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": null,
+   "comparator": "McRobbie et al.104",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 85,
+    "table_or_figure_ref": null,
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 52: Base-case results for semaglutide 2.4 mg versus diet and exercise",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 148,
+    "table_or_figure_ref": "Table 52: Base-case results for semaglutide 2.4 mg versus diet and exercise",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 53: Base-case results (probabilistic) for semaglutide 2.4 mg versus diet",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 149,
+    "table_or_figure_ref": "Table 53: Base-case results (probabilistic) for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Starting BMI",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Outcomes discount rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "2-year D&E Weight reduction",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Natural Weight Increase",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Cost discount rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "% of non-diabetic hyperglycaemia reversal to NGT for D&E",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Age threshold for weight increase",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "Knee replacement incidence under age",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "T2D disutility",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+   "comparator": "T2D health state cost",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 152,
+    "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "No stopping rule (using treatment policy estimand)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Post hoc analysis efficacy for subgroup",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "1-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "2-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "20-year time horizon",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "30-year time horizon",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "No bariatric surgery",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Bariatric surgery eligibility threshold at BMI 47 kg/m2",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Bariatric surgery incidence at 0.57% per year",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Framingham Offspring risk equation for incidence of T2D",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Framingham Heart Study risk equation for incidence of first CVD event in NGT",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Framingham Recurring Coronary Heart Disease risk equation for incidence of recurrent CVD event in T2D",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "QRisk3 risk equation for incidence of first CVD event in T2D",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Patients with non-diabetic hyperglycaemia do not develop T2D immediately after a CVD event",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+   "comparator": "Alternative baseline utilities, derived as a function of BMI based on SCALE data.",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 156,
+    "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 57: Base case results (deterministic) for semaglutide 2.4 mg versus",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 159,
+    "table_or_figure_ref": "Table 57: Base case results (deterministic) for semaglutide 2.4 mg versus",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 58: Base-case results (probabilistic) for semaglutide 2.4 mg versus",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 159,
+    "table_or_figure_ref": "Table 58: Base-case results (probabilistic) for semaglutide 2.4 mg versus",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+   "comparator": "Base case",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 163,
+    "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+   "comparator": "No stopping rule (using treatment policy estimand)",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 163,
+    "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+   "comparator": "2-year catch up rate",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 163,
+    "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+   "comparator": "Framingham Offspring risk equation for incidence of T2D",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "is_pre_decision": true,
+    "page_number": 163,
+    "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 2 Company base-case results for semaglutide 2.4 mg versus diet and physical",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 242,
+    "table_or_figure_ref": "Table 2 Company base-case results for semaglutide 2.4 mg versus diet and physical",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+   "comparator": "Liraglutide 3.0 mg",
+   "base_case_owner": null,
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 243,
+    "table_or_figure_ref": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": null,
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 243,
+    "table_or_figure_ref": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 40 Company base case results for semaglutide 2.4 mg versus diet and physical",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 336,
+    "table_or_figure_ref": "Table 40 Company base case results for semaglutide 2.4 mg versus diet and physical",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+   "comparator": "Liraglutide 3.0 mg",
+   "base_case_owner": "company",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 336,
+    "table_or_figure_ref": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+   "comparator": "Semaglutide 2.4 mg",
+   "base_case_owner": "company",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 336,
+    "table_or_figure_ref": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "ERG base-case",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Mean starting BMI of 32.5 kg/m2",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Mean starting BMI of 37.5 kg/m2",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Mean starting BMI of 42.5 kg/m2",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "No stopping rule",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Catch-up rate: 1 year",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Catch-up: 2 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Catch-up: 4 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Treatment duration: 3 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 51 Scenarios conducted on the ERG base case",
+   "comparator": "Using QRISK3 for incidence of first CVD event in T2D",
+   "base_case_owner": "eag_erg",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 345,
+    "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 21277.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 1: ICERs for BMI ≥ 30 plus comorbidity using data from STEP 2, Company Model (PAS price)",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": "company",
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "technical_engagement_response",
+    "source_document_stage": "technical_engagement",
+    "is_pre_decision": true,
+    "page_number": 388,
+    "table_or_figure_ref": "Table 1: ICERs for BMI ≥ 30 plus comorbidity using data from STEP 2, Company Model (PAS price)",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16613.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 3: Illustrative ICERs for BMI ≥ 30 using data from STEP 2, Diabetes Model (PAS price)",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": null,
+   "price_basis": "commercial_arrangement",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "technical_engagement_response",
+    "source_document_stage": "technical_engagement",
+    "is_pre_decision": true,
+    "page_number": 391,
+    "table_or_figure_ref": "Table 3: Illustrative ICERs for BMI ≥ 30 using data from STEP 2, Diabetes Model (PAS price)",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 5: ICERs using data from STEP 2, Company Model (list price)",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": "company",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "technical_engagement_response",
+    "source_document_stage": "technical_engagement",
+    "is_pre_decision": true,
+    "page_number": 405,
+    "table_or_figure_ref": "Table 5: ICERs using data from STEP 2, Company Model (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6: Illustrative ICERs using data from STEP 2, Diabetes Model (list price)",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": "company",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "technical_engagement_response",
+    "source_document_stage": "technical_engagement",
+    "is_pre_decision": true,
+    "page_number": 405,
+    "table_or_figure_ref": "Table 6: Illustrative ICERs using data from STEP 2, Diabetes Model (list price)",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 21277.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 523,
+    "table_or_figure_ref": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": 16613.0,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
+   "comparator": "Semaglutide 2.4mg",
+   "base_case_owner": "company",
+   "price_basis": "unspecified",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 523,
+    "table_or_figure_ref": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Mean starting BMI of 37.5 kg/m2",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Mean starting BMI of 42.5 kg/m2",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Catch-up rate: 1 year",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Catch-up rate: 2 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Catch-up rate: 4 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Treatment duration: 3 years",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  },
+  {
+   "value": null,
+   "currency": "GBP",
+   "per": "QALY",
+   "subgroup_label": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+   "comparator": "Using QRISK3 for incidence of first CVD event in T2D",
+   "base_case_owner": "eag_erg",
+   "price_basis": "list_price",
+   "is_dominant": null,
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 533,
+    "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
+    "value_status": "redacted_commercial_in_confidence",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.96
+   }
+  }
+ ],
+ "key_issues": [
+  {
+   "page": 243,
+   "issue_number": 1,
+   "issue_title": "Decision problem target population",
+   "fields": {
+    "report_section": "2.2.3 and 2.3",
+    "description_and_why_important": "The company has partly focused in their decision problem on a sub-population of the population specified in the NICE scope and draft marketing authorisation: people with a BMI ≥ 30 with at least one comorbidity (the ‘target subgroup’). While we consider the focus on this subgroup is acceptable, we understand that semaglutide 2.4 mg will likely be used primarily within tier 3 services. If it is most likely to be used in this context, the NICE criteria for eligibility for bariatric surgery may more suitably define the target population (BMI ≥ 35 with at least one co- morbidity or ≥ 40 with or without comorbidities, unless new onset diabetes, in which case BMI ≥ 30, or lower for people of Asian family origin).1 We acknowledge that NICE quality standard (QS) 127 states that adults with a BMI of ≥ 30 mg/kg2 who have not had successful outcomes in tier 2 may be referred to tier 3, but we understand that few people with a BMI of 30 to 35 are currently treated in tier 3. An analysis of the cost- effectiveness for the bariatric surgery-eligible subgroup may be appropriate and informative.",
+    "eag_alternative_approach": "To include a scenario analysis for this subgroup to illustrate cost-effectiveness in this population.",
+    "expected_effect_on_cost_effectiveness": "We have not been able to run a scenario analysis for this proposed subgroup, as to do this we would need to know the mean starting BMI for the starting cohort for the group from the STEP 1 trial. We have run a scenario analysis for a mean starting BMI of 42.5 (which models the cost-effectiveness for people with a BMI between 40 to 45). This resulted in more favourable ICERs for semaglutide 2.4 mg in comparison to"
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 243,
+    "section_reference": "2.2.3 and 2.3",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 244,
+   "issue_number": 2,
+   "issue_title": "Exclusion of orlistat as a comparator",
+   "fields": {
+    "report_section": "2.2.1 and 2.3",
+    "description_and_why_important": "The company have excluded orlistat as a comparator from their decision problem, as it is not widely used. We agree with the company’s decision. However, as orlistat is included in the NICE scope as a comparator, this may require further consideration.",
+    "eag_alternative_approach": "We have not suggested an alternative approach, as we agree with the company’s exclusion of orlistat.",
+    "expected_effect_on_cost_effectiveness": "It is unknown what effect this might have on the cost- effectiveness estimates, as this comparator has not been included in the CS.",
+    "additional_evidence_that_would_resolve": "Through discussion with clinical experts about the relevance of this comparator and whether or not experts consider the company’s exclusion of it from the decision problem is reasonable."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 244,
+    "section_reference": "2.2.1 and 2.3",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 244,
+   "issue_number": 2,
+   "issue_title": "Exclusion of orlistat as a comparator",
+   "fields": {
+    "report_section": "3.2.1",
+    "description_and_why_important": "The STEP 22 trial meets the NICE scope, but the company has not included data from it in their submission. The trial compared the efficacy of semaglutide 2.4mg to placebo, both as adjuncts to a lifestyle intervention that included a reduced-calorie diet and increased physical activity, in people with a BMI ≥ 27 kg/m2 (overweight) or BMI ≥ 30 kg/m2 (obese) with at least one weight- related co-morbidity who had glycated haemoglobin 7-10% (53-"
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 244,
+    "section_reference": "3.2.1",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 245,
+   "issue_number": 4,
+   "issue_title": "Exclusion of the STEP 3 trial from the CS",
+   "fields": {
+    "eag_alternative_approach": "We have not suggested an alternative approach, but we believe further discussion about whether or not people with type 2 diabetes will be treated with the 2.4 mg dose of semaglutide 2.4 mg is warranted.",
+    "expected_effect_on_cost_effectiveness": "We note that the difference in percentage weight change between semaglutide 2.4 mg and placebo (diet and physical activity) was qualitatively smaller in the STEP 2 trial than the STEP 1 trial. This might indicate that ICER estimates for people who have type 2 diabetes may be higher than for those with other comorbidities.",
+    "additional_evidence_that_would_resolve": "Through discussion with clinical experts about whether or not the semaglutide 2.4 mg dose may be used in clinical practice for the purposes of weight loss and maintenance in people with type 2 diabetes. This will resolve whether or not the STEP 2 trial should have been included in the submission."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 245,
+    "section_reference": null,
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 245,
+   "issue_number": 4,
+   "issue_title": "Exclusion of the STEP 3 trial from the CS",
+   "fields": {
+    "report_section": "3.2.1",
+    "description_and_why_important": "The STEP 33 trial meets the NICE scope and we believe data from it should have been included in the submission. The trial compared the efficacy of semaglutide 2.4mg to placebo, with both interventions administered as an adjunct to intensive behavioural therapy as part of a lifestyle intervention which included a reduced-calorie diet and increased physical activity. The trial included people with a BMI of ≥ 27 kg/m2 (overweight) or BMI of ≥ 30 kg/m2 (obese) with at least one weight-related co- morbidity. The company argue that IBT is not standard clinical practice in the UK. We suggest that in clinical practice, standard management is variable and so it is unlikely that a trial intervention will fully reflect clinical practice. Exclusion of this trial means that not all relevant data on the clinical effectiveness of semaglutide 2.4 mg has been included in the submission.",
+    "eag_alternative_approach": "We suggest that the STEP 3 trial should have been included in the company’s systematic literature review.",
+    "expected_effect_on_cost_effectiveness": "In the STEP 3 trial, the difference in percentage change in weight from baseline between semaglutide 2.4 mg and placebo (diet and physical activity) was qualitatively smaller than in the STEP 1 trial. As such, the trial may provide a more conservative estimate of the effectiveness of semaglutide 2.4 mg, which could potentially increase the ICERs.",
+    "additional_evidence_that_would_resolve": "Provision of scenario analyses that use both the STEP 1 trial and STEP 3 trial data to compare the cost-effectiveness of"
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 245,
+    "section_reference": "3.2.1",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 246,
+   "issue_number": 5,
+   "issue_title": "The ITC results are not used in the economic model",
+   "fields": {
+    "report_section": "3.4.3",
+    "description_and_why_important": "The unadjusted or adjusted ITC results are not used to inform the economic model. Instead, a separate calculation was performed. The mean changes from baseline from the STEP 1 trial product estimand are used directly in the economic model (CS Table 21), whilst for liraglutide 3.0 mg an odds ratio from SCALE 1839 was applied to the placebo and diet and physical activity arm from STEP 1 to give the adjusted estimates for liraglutide 3.0 mg (CS Table 23). This calculation is unclear to the ERG. It is also unclear why the unadjusted ITC could not have been used in the economic model, negating the need for this ad hoc calculation. The Company note that the ITC was “not able to produce adjusted estimates for efficacy in responders (further details are provided in Appendix D)” (CS section B.3.3.1.3). However, the ERG was unable to find any reference to this in Appendix D.",
+    "eag_alternative_approach": "We suggest including the ITC results in the economic model.",
+    "expected_effect_on_cost_effectiveness": "The relative treatment effect values currently used in the economic model are more favourable for semaglutide 2.4 mg compared to placebo (diet and physical activity) or liraglutide 3.0 mg than the values from the ITC would be. For example, the mean weight change from baseline at 1 year used in the model is -18.47% for semaglutide 2.4 mg, -2.44% for placebo plus diet and physical activity (CS Table 21) and -10.42% for liraglutide 3.0 mg (CS Table 23). This gives higher differences in favour of semaglutide 2.4 mg (-16% vs placebo plus diet and physical activity, -8% vs liraglutide 3.0 mg) than the ITC (-12% vs placebo plus diet and physical activity, -6% vs liraglutide 3.0 mg) (ITC report Table 5). Utilising the ITC results in the economic model may therefore increase the ICERs.",
+    "additional_evidence_that_would_resolve": "We suggest the company should include the ITC results in the economic model. If this is not possible, they should provide a clear rationale as to why. The calculation currently used to generate the liraglutide 3.0 mg estimates used in the model should also be explained."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 246,
+    "section_reference": "3.4.3",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 247,
+   "issue_number": 6,
+   "issue_title": "Treatment stopping rule",
+   "fields": {
+    "report_section": "4.2.6",
+    "description_and_why_important": "The company has included a stopping rule for semaglutide 2.4 mg, whereby non-responders, i.e. people who have not lost at least 5% of their initial body weight after six months of taking the maintenance dose, would discontinue treatment. The ERG notes that a stopping rule was not included within the STEP 1 clinical trial. The CS states that it is unclear whether the marketing authorisation will include a stopping rule for semaglutide 2.4 mg (CS B3.2.3.1).",
+    "eag_alternative_approach": "The ERG has not suggested an alternative approach; however, we feel that due to the relatively large impact of this issue on model results that it warrants further discussion.",
+    "expected_effect_on_cost_effectiveness": "The CS reports an analysis where there is no stopping rule and the treatment policy estimand has been used (CS Table 56). In this scenario, the ICER increases from ******* per QALY to ******* per QALY for semaglutide 2.4 mg vs diet and physical activity.",
+    "additional_evidence_that_would_resolve": "Through discussion with clinical experts and publication of the marketing authorisation for semaglutide 2.4 mg."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 247,
+    "section_reference": "4.2.6",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 247,
+   "issue_number": 6,
+   "issue_title": "Treatment stopping rule",
+   "fields": {
+    "report_section": "4.2.2",
+    "description_and_why_important": "Patients with non-diabetic hyperglycaemia are assumed to develop type 2 diabetes (T2D) following an initial CVD event. Clinical advice to the ERG suggests that it is not possible to assume that all patients will develop T2D after a CVD event. Whilst this assumption was previously used in TA664, we note that the NICE committee had reservations about this assumption and there was no good evidence to determine the proportion of people who develop type 2 diabetes after a CVD event.",
+    "eag_alternative_approach": "The ERG prefers to assume that patients with non-diabetic hyperglycaemia would not develop T2D after an initial CVD event.",
+    "expected_effect_on_cost_effectiveness": "The CS reports an analysis where patients with non-diabetic hyperglycaemia do not develop T2D immediately after a CVD event (CS Table 56). In this scenario, the ICER increases from ******* per QALY to ******* per QALY for semaglutide 2.4 mg vs diet and physical activity."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 247,
+    "section_reference": "4.2.2",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 248,
+   "issue_number": 8,
+   "issue_title": "Differences in how intercurrent events are recorded across trials may impact",
+   "fields": {
+    "report_section": "3.4.1",
+    "description_and_why_important": "Differences in how or whether intercurrent events are recorded between trials raise questions about how they can be consistently handled in the missing data imputation used to calculate the trial product estimand. In SCALE 1839 the company noted there was “no notion of anti-obesity rescue medication” (clarification response A16) nor any distinction between treatment discontinuation and trial withdrawal. It is unclear to the ERG whether this means rescue medications were not recorded or not permitted.",
+    "eag_alternative_approach": "The ERG prefer the treatment policy estimate since this uses less imputation but we realise this may not be appropriate for the economic model.",
+    "expected_effect_on_cost_effectiveness": "It is unclear whether this could have impacted the economic model nor any direction of effect.",
+    "additional_evidence_that_would_resolve": "It is unclear how this issue could be resolved."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 248,
+    "section_reference": "3.4.1",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 249,
+   "issue_number": 9,
+   "issue_title": "Results from the completed STEP 5 and STEP 8 trials are expected this year",
+   "fields": {
+    "report_section": "3.2.1 and 3.2.1.3",
+    "description_and_why_important": "The company has not included data from the completed STEP 5 and STEP 8 trials in the CS, as they stated data from the trials were not available in time for this submission. The STEP 8 trial was a head-to-head comparison of semaglutide 2.4 mg with liraglutide 3.0 mg and also with placebo (all as adjuncts to a lifestyle intervention) in people living with obesity (BMI ≥ 30 kg/m2) or overweight (BMI ≥ 27 kg/m2) with at least one weight- related comorbidity. Currently, there are no other head-to-head trials available comparing semaglutide 2.4 mg and liraglutide 3.0 mg. In the CS, the company compares the clinical efficacy of the drugs in the liraglutide-eligible subgroup using an indirect treatment comparison. The STEP 5 trial compares semaglutide 2.4 mg against placebo (both as adjuncts to a lifestyle intervention) in people living with obesity (BMI ≥ 30 kg/m2) or overweight (BMI ≥ 27 kg/m2) with ≥ 1 weight-related comorbidity. The drugs are administered during a 104-week period. The STEP 1 trial used a 68-week treatment period, so the STEP 5 trial will provide evidence of efficacy when it is used over a longer period. Both trials are relevant to the NICE scope for this appraisal, albeit it is unclear how many people in the STEP 8 trial might be included in a ‘liraglutide-eligible’ subgroup. Data from these trials could potentially have a bearing on conclusions about the clinical effectiveness and cost-effectiveness of semaglutide 2.4 mg.",
+    "eag_alternative_approach": "None. The company states the results of these studies are not currently available and the clinical study reports are expected in Q4 (STEP 8) and Q3 (STEP 5) this year.",
+    "expected_effect_on_cost_effectiveness": "The results of these studies are not available, so it is unknown what impact they may have on the cost-effectiveness estimates.",
+    "additional_evidence_that_would_resolve": "Provision of the results of these trials when they are available."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 249,
+    "section_reference": "3.2.1 and 3.2.1.3",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 249,
+   "issue_number": 9,
+   "issue_title": "Results from the completed STEP 5 and STEP 8 trials are expected this year",
+   "fields": {
+    "report_section": "2.2.2 and 4.2.2.1",
+    "description_and_why_important": "In their economic model, the company has assumed that people are treated with semaglutide 2.4 mg for a maximum of two years and do not receive retreatment with pharmacotherapy. We agree that these assumptions are reasonable. We note,"
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 249,
+    "section_reference": "2.2.2 and 4.2.2.1",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  },
+  {
+   "page": 250,
+   "issue_number": null,
+   "issue_title": "",
+   "fields": {
+    "eag_alternative_approach": "We have not suggested an alternative approach, but we believe further discussion about length of treatment and whether people might be retreated is warranted.",
+    "expected_effect_on_cost_effectiveness": "The ERG conducted a scenario with the ERG’s preferred assumptions using a treatment duration for 3 years. In this scenario the ICER for semaglutide 2.4mg increased from ******* per QALY to ******* per QALY.",
+    "additional_evidence_that_would_resolve": "Through discussion with clinical experts about length of treatment and whether it is possible that some people may be retreated with semaglutide or receive treatment beyond 2 years."
+   },
+   "provenance": {
+    "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "source_document_type": "eag_erg_report",
+    "source_document_stage": "eag_assessment",
+    "is_pre_decision": true,
+    "page_number": 250,
+    "section_reference": null,
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95
+   }
+  }
+ ],
+ "documents": [
+  {
+   "document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
+   "file_name": "1-2.pdf",
+   "page_count": 38,
+   "sections": null,
+   "icers": 38,
+   "redacted": 0,
+   "key_issues": 0,
+   "seconds": 0.5
+  },
+  {
+   "document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+   "file_name": "appraisal-consultation-committee-papers-pdf-11381311261.pdf",
+   "page_count": 538,
+   "sections": [
+    {
+     "start_page": 3,
+     "end_page": 178,
+     "document_type": "company_submission_document_b",
+     "stage": "submission",
+     "asserted_by": "company",
+     "header": "Company evidence submission for semaglutide 2.4 mg for managing overweight and obesity [ID",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 179,
+     "end_page": 213,
+     "document_type": "clarification_questions_and_responses",
+     "stage": "clarification",
+     "asserted_by": "company",
+     "header": "Clarification questions Page 1 of 35 NATIONAL INSTITUTE FOR HEALTH AND",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 214,
+     "end_page": 230,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Patient organisation submission Semaglutide for managing overweight and obesity [ID3850] 1",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 231,
+     "end_page": 364,
+     "document_type": "eag_erg_report",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "CONFIDENTIAL UNTIL PUBLISHED Evidence Review Group Report commissioned by the NIHR Systema",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 365,
+     "end_page": 381,
+     "document_type": "eag_erg_factual_accuracy_check",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "National Institute for Health and Care Excellence Centre for Health Technology Evaluation ",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 382,
+     "end_page": 409,
+     "document_type": "technical_engagement_response",
+     "stage": "technical_engagement",
+     "asserted_by": "company",
+     "header": "Technical engagement response form Semaglutide for managing overweight and obesity [ID3850",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 410,
+     "end_page": 421,
+     "document_type": "expert_statement",
+     "stage": "technical_engagement",
+     "asserted_by": "clinical_expert",
+     "header": "Patient expert statement Semaglutide for managing overweight and obesity [ID3850] 1 of 12",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 422,
+     "end_page": 430,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Patient organisation submission Semaglutide for managing overweight and obesity [ID3850] 1",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 431,
+     "end_page": 468,
+     "document_type": "expert_statement",
+     "stage": "technical_engagement",
+     "asserted_by": "clinical_expert",
+     "header": "Clinical expert statement Semaglutide for managing overweight and obesity [ID3850] 1 of 17",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 469,
+     "end_page": 482,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Professional organisation submission Obesity, overweight - semaglutide [ID3850] 1 of 14",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 483,
+     "end_page": 488,
+     "document_type": "technical_engagement_response",
+     "stage": "technical_engagement",
+     "asserted_by": "company",
+     "header": "Technical engagement response form Semaglutide for managing overweight and obesity [ID3850",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 489,
+     "end_page": 500,
+     "document_type": "stakeholder_submission",
+     "stage": "eag_assessment",
+     "asserted_by": "patient_organisation",
+     "header": "Professional organisation submission British Obesity and Metabolic Surgery Society 1 of 12",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 501,
+     "end_page": 513,
+     "document_type": "technical_engagement_response",
+     "stage": "technical_engagement",
+     "asserted_by": "company",
+     "header": "Technical engagement response form Semaglutide for managing overweight and obesity [ID3850",
+     "is_pre_decision": true
+    },
+    {
+     "start_page": 514,
+     "end_page": 538,
+     "document_type": "eag_erg_report",
+     "stage": "eag_assessment",
+     "asserted_by": "eag_erg",
+     "header": "1 CONFIDENTIAL UNTIL PUBLISHED Evidence Review Group Report commissioned by the",
+     "is_pre_decision": true
+    }
+   ],
+   "icers": 65,
+   "redacted": 59,
+   "key_issues": 12,
+   "seconds": 17.6
+  }
+ ],
+ "generated_at": "2026-08-26T07:56:16.933320+00:00"
+}

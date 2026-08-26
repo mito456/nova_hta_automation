@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-08-24T01:02:51.542199+00:00",
+  "generated_at": "2026-08-26T08:34:00.426263+00:00",
   "audit_type": "independent_ai_classification_verification",
   "note": "This is an AI verification audit of deterministic classifications, not a labeled ground-truth benchmark. Model agreement must not be described as accuracy.",
-  "total_documents": 44,
-  "documents_verified": 44,
+  "total_documents": 120,
+  "documents_verified": 120,
   "documents_with_api_failure": 0,
-  "total_fields_verified": 308,
+  "total_fields_verified": 840,
   "fields_per_document": 7,
-  "full_agreement_count": 276,
-  "partial_agreement_count": 19,
-  "disagreement_count": 26,
+  "full_agreement_count": 744,
+  "partial_agreement_count": 57,
+  "disagreement_count": 80,
   "uncertain_count": 2,
-  "insufficient_evidence_count": 0,
+  "insufficient_evidence_count": 4,
   "not_applicable_count": 0,
-  "probable_rule_errors": 4,
-  "documents_needing_followup": 19,
+  "probable_rule_errors": 10,
+  "documents_needing_followup": 57,
   "primary_model_calls": 0,
   "secondary_model_calls": 0,
   "judge_model_calls": 0,
@@ -22,56 +22,58 @@
   "api_failures": 0,
   "retries": 0,
   "documents_by_tier": {
-    "2": 10,
-    "1": 27,
-    "3": 7
+    "2": 32,
+    "1": 69,
+    "3": 19
   },
   "agreement_by_field": {
     "appraisal_id": {
-      "agree": 43,
+      "agree": 119,
       "uncertain": 1
     },
     "asset_name": {
       "disagree": 4,
-      "agree": 40
+      "agree": 116
     },
     "lifecycle_stage": {
-      "agree": 44
+      "agree": 120
     },
     "document_type": {
-      "agree": 33,
-      "disagree": 10,
-      "uncertain": 1
+      "agree": 78,
+      "disagree": 39,
+      "uncertain": 1,
+      "insufficient_evidence": 2
     },
     "document_role": {
-      "agree": 30,
-      "disagree": 10,
-      "probable_rule_error": 4
+      "agree": 77,
+      "disagree": 31,
+      "probable_rule_error": 10,
+      "insufficient_evidence": 2
     },
     "version_status": {
-      "agree": 43,
-      "disagree": 1
+      "agree": 117,
+      "disagree": 3
     },
     "relevance": {
-      "agree": 43,
-      "disagree": 1
+      "agree": 117,
+      "disagree": 3
     }
   },
   "agreement_by_document_type": {
     "administrative": {
-      "documents": 5,
+      "documents": 11,
       "full_agreement": 0,
       "full_agreement_rate": 0.0
     },
     "appraisal_consultation_document": {
-      "documents": 1,
-      "full_agreement": 0,
-      "full_agreement_rate": 0.0
+      "documents": 5,
+      "full_agreement": 1,
+      "full_agreement_rate": 0.2
     },
     "committee_papers": {
-      "documents": 4,
-      "full_agreement": 4,
-      "full_agreement_rate": 1.0
+      "documents": 9,
+      "full_agreement": 6,
+      "full_agreement_rate": 0.6667
     },
     "company_submission": {
       "documents": 2,
@@ -79,34 +81,54 @@
       "full_agreement_rate": 0.0
     },
     "draft_guidance": {
-      "documents": 7,
-      "full_agreement": 1,
-      "full_agreement_rate": 0.1429
+      "documents": 19,
+      "full_agreement": 2,
+      "full_agreement_rate": 0.1053
+    },
+    "draft_scope": {
+      "documents": 5,
+      "full_agreement": 2,
+      "full_agreement_rate": 0.4
     },
     "equality_impact_assessment": {
-      "documents": 4,
-      "full_agreement": 4,
+      "documents": 9,
+      "full_agreement": 9,
       "full_agreement_rate": 1.0
+    },
+    "evidence_review": {
+      "documents": 3,
+      "full_agreement": 0,
+      "full_agreement_rate": 0.0
     },
     "final_appraisal_determination": {
-      "documents": 2,
-      "full_agreement": 1,
-      "full_agreement_rate": 0.5
+      "documents": 8,
+      "full_agreement": 3,
+      "full_agreement_rate": 0.375
     },
     "final_guidance": {
-      "documents": 3,
-      "full_agreement": 3,
-      "full_agreement_rate": 1.0
+      "documents": 7,
+      "full_agreement": 6,
+      "full_agreement_rate": 0.8571
     },
     "final_scope": {
+      "documents": 6,
+      "full_agreement": 6,
+      "full_agreement_rate": 1.0
+    },
+    "implementation_support": {
       "documents": 3,
       "full_agreement": 3,
       "full_agreement_rate": 1.0
     },
     "information_for_public": {
-      "documents": 2,
-      "full_agreement": 2,
-      "full_agreement_rate": 1.0
+      "documents": 7,
+      "full_agreement": 5,
+      "full_agreement_rate": 0.7143
+    },
+    "other": {
+      "documents": 13,
+      "full_agreement": 11,
+      "full_agreement_rate": 0.8462
     },
     "project_information": {
       "documents": 5,
@@ -119,8 +141,8 @@
       "full_agreement_rate": 1.0
     },
     "stakeholder_comments": {
-      "documents": 3,
-      "full_agreement": 3,
+      "documents": 5,
+      "full_agreement": 5,
       "full_agreement_rate": 1.0
     }
   },
@@ -136,9 +158,9 @@
       "full_agreement_rate": 0.5
     },
     "published": {
-      "documents": 38,
-      "full_agreement": 24,
-      "full_agreement_rate": 0.6316
+      "documents": 114,
+      "full_agreement": 62,
+      "full_agreement_rate": 0.5439
     },
     "topic_prioritisation": {
       "documents": 1,
@@ -148,14 +170,14 @@
   },
   "agreement_by_relevance": {
     "exclude": {
-      "documents": 5,
+      "documents": 11,
       "full_agreement": 0,
       "full_agreement_rate": 0.0
     },
     "high": {
-      "documents": 18,
-      "full_agreement": 14,
-      "full_agreement_rate": 0.7778
+      "documents": 56,
+      "full_agreement": 36,
+      "full_agreement_rate": 0.6429
     },
     "low": {
       "documents": 1,
@@ -163,23 +185,23 @@
       "full_agreement_rate": 0.0
     },
     "medium": {
-      "documents": 20,
-      "full_agreement": 11,
-      "full_agreement_rate": 0.55
+      "documents": 52,
+      "full_agreement": 27,
+      "full_agreement_rate": 0.5192
     }
   },
   "outcome_categories": {
-    "verified_correct": 276,
-    "probable_rule_error": 4,
-    "insufficient_evidence": 0,
-    "model_disagreement": 28,
+    "verified_correct": 744,
+    "probable_rule_error": 10,
+    "insufficient_evidence": 4,
+    "model_disagreement": 82,
     "api_failure": 0
   },
   "metadata": {
-    "generated_at": "2026-08-24T01:02:51.542337+00:00",
-    "scope": "semaglutide_only",
-    "verifier": "claude-opus-5 (acting as verification model)",
-    "note": "Verdicts produced by Claude acting as the verification model in place of Gemini; consensus, tiering, vocabulary checks and all writers are the repo's own code.",
-    "documents_in_scope": 44
+    "generated_at": "2026-08-26T08:34:00.426409+00:00",
+    "scope": "five main appraisals (TA875, TA1152, TA664, TA494, TA1026) plus minor semaglutide topics",
+    "verifier": "claude-opus-5 (acting as verification model in place of Gemini)",
+    "note": "Verdicts are model judgement; tiering, consensus, vocabulary checks and all writers are the repository code. Original classifications are preserved verbatim.",
+    "documents_in_scope": 120
   }
 }

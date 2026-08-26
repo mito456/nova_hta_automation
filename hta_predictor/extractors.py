@@ -233,23 +233,88 @@ def _iter_elements(elem, tag: str):
         yield from _iter_elements(child, tag)
 
 
-def extract_xlsx(long_path: str, low_text_nws: int) -> ExtractionResult:
+def _workbook_sheets(zf) -> list[tuple[str, str, str]]:
+    """Return [(sheet_name, state, worksheet_path)] in workbook order.
+
+    Sheet order and visibility live in xl/workbook.xml; the mapping from a
+    sheet's r:id to its XML part lives in xl/_rels/workbook.xml.rels. Reading
+    both keeps sheets in the order a person sees them, and lets hidden sheets
+    be identified rather than silently concatenated with the rest.
+    """
     import xml.etree.ElementTree as ET
 
-    blocks: list[str] = []
+    MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    RELNS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
+    RID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+    rels: dict[str, str] = {}
+    try:
+        rroot = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+        for rel in rroot:
+            target = rel.attrib.get("Target", "")
+            if "worksheets/" in target:
+                rels[rel.attrib.get("Id", "")] = "xl/" + target.lstrip("/").removeprefix("xl/")
+    except KeyError:
+        pass
+
+    out: list[tuple[str, str, str]] = []
+    try:
+        wroot = ET.fromstring(zf.read("xl/workbook.xml"))
+    except KeyError:
+        return out
+    for sheets in _iter_elements(wroot, MAIN + "sheets"):
+        for sh in list(sheets):
+            name = sh.attrib.get("name", "")
+            state = sh.attrib.get("state", "visible") or "visible"
+            path = rels.get(sh.attrib.get(RID, ""))
+            if path:
+                out.append((name, state, path))
+    return out
+
+
+def extract_xlsx(long_path: str, low_text_nws: int,
+                 include_hidden: bool = False) -> ExtractionResult:
+    """One page per visible worksheet.
+
+    Flattening a whole workbook into a single page made costing templates
+    unusable - one NICE resource-impact template produced 1.5 million
+    characters of "page 1", which defeats page-level citation and exceeds any
+    context window. Hidden sheets hold analyst scratch data (one is 2,096 x 194
+    cells) and are skipped; pass include_hidden=True to keep them.
+    """
+    res = ExtractionResult()
     with zipfile.ZipFile(long_path) as zf:
         names = zf.namelist()
         shared: list[str] = []
         if "xl/sharedStrings.xml" in names:
             shared = _parse_shared_strings(zf.read("xl/sharedStrings.xml"))
-        sheets = sorted(
-            (n for n in names if n.startswith("xl/worksheets/") and n.endswith(".xml")),
-            key=lambda n: n,
-        )
-        for sheet in sheets:
-            rows = _parse_sheet(zf.read(sheet), shared)
-            blocks.append("\n".join(rows))
-    return _single_page("\n".join(blocks), low_text_nws)
+
+        sheets = _workbook_sheets(zf)
+        if not sheets:  # malformed workbook: fall back to file order
+            sheets = [("", "visible", n) for n in sorted(
+                n for n in names if n.startswith("xl/worksheets/") and n.endswith(".xml"))]
+
+        for name, state, path in sheets:
+            if not include_hidden and state != "visible":
+                continue
+            try:
+                rows = _parse_sheet(zf.read(path), shared)
+            except KeyError:
+                continue
+            body = "\n".join(rows)
+            header = f"--- SHEET: {name} ---\n" if name else ""
+            text = _normalize(header + body)
+            if not _non_ws_len(text):
+                continue
+            res.page_texts.append(text)
+            idx = len(res.page_texts)
+            if _non_ws_len(text) < low_text_nws:
+                res.low_text_pages.append(idx)
+
+    if not res.page_texts:  # every sheet empty - keep one empty page
+        return _single_page("", low_text_nws)
+    _finalize_flags(res)
+    return res
 
 
 def _parse_shared_strings(xml: bytes) -> list[str]:

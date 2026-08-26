@@ -1,0 +1,1448 @@
+{
+ "appraisal": {
+  "appraisal_id": "TA494",
+  "technology_name": "Naltrexone-bupropion",
+  "company": "Orexigen Therapeutics",
+  "guidance_programme": "technology_appraisal"
+ },
+ "decision_population": {
+  "marketing_authorisation_population": {
+   "value": "BMI >=30, or 27-30 with >=1 weight-related comorbidity",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Naltrexone–bupropion (Mysimba) is indicated for the management of weight in adult patients (aged 18 and over) with an initial BMI of • 30 kg/m 2 or more (obese) or • from 27 kg/m 2 to 30 kg/m 2 (overweight) in the presence of one or more weight-related co-morbidities (such as type 2 diabetes, dyslipidaemia, or controlled hypertension).",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "marketing_authorisation_stopping_rule": {
+   "value": "stop at 16 weeks if <5% initial body weight lost",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Treatment should be stopped after 16 weeks if the patient has not lost at least 5% of their initial body weight.",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_accepted_by_committee": {
+   "value": "standard management (lifestyle measures)",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee heard from the clinical experts, and from consultees after consultation on the appraisal consultation document that standard management (lifestyle measures) is the relevant comparator because orlistat is not often used in clinical practice.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_excluded_with_reason": {
+   "value": "orlistat rejected as sole comparator: not widely used, poor tolerability",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee concluded that orlistat is not widely used in clinical practice and that there is a need for new pharmacological treatment options to manage overweight and obesity.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "company_target_population": {
+   "value": "narrowed to people who are obese; overweight poorly represented in trials",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "Therefore, the committee concluded that the appraisal should focus on people who are obese because there is very limited data to inform a decision on people who are overweight.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "list_price": {
+   "value": 73.0,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Acquisition cost (excluding VAT) £73.00 per pack of 112 tablets (source: company's submission).",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "commercial_arrangement_present": {
+   "value": false,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Costs may vary in different settings because of negotiated procurement discounts.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.85,
+    "is_pre_decision": false
+   }
+  },
+  "unmet_need_asserted": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee heard from the clinical experts that there is therefore a high unmet clinical need for novel pharmacological approaches to treatment.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "service_capacity_concern_raised": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "The committee heard from the clinical experts that the type and quality of care and access to these services varies greatly across England. In some parts of the country, the already patchy tier 3 services are being de-commissioned, with most people not having access to multi-disciplinary weight management services.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "treatment_setting_proposed": {
+   "value": "tier 3 services initially, likely primary care later",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The expert commented that naltrexone–bupropion should first be available in tier 3 services where comprehensive lifestyle management and monitoring would be available, but it is highly likely that it would become available in primary care in the future.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  }
+ },
+ "clinical_evidence": {
+  "primary_endpoint_type": {
+   "value": "surrogate_weight_change",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "The committee considered the key clinical evidence presented by the company, which came from 4 contrave obesity research (COR) trials done in the US. All were double-blind randomised trials with either placebo or naltrexone–bupropion given as an adjunct to standard care (lifestyle measures):",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "trials[COR-I]": {
+   "weight_change_pct": {
+    "value": "6.1% vs 1.3% placebo at week 56",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 9,
+     "supporting_quote": "COR-I included people who were obese or overweight. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 6.1% compared with 1.3% with placebo.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "trials[COR-II]": {
+   "weight_change_pct": {
+    "value": "6.6% vs 2.1% placebo at week 28",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 9,
+     "supporting_quote": "COR-II included people who were obese or overweight. At week 28, the modified ITT results showed a mean percentage reduction in weight of 6.6% with naltrexone–bupropion compared with 2.1% with placebo.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "trials[COR-BMOD]": {
+   "weight_change_pct": {
+    "value": "9.7% vs 5.5% placebo at week 56 (intensive standard management)",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 9,
+     "supporting_quote": "COR-BMOD included people who were obese or overweight but everyone had an intensive standard management regimen. At week 56, the modified ITT results showed a mean percentage reduction in weight of 9.7% with naltrexone–bupropion compared with 5.5% with placebo.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "trials[COR-DM]": {
+   "weight_change_pct": {
+    "value": "5.1% vs 1.8% placebo at week 56 (type 2 diabetes)",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 9,
+     "supporting_quote": "COR-DM included people who were obese or overweight and who had type 2 diabetes. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 5.1% compared with 1.8% with placebo.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "trials": {
+   "analysis_set_contested": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 8,
+     "supporting_quote": "The ERG explained that a modified ITT analysis could bias results in favour of naltrexone–bupropion, because drop-out before the first assessment point could have been as a result of people stopping treatment because of intolerance or adverse events related to the study drug. The committee agreed that the full ITT analysis was more appropriate for decision-making.",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   },
+   "trial_duration_criticised": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 9,
+     "supporting_quote": "The committee considered that the trials were all good quality but were of short duration.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "longer_term_evidence_expected": {
+   "value": false,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "more effective than placebo in all the COR trials but that the long-term effectiveness of naltrexone–bupropion was unknown.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.93,
+    "is_pre_decision": false
+   }
+  },
+  "trial_population_matches_eligible_population": {
+   "value": "partially_matched",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "The committee noted that only a small percentage of patients in the trials were overweight.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  },
+  "generalisability_concerns": {
+   "value": "US trials; COR-BMOD's intensive standard management not representative of England",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "The clinical expert explained that the intensive regimen in COR-BMOD was unlikely to reflect standard practice in England, because of the variation in care in some regions (see section 3.1).",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  }
+ },
+ "economic_evidence": {
+  "results": {
+   "icers": [
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 3: Incremental cost-effectiveness results",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 90,
+      "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 3: Incremental cost-effectiveness results",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 90,
+      "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 4: Pairwise cost-effectiveness results: NB32 versus standard management",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 90,
+      "table_or_figure_ref": "Table 4: Pairwise cost-effectiveness results: NB32 versus standard management",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 32084.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 5: Pairwise cost-effectiveness results: NB32 versus orlistat",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 90,
+      "table_or_figure_ref": "Table 5: Pairwise cost-effectiveness results: NB32 versus orlistat",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 72: Base case results",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 294,
+      "table_or_figure_ref": "Table 72: Base case results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 72: Base case results",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 294,
+      "table_or_figure_ref": "Table 72: Base case results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 73: Pairwise cost-effectiveness results: NB32 versus standard",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 294,
+      "table_or_figure_ref": "Table 73: Pairwise cost-effectiveness results: NB32 versus standard",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 32084.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 74: Pairwise cost-effectiveness results: NB32 versus orlistat",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 294,
+      "table_or_figure_ref": "Table 74: Pairwise cost-effectiveness results: NB32 versus orlistat",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 299,
+      "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 299,
+      "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 4993.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 299,
+      "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13936.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 299,
+      "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 32084.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "0",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 41016.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "1",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 29739.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "2",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 36096.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "3",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 36771.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "4",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 36492.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "5",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 28323.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "6",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 53514.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 79: Scenario analysis results",
+     "comparator": "7",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 307,
+      "table_or_figure_ref": "Table 79: Scenario analysis results",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5059.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 80: Base case results – T2DM patients at baseline only",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 309,
+      "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 14797.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 80: Base case results – T2DM patients at baseline only",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 309,
+      "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 6283.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 81: Base case results – non-T2DM patients at baseline only",
+     "comparator": "ORL",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 309,
+      "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 15339.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 81: Base case results – non-T2DM patients at baseline only",
+     "comparator": "NB32",
+     "base_case_owner": "company",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 309,
+      "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 374,
+      "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 374,
+      "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5633.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 374,
+      "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 14079.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 6: Scenario analysis – patients return to baseline BMI",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 374,
+      "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 389,
+      "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 389,
+      "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5625.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 389,
+      "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13820.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 389,
+      "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 5538.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 390,
+      "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 13647.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 390,
+      "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 6047.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+     "comparator": "ORL",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 390,
+      "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    },
+    {
+     "value": 15047.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "Table 10: Scenario analysis – drug wastage",
+     "comparator": "NB32",
+     "base_case_owner": "scenario",
+     "price_basis": "unspecified",
+     "is_dominant": null,
+     "provenance": {
+      "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+      "source_document_type": "company_submission_document_b",
+      "source_document_stage": "submission",
+      "is_pre_decision": true,
+      "page_number": 390,
+      "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
+      "value_status": "reported",
+      "asserted_by": "scenario",
+      "extraction_confidence": 0.96
+     }
+    }
+   ],
+   "icers[base_case]": {
+    "value": 23750,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "The committee noted that the ICER for naltrexone–bupropion with standard management compared with standard management alone is £23,750 per quality- adjusted life year (QALY) gained.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.98,
+     "is_pre_decision": false
+    }
+   },
+   "incremental_qaly": {
+    "value": 0.0434,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "It also noted that the model showed a small incremental benefit for naltrexone–bupropion (a QALY gain of 0.0434).",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   },
+   "icer_sensitivity_to_qaly": {
+    "value": "additional 0.009 QALY would bring the ICER below £20,000",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "It noted the company estimated that an additional 0.009 incremental QALY benefit would reduce the ICER to below £20,000 per QALY gained, and it considered that this showed the sensitivity of the ICER to small changes in the QALYs.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "model": {
+   "model_type": {
+    "value": "discrete_event_simulation",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 11,
+     "supporting_quote": "The company presented a discrete event simulation (DES) model that compared naltrexone–bupropion plus standard management with orlistat plus standard management and standard management alone.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   },
+   "model_fit_for_purpose": {
+    "value": "suitable_for_decision_making",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 12,
+     "supporting_quote": "The committee concluded it was satisfied that the model was fit for purpose and the results are appropriate for decision-making.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   },
+   "model_implementation_criticised": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 11,
+     "supporting_quote": "The ERG had concerns about how the initial economic model was implemented using Discrete Integrated Condition Event (DICE) methodology in Excel, which caused extremely slow run times.",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   },
+   "retreatment_not_modelled": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 11,
+     "supporting_quote": "it was unable to capture episodes of retreatment which the committee had concluded is a likely scenario for many people (see section 3.5).",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "extrapolation": {
+   "weight_regain_endpoint": {
+    "value": "return_to_age_adjusted_expected_weight (company) vs return_to_baseline_weight (ERG)",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 13,
+     "supporting_quote": "The company assumed that after stopping all treatment, people regained weight to a predicted BMI (that is, the BMI predicted for the person if they had not lost weight after having naltrexone–bupropion in the trial) rather than returning to their baseline weight.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  }
+ },
+ "uncertainty_and_reasoning": {
+  "key_issues": [],
+  "acceptable_icer_threshold_stated": {
+   "value": 20000,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 14,
+    "supporting_quote": "This states that above a most plausible ICER of £20,000 per QALY gained, judgements about the acceptability of the technology as an effective use of NHS resources take into account a number of factors including the degree of certainty around the ICER.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "decision_risk_from_population_size_cited": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 15,
+    "supporting_quote": "The committee recalled the high prevalence of obesity (see section 3.1) and that, as a consequence, there was potential for the impact of introducing the treatment to be large.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "long_term_effect_uncertainty": {
+   "value": "high",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 8,
+    "supporting_quote": "The clinical expert also noted that long-term treatment with naltrexone–bupropion is likely to be necessary for many people, to maximise the likelihood of maintaining weight loss. The committee concluded that this would likely lead to long-term or recurrent treatment with naltrexone–bupropion for many people.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "weight_regain_uncertainty": {
+   "value": "high",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 14,
+    "supporting_quote": "It also recalled that there is uncertainty about how to model weight regain after treatment has stopped (see section 3.14) and that the effect of different approaches on the modelling results was unclear, but the company's approach was likely to favour naltrexone–bupropion (see section 3.14).",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "innovation_claim": {
+   "accepted": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "The committee recalled that naltrexone–bupropion offers a different mechanism of action to current treatment (orlistat) and may be better tolerated than orlistat",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.92,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "uncounted_benefits": {
+   "value": "model captured only MI, stroke and type 2 diabetes; other obesity-related diseases and post-event mortality excluded",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 15,
+    "supporting_quote": "the company believed that the cost effectiveness of naltrexone–bupropion was inherently underestimated because its model captured only 3 obesity-related diseases (myocardial infarction, stroke and type 2 diabetes), whereas weight is a known risk factor for many other diseases.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  }
+ },
+ "ground_truth": {
+  "recommendation_class": {
+   "value": "not_recommended",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 4,
+    "supporting_quote": "Naltrexone–bupropion is not recommended within its marketing authorisation for managing overweight and obesity in adults alongside a reduced-calorie diet and increased physical activity.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.99,
+    "is_pre_decision": false
+   }
+  },
+  "restriction_components": {
+   "grandfathering_clause": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 4,
+     "supporting_quote": "This recommendation is not intended to affect treatment with naltrexone–bupropion that was started in the NHS before this guidance was published.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "recommendation_rationale": {
+   "value": "uncertain ICER, potentially very large population, long-term treatment",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 16,
+    "supporting_quote": "Because of the uncertainty about the true ICER and the potentially high impact on NHS resources, the committee needed to be certain that naltrexone–bupropion will provide value to the NHS. Therefore it was unable to recommend naltrexone–bupropion as a cost-effective treatment for use in the NHS.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "appeal_lodged": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "df274468a74c4a7e896ff2bdd6b79a719fdaed79febdeea5b1fa0f2ca8549d94",
+    "source_document_type": "other",
+    "source_document_stage": "submission",
+    "page_number": 1,
+    "supporting_quote": "An appeal panel was convened on 27 October 2017 to consider an appeal against NICE's final appraisal determination, to the NHS, on naltrexone-bupropion for managing overweight and obesity [ID757].",
+    "value_status": "reported",
+    "asserted_by": "appeal_panel",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": true
+   }
+  }
+ },
+ "extraction_meta": {
+  "schema_version": "hta_extraction_schema/1",
+  "extraction_model": "layout-aware tables (pymupdf.find_tables) + model-extracted prose, every quote verified",
+  "extraction_timestamp": "2026-08-26T09:06:13.473696+00:00",
+  "documents_ingested": [
+   {
+    "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "file_name": "Appraisal consultation document large.pdf",
+    "page_count": 614,
+    "sections": [
+     {
+      "start_page": 10,
+      "end_page": 14,
+      "document_type": "stakeholder_submission",
+      "stage": "eag_assessment",
+      "asserted_by": "patient_organisation",
+      "header": "Source: Patient organisation submission – Helping Overcome Obesity Problems (HOOP) Confide",
+      "is_pre_decision": true
+     },
+     {
+      "start_page": 15,
+      "end_page": 68,
+      "document_type": "eag_erg_report",
+      "stage": "eag_assessment",
+      "asserted_by": "eag_erg",
+      "header": "Source: see section 4.2 of the ERG report Confidential 12",
+      "is_pre_decision": true
+     },
+     {
+      "start_page": 69,
+      "end_page": 411,
+      "document_type": "company_submission_document_b",
+      "stage": "submission",
+      "asserted_by": "company",
+      "header": "Company evidence submission for ID757 Page 1 of 267 NATIONAL INSTITUTE FOR HEALTH AND",
+      "is_pre_decision": true
+     },
+     {
+      "start_page": 412,
+      "end_page": 599,
+      "document_type": "expert_statement",
+      "stage": "technical_engagement",
+      "asserted_by": "clinical_expert",
+      "header": "Appendix D – clinical expert statement template NATIONAL INSTITUTE FOR HEALTH AND CARE EXC",
+      "is_pre_decision": true
+     },
+     {
+      "start_page": 600,
+      "end_page": 606,
+      "document_type": "clarification_questions_and_responses",
+      "stage": "clarification",
+      "asserted_by": "company",
+      "header": "clarification question B19).” This statement is misleading, as the reason for not providin",
+      "is_pre_decision": true
+     },
+     {
+      "start_page": 607,
+      "end_page": 614,
+      "document_type": "eag_erg_factual_accuracy_check",
+      "stage": "eag_assessment",
+      "asserted_by": "eag_erg",
+      "header": "2 This document contains errata in respect of the ERG report in response to the company’s ",
+      "is_pre_decision": true
+     }
+    ],
+    "icers": 36,
+    "redacted": 0,
+    "key_issues": 0,
+    "seconds": 20.1
+   }
+  ],
+  "prose_values_verified": 38,
+  "prose_values_dropped": 0,
+  "icer_estimates": 36,
+  "icer_reported": 36,
+  "fields_redacted_count": 0,
+  "key_issue_count": 0,
+  "leakage_guard": {
+   "feature_fields_sourced_only_from_pre_decision_documents": false,
+   "violation_count": 34,
+   "violations": [
+    "decision_population.marketing_authorisation_population <- published_guidance p5",
+    "decision_population.marketing_authorisation_stopping_rule <- published_guidance p5",
+    "decision_population.comparators_accepted_by_committee <- published_guidance p7",
+    "decision_population.comparators_excluded_with_reason <- published_guidance p7",
+    "decision_population.company_target_population <- published_guidance p10",
+    "decision_population.list_price <- published_guidance p5",
+    "decision_population.commercial_arrangement_present <- published_guidance p5",
+    "decision_population.unmet_need_asserted <- published_guidance p7",
+    "decision_population.service_capacity_concern_raised <- published_guidance p6",
+    "decision_population.treatment_setting_proposed <- published_guidance p7",
+    "clinical_evidence.primary_endpoint_type <- published_guidance p9",
+    "clinical_evidence.trials[COR-I].weight_change_pct <- published_guidance p9",
+    "clinical_evidence.trials[COR-II].weight_change_pct <- published_guidance p9",
+    "clinical_evidence.trials[COR-BMOD].weight_change_pct <- published_guidance p9",
+    "clinical_evidence.trials[COR-DM].weight_change_pct <- published_guidance p9",
+    "clinical_evidence.trials.analysis_set_contested <- published_guidance p8",
+    "clinical_evidence.trials.trial_duration_criticised <- published_guidance p9",
+    "clinical_evidence.longer_term_evidence_expected <- published_guidance p10",
+    "clinical_evidence.trial_population_matches_eligible_population <- published_guidance p10",
+    "clinical_evidence.generalisability_concerns <- published_guidance p10",
+    "economic_evidence.model.model_type <- published_guidance p11",
+    "economic_evidence.model.model_fit_for_purpose <- published_guidance p12",
+    "economic_evidence.model.model_implementation_criticised <- published_guidance p11",
+    "economic_evidence.results.icers[base_case] <- published_guidance p14",
+    "economic_evidence.results.incremental_qaly <- published_guidance p14",
+    "economic_evidence.results.icer_sensitivity_to_qaly <- published_guidance p14",
+    "economic_evidence.extrapolation.weight_regain_endpoint <- published_guidance p13",
+    "economic_evidence.model.retreatment_not_modelled <- published_guidance p11",
+    "uncertainty_and_reasoning.acceptable_icer_threshold_stated <- published_guidance p14",
+    "uncertainty_and_reasoning.decision_risk_from_population_size_cited <- published_guidance p15",
+    "uncertainty_and_reasoning.long_term_effect_uncertainty <- published_guidance p8",
+    "uncertainty_and_reasoning.weight_regain_uncertainty <- published_guidance p14",
+    "uncertainty_and_reasoning.innovation_claim.accepted <- published_guidance p15",
+    "uncertainty_and_reasoning.uncounted_benefits <- published_guidance p15"
+   ],
+   "note": "ground_truth is expected to come from post-decision documents. Feature-branch entries listed here were read from published guidance or the FAD because those state the facts most plainly; for model training they must be re-sourced from the company submission, EAG report or final scope."
+  }
+ }
+}

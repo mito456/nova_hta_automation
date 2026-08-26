@@ -1,0 +1,110 @@
+[
+ {
+  "start_page": 3,
+  "end_page": 178,
+  "document_type": "company_submission_document_b",
+  "stage": "submission",
+  "asserted_by": "company",
+  "header": "Company evidence submission for semaglutide 2.4 mg for managing overweight and obesity [ID",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 179,
+  "end_page": 213,
+  "document_type": "clarification_questions_and_responses",
+  "stage": "clarification",
+  "asserted_by": "company",
+  "header": "Clarification questions Page 1 of 35 NATIONAL INSTITUTE FOR HEALTH AND CARE EXCELLENCE Sin",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 214,
+  "end_page": 230,
+  "document_type": "stakeholder_submission",
+  "stage": "eag_assessment",
+  "asserted_by": "patient_organisation",
+  "header": "Patient organisation submission Semaglutide for managing overweight and obesity [ID3850] 1",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 231,
+  "end_page": 263,
+  "document_type": "eag_erg_factual_accuracy_check",
+  "stage": "eag_assessment",
+  "asserted_by": "eag_erg",
+  "header": "CONFIDENTIAL UNTIL PUBLISHED Evidence Review Group Report commissioned by the NIHR Systema",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 264,
+  "end_page": 365,
+  "document_type": "clarification_questions_and_responses",
+  "stage": "clarification",
+  "asserted_by": "company",
+  "header": "34 these or PDFs of the references. These were requested in clarification question A2. Aft",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 366,
+  "end_page": 384,
+  "document_type": "eag_erg_report",
+  "stage": "eag_assessment",
+  "asserted_by": "eag_erg",
+  "header": "Issue 1 Use of ITC in model Description of problem Description of proposed amendment Justi",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 385,
+  "end_page": 410,
+  "document_type": "technical_engagement_response",
+  "stage": "technical_engagement",
+  "asserted_by": "company",
+  "header": "Technical engagement response form Semaglutide for managing overweight and obesity [ID3850",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 411,
+  "end_page": 421,
+  "document_type": "expert_statement",
+  "stage": "technical_engagement",
+  "asserted_by": "clinical_expert",
+  "header": "Patient expert statement Semaglutide for managing overweight and obesity [ID3850] 2 of 12 ",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 422,
+  "end_page": 431,
+  "document_type": "stakeholder_submission",
+  "stage": "eag_assessment",
+  "asserted_by": "patient_organisation",
+  "header": "Patient organisation submission Semaglutide for managing overweight and obesity [ID3850] 1",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 432,
+  "end_page": 468,
+  "document_type": "expert_statement",
+  "stage": "technical_engagement",
+  "asserted_by": "clinical_expert",
+  "header": "Clinical expert statement Semaglutide for managing overweight and obesity [ID3850] 2 of 17",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 469,
+  "end_page": 511,
+  "document_type": "stakeholder_submission",
+  "stage": "eag_assessment",
+  "asserted_by": "patient_organisation",
+  "header": "Professional organisation submission Obesity, overweight - semaglutide [ID3850] 1 of 14 Pr",
+  "is_pre_decision": true
+ },
+ {
+  "start_page": 512,
+  "end_page": 538,
+  "document_type": "eag_erg_report",
+  "stage": "eag_assessment",
+  "asserted_by": "eag_erg",
+  "header": "Technical engagement response form Semaglutide for managing overweight and obesity [ID3850",
+  "is_pre_decision": true
+ }
+]
