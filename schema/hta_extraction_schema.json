@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nova-hackathon/hta_extraction_schema.json",
+  "title": "NICE Obesity HTA Extraction Record",
+  "version": "2.0.0",
+  "description": "Extraction target for the LLM ingestion pipeline. Derived empirically from NICE TA664, TA875, TA1026, TA1152, TA494, TA749, TA910 and HTG293. Every leaf value that carries a number, enum or claim is wrapped in a Traced envelope so provenance and redaction state survive extraction.\n\nVERSION 2 CHANGES: fields are now tiered. `core_parameters` (tier 1) is a fixed, mandatory schedule of 15 fields that MUST be present for every appraisal - carrying a value or an explicit not_reported status, never omitted. Tiers 2 and 3 remain opportunistic. Derived counts are marked readOnly and must be computed at build time rather than extracted. This tiering exists because free-form extraction produced 97 distinct field paths across 5 records with only 6 shared by all of them; a fixed tier-1 schedule makes cross-appraisal comparison possible by construction.",
+  "type": "object",
+  "required": ["appraisal", "core_parameters", "decision_population", "clinical_evidence", "economic_evidence", "uncertainty_and_reasoning", "ground_truth", "extraction_meta"],
+  "additionalProperties": false,
+
+  "$defs": {
+    "ValueStatus": {
+      "type": "string",
+      "description": "Why a value looks the way it does. NEVER collapse a redaction to null: 'redacted' means the number exists and mattered, which is different information from 'not_reported'. And 'not_reported' (the documents are silent) is different again from 'not_applicable' (the concept does not apply to this appraisal) - e.g. TA494 has no BMI threshold because it was rejected, which is not_applicable, whereas an unextracted safety profile is not_reported.",
+      "enum": ["reported", "redacted_commercial_in_confidence", "redacted_academic_in_confidence", "not_reported", "not_available", "not_applicable", "derived", "superseded_by_later_document"]
+    },
+    "Asserter": {
+      "type": "string",
+      "description": "Whose claim this is. Critical for leakage control and for company-vs-EAG contrast features.",
+      "enum": ["company", "eag_erg", "nice_technical_team", "committee", "nhs_england", "clinical_expert", "patient_expert", "patient_organisation", "professional_organisation", "comparator_company", "appeal_panel", "marketing_authorisation", "scope"]
+    },
+    "DocumentType": {
+      "type": "string",
+      "enum": [
+        "final_scope", "topic_selection_briefing", "company_submission_document_b",
+        "company_sip", "clarification_questions_and_responses", "eag_erg_report",
+        "eag_erg_factual_accuracy_check", "eag_erg_addendum",
+        "eag_erg_critique_of_company_response", "nice_technical_report",
+        "technical_engagement_response", "stakeholder_submission", "expert_statement",
+        "nhs_england_submission", "committee_slides_chair_presentation",
+        "pre_meeting_briefing", "committee_preferred_assumptions",
+        "appraisal_consultation_document", "final_appraisal_determination",
+        "final_draft_guidance", "published_guidance", "equality_impact_assessment",
+        "appeal_letter", "appeal_decision", "resource_impact_report",
+        "nhse_interim_commissioning_guidance", "healthtech_overview", "other"
+      ]
+    },
+    "DocumentStage": {
+      "type": "string",
+      "description": "Where in the appraisal timeline this document sits. Determines precedence when values conflict, and gates the leakage guard: everything from fad_fdg onward is post-decision and must not source a feature field.",
+      "enum": ["pre_referral", "scoping", "submission", "clarification", "eag_assessment", "technical_engagement", "acm1", "acd_consultation", "acm2", "acm3", "fad_fdg", "final_publication", "appeal", "post_publication_review"]
+    },
+    "Provenance": {
+      "type": "object",
+      "required": ["source_document_type", "value_status"],
+      "properties": {
+        "source_document_id": {"type": "string"},
+        "source_document_type": {"$ref": "#/$defs/DocumentType"},
+        "source_document_stage": {"$ref": "#/$defs/DocumentStage"},
+        "page_number": {"type": "integer", "minimum": 1},
+        "section_reference": {"type": "string", "description": "e.g. '3.20', 'B.3.7', 'Issue 6', 'Table 49'"},
+        "table_or_figure_ref": {"type": "string"},
+        "supporting_quote": {"type": "string", "maxLength": 1200},
+        "value_status": {"$ref": "#/$defs/ValueStatus"},
+        "asserted_by": {"$ref": "#/$defs/Asserter"},
+        "extraction_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "is_pre_decision": {"type": "boolean", "description": "Computed from source_document_stage. True means this value is safe to use as a model feature.", "readOnly": true},
+        "conflicts": {
+          "type": "array",
+          "description": "Other documents in this appraisal reporting a different value for the same field. Populated by the reconciler, not the extractor. The dominant real case: an ICER redacted in the ACD-stage bundle and printed in plain text in the published guidance.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source_document_type": {"$ref": "#/$defs/DocumentType"},
+              "value": {},
+              "value_status": {"$ref": "#/$defs/ValueStatus"}
+            }
+          }
+        }
+      }
+    },
+
+    "CoreValue": {
+      "type": "object",
+      "description": "TIER 1 envelope. Every core parameter uses this shape, always present, never omitted. `value` preserves the source wording; `value_numeric`, `unit` and `timeframe` are populated where the parameter is quantitative so that numbers are comparable across appraisals without re-parsing prose.",
+      "required": ["value", "status", "provenance"],
+      "properties": {
+        "value": {
+          "type": ["string", "null"],
+          "description": "The value as reported, in the source's own wording where practical. Null only when status is not_reported / not_available / not_applicable."
+        },
+        "value_numeric": {
+          "type": ["number", "null"],
+          "description": "Parsed numeric value where one exists (ICER, weight loss %, BMI, price). Null for narrative parameters."
+        },
+        "value_numeric_high": {
+          "type": ["number", "null"],
+          "description": "Upper bound where the parameter is reported as a range (e.g. price £133-£330, ICER £6,878-£14,594)."
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "e.g. 'GBP per QALY gained', '% body weight from baseline', 'kg/m2', 'GBP per patient per year', 'weeks'."
+        },
+        "timeframe": {
+          "type": ["string", "null"],
+          "description": "The period the value refers to, e.g. '68 weeks', 'at 6 months', 'lifetime horizon'."
+        },
+        "status": {"$ref": "#/$defs/ValueStatus"},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+
+    "TracedNumber": {
+      "type": "object",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "unit": {"type": "string"},
+        "ci_low": {"type": ["number", "null"], "description": "Only meaningful for trial effect estimates; leave null elsewhere."},
+        "ci_high": {"type": ["number", "null"]},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "TracedString": {
+      "type": "object",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "TracedBool": {
+      "type": "object",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": ["boolean", "null"]},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "TracedEnum": {
+      "type": "object",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+    "TracedArray": {
+      "type": "object",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": "array", "items": {"type": "string"}},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+
+    "BmiCriterion": {
+      "type": "object",
+      "description": "Sparse by design. Most sub-fields are null in most appraisals; the value lies in comparing the four BmiCriterion objects (marketing authorisation / scope / company target / final eligible) to see where narrowing occurred.",
+      "properties": {
+        "bmi_min": {"type": ["number", "null"]},
+        "bmi_max": {"type": ["number", "null"]},
+        "units": {"type": "string", "default": "kg/m2"},
+        "requires_comorbidity": {"type": ["boolean", "null"]},
+        "min_comorbidity_count": {"type": ["integer", "null"]},
+        "qualifying_comorbidities": {"type": "array", "items": {"type": "string"}},
+        "biomarker_criteria": {
+          "type": "array",
+          "description": "e.g. HbA1c 42-47 mmol/mol, fasting plasma glucose 5.5-6.9 mmol/L (TA664)",
+          "items": {"type": "string"}
+        },
+        "risk_status_required": {"type": ["string", "null"], "description": "e.g. 'high cardiovascular risk', 'established CVD'"},
+        "ethnicity_adjusted_offset": {"type": ["number", "null"], "description": "kg/m2 reduction for South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds. -2.5 in TA664/875/1026."},
+        "age_min": {"type": ["number", "null"]},
+        "age_max": {"type": ["number", "null"]},
+        "excluded_groups": {"type": "array", "items": {"type": "string"}},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+
+    "IcerEstimate": {
+      "type": "object",
+      "description": "An ICER is always subgroup-specific, comparator-specific, perspective-specific and price-basis-specific. Storing a scalar ICER per appraisal loses the decision.",
+      "required": ["provenance"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "currency": {"type": "string", "default": "GBP"},
+        "per": {"type": "string", "default": "QALY"},
+        "subgroup_label": {"type": "string", "description": "e.g. 'BMI >=35 with >=1 weight-related comorbidity'"},
+        "comparator": {"type": "string"},
+        "intervention_dose": {"type": "string", "description": "TA1026 reported separate ICERs for 5/10/15 mg"},
+        "base_case_owner": {"type": "string", "enum": ["company", "eag_erg", "committee_preferred", "nice_technical_team", "scenario"]},
+        "analysis_type": {"type": "string", "enum": ["deterministic", "probabilistic", "scenario", "fully_incremental"]},
+        "price_basis": {"type": "string", "enum": ["list_price", "commercial_arrangement", "confidential_comparator_discount", "unspecified"], "description": "DECISIVE. TA664 was 22,456/QALY at list price and 17,194 with the commercial arrangement. Search the surrounding prose and section heading, not only the table caption - the basis is usually stated in the paragraph above the table."},
+        "scenario_description": {"type": "string"},
+        "is_dominant": {"type": ["boolean", "null"]},
+        "column_aligned": {"type": ["boolean", "null"], "description": "Set by the table extractor. False means the row did not line up with its header, so the ICER column attribution is unreliable.", "readOnly": true},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+
+    "KeyIssue": {
+      "type": "object",
+      "description": "Mirrors the fixed EAG/ERG key-issue template and the NICE technical-report issue template. This is the single richest repeating structure in the corpus and should be extracted as a list, one object per issue. It is a two-column table in the source PDF, so it can be parsed deterministically rather than by a model.",
+      "properties": {
+        "issue_number": {"type": ["integer", "string"]},
+        "issue_title": {"type": "string"},
+        "domain": {"type": "string", "enum": ["decision_problem", "clinical_effectiveness", "cost_effectiveness", "other"]},
+        "report_section": {"type": "string"},
+        "description_and_why_important": {"type": "string"},
+        "company_position": {"type": "string"},
+        "eag_alternative_approach": {"type": "string"},
+        "expected_effect_on_cost_effectiveness": {"type": "string"},
+        "icer_impact_magnitude": {
+          "type": "string",
+          "description": "NICE's own label on committee slides. Use verbatim when present rather than inferring.",
+          "enum": ["large", "moderate", "small", "minimal", "cannot_be_quantified", "not_currently_quantified", "unknown"]
+        },
+        "icer_impact_quantified": {
+          "type": "object",
+          "properties": {
+            "icer_before": {"$ref": "#/$defs/TracedNumber"},
+            "icer_after": {"$ref": "#/$defs/TracedNumber"}
+          }
+        },
+        "is_model_driver": {"type": ["boolean", "null"]},
+        "additional_evidence_that_would_resolve": {"type": "string"},
+        "issue_status": {
+          "type": "string",
+          "description": "From the NICE technical report after technical engagement.",
+          "enum": ["resolved", "agreed", "for_discussion", "unresolved", "not_applicable"]
+        },
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    },
+
+    "AssumptionContrast": {
+      "type": "object",
+      "description": "One row of the company-vs-EAG-vs-committee base-case comparison. TA1026 published a per-assumption ICER table, which is a ready-made attribution dataset.",
+      "properties": {
+        "model_aspect": {"type": "string"},
+        "company_assumption": {"type": "string"},
+        "eag_assumption": {"type": "string"},
+        "committee_preferred_assumption": {"type": "string"},
+        "committee_sided_with": {"type": "string", "enum": ["company", "eag_erg", "neither", "compromise", "not_resolved"]},
+        "isolated_icer_effect": {"$ref": "#/$defs/TracedNumber"},
+        "provenance": {"$ref": "#/$defs/Provenance"}
+      }
+    }
+  },
+
+  "properties": {
+
+    "core_parameters": {
+      "type": "object",
+      "description": "TIER 1 - THE EXTRACTION CONTRACT. Exactly these 15 fields, for every appraisal, every time. Each is a CoreValue: a value in the source's own wording, plus parsed number/unit/timeframe where quantitative, plus provenance. If a document does not state a parameter, set status to not_reported and value to null - DO NOT omit the field. If the concept does not apply (e.g. no BMI threshold because the technology was rejected), use not_applicable. This object is what makes cross-appraisal comparison possible; everything below it is opportunistic enrichment.",
+      "required": [
+        "development_phase", "mechanism", "target_population", "bmi_threshold",
+        "comorbidities", "comparator", "mean_weight_loss", "trial_follow_up",
+        "safety_profile", "treatment_duration", "weight_regain_assumption",
+        "annual_price", "icer", "specialist_service_requirement", "stopping_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "development_phase":  {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Phase of the pivotal trial supporting the submission, e.g. 'Phase 3'. Take it from the trial description, not from the NICE process type."},
+        "mechanism":          {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Pharmacological mechanism in the source's wording, e.g. 'GLP-1 receptor agonist', 'dual GIP and GLP-1 receptor agonist', 'opioid antagonist plus aminoketone antidepressant'. Finer-grained than appraisal.technology_class."},
+        "target_population":  {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Population the company proposed for treatment, e.g. 'Adults with obesity or overweight with at least one weight-related comorbidity'."},
+        "bmi_threshold":      {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "BMI criteria as stated, e.g. 'BMI >=30 kg/m2, or >=27 kg/m2 with a weight-related comorbidity'. Set value_numeric to the primary floor. not_applicable where the technology was rejected and no threshold was set."},
+        "comorbidities":      {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Qualifying weight-related comorbidities, e.g. 'Type 2 diabetes, hypertension, dyslipidaemia, cardiovascular disease'."},
+        "comparator":         {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Comparator(s) the committee accepted, e.g. 'Lifestyle intervention / placebo / relevant standard of care'."},
+        "mean_weight_loss":   {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Headline weight outcome with timepoint, e.g. '15.2% from baseline at 68 weeks'. unit '% body weight from baseline', timeframe the trial timepoint."},
+        "trial_follow_up":    {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Follow-up duration of the pivotal trial, e.g. '68 weeks'. unit 'weeks'."},
+        "safety_profile":     {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Narrative summary in the source's terms, e.g. 'Mainly gastrointestinal adverse events; serious adverse events uncommon'. Not a single rate - a short characterisation."},
+        "treatment_duration": {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Expected or permitted duration, e.g. 'Long-term / continuous treatment', 'Maximum of 2 years'."},
+        "weight_regain_assumption": {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "The modelled assumption about weight after stopping, e.g. 'Weight regain expected after treatment discontinuation', 'Return to baseline weight over 3 years'."},
+        "annual_price":       {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Annualised acquisition cost or range, e.g. '£X,XXX-£X,XXX per patient per year'. Where the source gives a pack price, annualise it and say so in value; keep the pack price in decision_population.list_price."},
+        "icer":               {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Headline ICER used in the decision, e.g. '£XX,XXX per QALY gained'. Where several exist, use the committee's preferred estimate and record the rest in economic_evidence.results.icers. redacted_commercial_in_confidence where withheld."},
+        "specialist_service_requirement": {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Setting condition attached to use, e.g. 'Specialist obesity/weight-management service may be required', 'Primary care or specialist weight management services'."},
+        "stopping_rule":      {"allOf": [{"$ref": "#/$defs/CoreValue"}], "description": "Response-based discontinuation condition, e.g. 'Stop treatment if predefined weight-loss response is not achieved after the specified assessment period'."}
+      }
+    },
+
+    "appraisal": {
+      "type": "object",
+      "description": "TIER 1 - identity. Populatable from any document.",
+      "properties": {
+        "appraisal_id": {"type": "string", "description": "e.g. TA875, TA1026, HTG293, ID6516"},
+        "project_id": {"type": "string", "description": "e.g. ID3850, ID6179 - links pre-publication documents to the published TA"},
+        "technology_name": {"type": "string"},
+        "brand_name": {"type": "string"},
+        "company": {"type": "string"},
+        "technology_class": {"type": "string", "enum": ["glp1_receptor_agonist", "dual_gip_glp1_agonist", "amylin_analogue", "combination_oral", "mc4r_agonist", "surgical_or_interventional_procedure", "other"], "description": "Coarse class. For the reported mechanism use core_parameters.mechanism."},
+        "indication_text": {"type": "string"},
+        "guidance_programme": {"type": "string", "enum": ["technology_appraisal", "health_technology_evaluation", "healthtech_guidance", "interventional_procedures", "highly_specialised_technology"]},
+        "evaluation_process_type": {"type": "string", "enum": ["full_single_technology_appraisal", "streamlined_evaluation", "terminated_appraisal", "review_of_existing_guidance", "interventional_procedure_review"], "description": "NICE process type, NOT the drug's development phase - see core_parameters.development_phase."},
+        "committee_meeting_count": {"type": ["integer", "null"], "description": "2 (TA664, TA875, TA494), 3 (TA1026), 1 lead-team session (TA1152)"},
+        "publication_date": {"type": ["string", "null"], "format": "date"},
+        "supersedes": {"type": "array", "items": {"type": "string"}},
+        "related_nice_guidance": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+
+    "decision_population": {
+      "type": "object",
+      "description": "TIER 2 - what decision problem is being assessed. The three-way scope / MA / company-target contrast is itself a feature: narrowing predicts restriction.",
+      "properties": {
+        "marketing_authorisation_population": {"$ref": "#/$defs/BmiCriterion"},
+        "scope_population": {"$ref": "#/$defs/BmiCriterion"},
+        "company_target_population": {"$ref": "#/$defs/BmiCriterion"},
+        "population_narrowed_vs_scope": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "Did the COMPANY submit for a narrower population than the scope? Distinct from ground_truth.population_restricted_vs_scope, which records whether the COMMITTEE restricted it further."},
+        "narrowing_rationale": {"$ref": "#/$defs/TracedString"},
+        "subgroups_presented": {"type": "array", "items": {"$ref": "#/$defs/BmiCriterion"}},
+        "intervention": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "doses_evaluated": {"type": "array", "items": {"type": "string"}},
+            "route": {"type": "string"},
+            "dose_frequency": {"type": "string"},
+            "titration_weeks": {"$ref": "#/$defs/TracedNumber"},
+            "required_background_therapy": {"$ref": "#/$defs/TracedString"}
+          }
+        },
+        "comparators_in_scope": {"$ref": "#/$defs/TracedArray"},
+        "comparators_accepted_by_committee": {"$ref": "#/$defs/TracedArray"},
+        "comparators_excluded_with_reason": {"type": "array", "items": {"type": "object", "properties": {"comparator": {"type": "string"}, "reason": {"type": "string"}}}},
+        "comparator_contested": {"$ref": "#/$defs/TracedBool"},
+        "active_comparator_present": {"$ref": "#/$defs/TracedBool"},
+        "care_pathway_position": {"$ref": "#/$defs/TracedString"},
+        "treatment_setting_proposed": {"$ref": "#/$defs/TracedEnum"},
+        "outcomes_in_scope": {"$ref": "#/$defs/TracedArray"},
+        "outcomes_not_reported": {"$ref": "#/$defs/TracedArray"},
+        "commercial_arrangement_present": {"$ref": "#/$defs/TracedBool"},
+        "commercial_arrangement_type": {"$ref": "#/$defs/TracedEnum"},
+        "list_price": {"type": "array", "items": {"$ref": "#/$defs/TracedNumber"}, "description": "Pack-level prices as published. The annualised figure lives in core_parameters.annual_price."},
+        "unmet_need_asserted": {"$ref": "#/$defs/TracedBool"},
+        "service_capacity_concern_raised": {"$ref": "#/$defs/TracedBool"}
+      }
+    },
+
+    "clinical_evidence": {
+      "type": "object",
+      "description": "TIER 2 - does it work and how reliable is the evidence. Trial-level fields use a FIXED vocabulary: every trial object uses the same field names regardless of which trial it is. Do not invent per-trial field names.",
+      "properties": {
+        "trials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "trial_id": {"type": "string"},
+              "role": {"type": "string", "enum": ["pivotal", "supportive", "comparator_source", "extension", "excluded_by_company"]},
+              "phase": {"type": "string", "enum": ["phase_2", "phase_3", "phase_4", "not_stated"]},
+              "design": {"type": "string", "enum": ["rct_double_blind", "rct_open_label", "single_arm", "case_series", "retrospective_cohort", "registry", "network_of_rcts"]},
+              "randomised": {"type": ["boolean", "null"]},
+              "blinded": {"type": ["boolean", "null"]},
+              "sample_size_total": {"$ref": "#/$defs/TracedNumber"},
+              "sample_size_analysed": {"$ref": "#/$defs/TracedNumber"},
+              "arm_sizes": {"type": "array", "items": {"type": "object", "properties": {"arm": {"type": "string"}, "n": {"type": ["integer", "null"]}}}},
+              "analysis_population_label": {"type": "string", "description": "e.g. 'full trial population', 'company target population', 'post-hoc BMI>=35 + NDH + high CV risk subgroup'"},
+              "evidence_is_posthoc_subgroup": {"$ref": "#/$defs/TracedBool"},
+              "follow_up_weeks": {"$ref": "#/$defs/TracedNumber"},
+              "treatment_duration_weeks": {"$ref": "#/$defs/TracedNumber"},
+              "country_count": {"$ref": "#/$defs/TracedNumber"},
+              "uk_sites_present": {"$ref": "#/$defs/TracedBool"},
+              "mean_baseline_bmi": {"$ref": "#/$defs/TracedNumber"},
+              "baseline_bmi_distribution": {"type": "array", "items": {"type": "object", "properties": {"band": {"type": "string"}, "percent": {"type": "number"}}}},
+              "background_therapy_intensity": {"type": "string", "enum": ["none", "light_touch_lifestyle_advice", "structured_diet_and_exercise", "mdt_specialist_weight_management", "intensive_behavioural_therapy"]},
+              "inclusion_criteria": {"type": "array", "items": {"type": "string"}},
+              "exclusion_criteria": {"type": "array", "items": {"type": "string"}},
+              "analysis_set_used": {"type": "string", "enum": ["itt", "modified_itt", "full_analysis_set", "per_protocol", "locf_imputed", "treatment_policy_estimand", "trial_product_estimand"]},
+              "analysis_set_contested": {"$ref": "#/$defs/TracedBool"},
+              "risk_of_bias_rating": {"type": "string", "enum": ["low", "some_concerns", "high", "not_assessed"]},
+              "weight_change_pct": {"$ref": "#/$defs/TracedNumber"},
+              "comparator_weight_change_pct": {"$ref": "#/$defs/TracedNumber"},
+              "provenance": {"$ref": "#/$defs/Provenance"}
+            }
+          }
+        },
+        "primary_endpoint_type": {
+          "type": "object",
+          "description": "HIGHEST-VALUE CLINICAL FIELD. Hard-outcome appraisals (TA1152) escaped risk-equation extrapolation, produced the lowest ICERs and the fewest restrictions.",
+          "properties": {
+            "value": {"type": "string", "enum": ["surrogate_weight_change", "surrogate_composite_metabolic", "hard_clinical_outcome_mace", "hard_clinical_outcome_other", "excess_weight_loss_uncontrolled"]},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "weight_outcome": {
+          "type": "object",
+          "properties": {
+            "metric": {"type": "string", "enum": ["pct_body_weight_change", "pct_excess_weight_loss", "absolute_kg_change", "bmi_change", "pct_achieving_5pct_loss", "pct_achieving_10pct_loss"]},
+            "intervention_value": {"$ref": "#/$defs/TracedNumber"},
+            "comparator_value": {"$ref": "#/$defs/TracedNumber"},
+            "difference": {"$ref": "#/$defs/TracedNumber"},
+            "timepoint_weeks": {"$ref": "#/$defs/TracedNumber"}
+          }
+        },
+        "responder_rate_5pct": {"$ref": "#/$defs/TracedNumber"},
+        "hard_outcome_effect": {
+          "type": "object",
+          "properties": {
+            "endpoint": {"type": "string"},
+            "measure": {"type": "string", "enum": ["hazard_ratio", "odds_ratio", "risk_ratio", "absolute_risk_difference"]},
+            "estimate": {"$ref": "#/$defs/TracedNumber"},
+            "statistically_significant": {"type": ["boolean", "null"]}
+          }
+        },
+        "secondary_outcomes": {
+          "type": "array",
+          "description": "Fixed shape. One entry per outcome; do NOT create bespoke field names per appraisal.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "outcome": {"type": "string", "description": "e.g. waist circumference, glycaemic status reversal, T2DM incidence, non-fatal MI, all-cause death"},
+              "measure": {"type": "string"},
+              "estimate": {"$ref": "#/$defs/TracedNumber"},
+              "statistically_significant": {"type": ["boolean", "null"]},
+              "used_in_economic_model": {"type": ["boolean", "null"]}
+            }
+          }
+        },
+        "quality_of_life": {
+          "type": "object",
+          "properties": {
+            "instrument": {"type": "string", "enum": ["EQ_5D_3L", "EQ_5D_5L", "SF_36", "IWQOL_Lite", "not_measured"]},
+            "effect": {"$ref": "#/$defs/TracedNumber"},
+            "statistically_significant": {"type": ["boolean", "null"]},
+            "used_in_economic_model": {"type": ["boolean", "null"]},
+            "meets_nice_reference_case": {"type": ["boolean", "null"], "description": "TA664 did not use trial HRQoL because it did not align with the reference case"}
+          }
+        },
+        "safety": {
+          "type": "object",
+          "description": "Structured detail behind core_parameters.safety_profile.",
+          "properties": {
+            "summary": {"$ref": "#/$defs/TracedString"},
+            "serious_adverse_event_rate": {"$ref": "#/$defs/TracedNumber"},
+            "treatment_emergent_ae_rate": {"$ref": "#/$defs/TracedNumber"},
+            "discontinuation_due_to_ae_pct": {"$ref": "#/$defs/TracedNumber"},
+            "notable_harms": {"type": "array", "items": {"type": "string"}},
+            "adverse_events_included_in_model": {"type": ["boolean", "null"]}
+          }
+        },
+        "indirect_comparison": {
+          "type": "object",
+          "properties": {
+            "used": {"$ref": "#/$defs/TracedBool"},
+            "method": {"type": "string", "enum": ["none", "unanchored_itc", "anchored_itc", "network_meta_analysis", "maic", "ipd_based_adjustment"]},
+            "head_to_head_available": {"$ref": "#/$defs/TracedBool"},
+            "heterogeneity_criticised": {"$ref": "#/$defs/TracedBool"},
+            "results_used_in_model": {"$ref": "#/$defs/TracedBool"}
+          }
+        },
+        "trial_population_matches_eligible_population": {
+          "type": "object",
+          "description": "DECISIVE. The mechanism behind the BMI>=35 restriction in both TA875 and TA1026.",
+          "properties": {
+            "value": {"type": "string", "enum": ["well_matched", "partially_matched", "materially_mismatched", "not_assessed"]},
+            "mismatch_dimensions": {"type": "array", "items": {"type": "string"}},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "generalisability_concerns": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
+        "evidence_gaps": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
+        "longer_term_evidence_expected": {"$ref": "#/$defs/TracedBool"}
+      }
+    },
+
+    "economic_evidence": {
+      "type": "object",
+      "description": "TIER 2 - is the benefit worth the cost. economic_evaluation_present gates this whole branch: false for HealthTech procedure guidance and for terminated appraisals.",
+      "properties": {
+        "economic_evaluation_present": {"$ref": "#/$defs/TracedBool"},
+        "model": {
+          "type": "object",
+          "properties": {
+            "model_type": {"type": "string", "enum": ["cohort_state_transition", "individual_patient_simulation", "discrete_event_simulation", "partitioned_survival", "decision_tree", "none"]},
+            "health_states_count": {"$ref": "#/$defs/TracedNumber"},
+            "modelled_events": {"type": "array", "items": {"type": "string"}},
+            "cycle_length": {"type": "string"},
+            "cohort_size": {"$ref": "#/$defs/TracedNumber"},
+            "time_horizon_years": {"$ref": "#/$defs/TracedNumber"},
+            "discount_rate_costs_pct": {"$ref": "#/$defs/TracedNumber"},
+            "discount_rate_benefits_pct": {"$ref": "#/$defs/TracedNumber"},
+            "perspective": {"type": "string", "enum": ["nhs_pss", "societal", "other"]},
+            "model_fit_for_purpose": {"type": "string", "enum": ["suitable_for_decision_making", "suitable_with_reservations", "not_suitable", "not_assessed"]},
+            "model_implementation_criticised": {"$ref": "#/$defs/TracedBool"},
+            "retreatment_modelled": {"$ref": "#/$defs/TracedBool"},
+            "nice_reference_case_compliance": {
+              "type": "array",
+              "description": "The EAG publishes this as an explicit checklist table. Extract row by row.",
+              "items": {"type": "object", "properties": {"element": {"type": "string"}, "compliant": {"type": ["boolean", "null"]}, "comment": {"type": "string"}}}
+            }
+          }
+        },
+        "extrapolation": {
+          "type": "object",
+          "properties": {
+            "uses_risk_equations": {"$ref": "#/$defs/TracedBool"},
+            "risk_equations_named": {"$ref": "#/$defs/TracedArray"},
+            "risk_equations_validated_for_indication": {"type": "string", "enum": ["validated", "not_validated_committee_noted", "no_alternative_available", "not_applicable"]},
+            "surrogate_to_outcome_link_accepted": {"type": "string", "enum": ["accepted", "accepted_with_reservations", "rejected", "not_applicable"]},
+            "treatment_effect_waning_assumption": {"$ref": "#/$defs/TracedString"},
+            "time_to_weight_regain_years": {"$ref": "#/$defs/TracedNumber"},
+            "weight_regain_endpoint": {"type": "string", "enum": ["return_to_baseline_weight", "return_to_age_adjusted_expected_weight", "partial_regain", "no_regain_modelled"]},
+            "natural_weight_gain_source": {"$ref": "#/$defs/TracedString"},
+            "annualisation_of_multiyear_risk_criticised": {"$ref": "#/$defs/TracedBool"},
+            "residual_risk_of_prior_high_bmi_modelled": {"$ref": "#/$defs/TracedBool"}
+          }
+        },
+        "model_population_inputs": {
+          "type": "object",
+          "properties": {
+            "bmi_distribution_source": {"type": "string", "enum": ["trial_fitted_distribution", "health_survey_for_england", "primary_care_weight_management_service_data", "observational_study", "not_specified"]},
+            "baseline_comorbidities_included": {"$ref": "#/$defs/TracedBool"},
+            "baseline_prediabetes_pct": {"$ref": "#/$defs/TracedNumber"},
+            "t2dm_included_at_baseline": {"$ref": "#/$defs/TracedBool"},
+            "starting_age": {"$ref": "#/$defs/TracedNumber"}
+          }
+        },
+        "utilities": {
+          "type": "object",
+          "properties": {
+            "utility_source": {"$ref": "#/$defs/TracedString"},
+            "baseline_utility": {"$ref": "#/$defs/TracedNumber"},
+            "disutilities_applied": {"type": "array", "items": {"type": "object", "properties": {"event": {"type": "string"}, "disutility": {"$ref": "#/$defs/TracedNumber"}}}},
+            "severity_modifier_applied": {"$ref": "#/$defs/TracedNumber"}
+          }
+        },
+        "costs": {
+          "type": "object",
+          "properties": {
+            "drug_acquisition_cost_basis": {"type": "string", "enum": ["list_price", "commercial_arrangement", "both_presented"]},
+            "annual_drug_cost": {"$ref": "#/$defs/TracedNumber"},
+            "service_delivery_costs_included": {"type": "string", "enum": ["none", "background_gp_nurse_only", "specialist_weight_management_service", "nhse_proposed_obesity_management_service", "range_of_scenarios"]},
+            "service_delivery_cost_contested": {"$ref": "#/$defs/TracedBool"},
+            "service_delivery_cost_annual": {"$ref": "#/$defs/TracedNumber"},
+            "comorbidity_costs": {"type": "array", "items": {"type": "object", "properties": {"condition": {"type": "string"}, "annual_cost": {"$ref": "#/$defs/TracedNumber"}, "source": {"type": "string"}}}},
+            "t2dm_cost_basis_contested": {"$ref": "#/$defs/TracedBool"}
+          }
+        },
+        "results": {
+          "type": "object",
+          "properties": {
+            "incremental_cost": {"$ref": "#/$defs/TracedNumber"},
+            "incremental_qaly": {"$ref": "#/$defs/TracedNumber"},
+            "incremental_life_years": {"$ref": "#/$defs/TracedNumber"},
+            "icers": {
+              "type": "array",
+              "description": "MUST be an array. TA1026's decision was made by walking BMI subgroups until an ICER crossed the threshold; a scalar field cannot represent that. The committee's preferred estimate is additionally surfaced in core_parameters.icer.",
+              "items": {"$ref": "#/$defs/IcerEstimate"}
+            },
+            "scenario_analyses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scenario_description": {"type": "string"},
+                  "assumption_varied": {"type": "string"},
+                  "icer": {"$ref": "#/$defs/IcerEstimate"},
+                  "crosses_threshold": {"type": ["boolean", "null"]},
+                  "requested_by": {"$ref": "#/$defs/Asserter"}
+                }
+              }
+            },
+            "deterministic_sensitivity_top_drivers": {"type": "array", "items": {"type": "string"}},
+            "probabilistic_analysis_done": {"$ref": "#/$defs/TracedBool"},
+            "probability_cost_effective_at_20k": {"$ref": "#/$defs/TracedNumber"},
+            "probability_cost_effective_at_30k": {"$ref": "#/$defs/TracedNumber"}
+          }
+        },
+        "assumption_contrasts": {
+          "type": "array",
+          "description": "Company vs EAG vs committee, one row per model aspect, with the isolated ICER effect where published.",
+          "items": {"$ref": "#/$defs/AssumptionContrast"}
+        }
+      }
+    },
+
+    "uncertainty_and_reasoning": {
+      "type": "object",
+      "description": "TIER 2 - what could change the decision. Pre-decision fields are usable as features. All post-decision committee narrative now lives in ONE place: committee_reasoning. Do not duplicate it into KeyIssue or assumption_contrasts.",
+      "properties": {
+        "key_issues": {"type": "array", "items": {"$ref": "#/$defs/KeyIssue"}},
+        "key_issue_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED from key_issues at build time. Do not extract."},
+        "key_issues_unresolved_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED. Do not extract."},
+        "issues_with_large_icer_impact_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED. Do not extract."},
+        "issues_unquantifiable_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED. Do not extract."},
+        "acceptable_icer_threshold_stated": {
+          "type": "object",
+          "description": "Extract, never assume. Stated as 20,000 in every substantive obesity appraisal read - the 20,000-30,000 upper band was never available.",
+          "properties": {
+            "value": {"type": ["number", "null"]},
+            "upper_bound_available": {"type": ["boolean", "null"]},
+            "justification": {"type": "array", "items": {"type": "string"}},
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "decision_risk_from_population_size_cited": {"$ref": "#/$defs/TracedBool"},
+        "eligible_population_size_estimate": {"$ref": "#/$defs/TracedNumber"},
+        "budget_impact_test_exceeded": {"$ref": "#/$defs/TracedBool"},
+        "long_term_effect_uncertainty": {"$ref": "#/$defs/TracedEnum"},
+        "weight_regain_uncertainty": {"$ref": "#/$defs/TracedEnum"},
+        "uncounted_benefits": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
+        "innovation_claim": {
+          "type": "object",
+          "properties": {
+            "claimed": {"type": ["boolean", "null"]},
+            "accepted": {"type": ["boolean", "null"]},
+            "note": {"type": "string", "description": "TA494's innovation claim was accepted and the drug was still rejected - accepted innovation does not rescue an uncertain ICER."}
+          }
+        },
+        "equality_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "issue": {"type": "string"},
+              "protected_characteristic": {"type": "string"},
+              "raised_by": {"$ref": "#/$defs/Asserter"},
+              "changed_recommendation": {"type": ["boolean", "null"]},
+              "provenance": {"$ref": "#/$defs/Provenance"}
+            }
+          }
+        },
+        "implementation_concerns": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
+        "stakeholder_positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "organisation": {"type": "string"},
+              "stakeholder_type": {"$ref": "#/$defs/Asserter"},
+              "position": {"type": "string", "enum": ["supportive", "supportive_with_caveats", "neutral", "opposed", "raises_specific_concern"]},
+              "key_points": {"type": "array", "items": {"type": "string"}},
+              "provenance": {"$ref": "#/$defs/Provenance"}
+            }
+          }
+        },
+        "committee_reasoning": {
+          "type": "array",
+          "description": "EXPLANATION ONLY. Post-decision narrative - the single home for everything the committee concluded. Do NOT feed to a prediction model; it contains the answer.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section_reference": {"type": "string"},
+              "heading": {"type": "string"},
+              "conclusion": {"type": "string"},
+              "topic": {"type": "string"},
+              "sided_with": {"type": "string", "enum": ["company", "eag_erg", "neither", "compromise", "not_resolved"]},
+              "provenance": {"$ref": "#/$defs/Provenance"}
+            }
+          }
+        }
+      }
+    },
+
+    "ground_truth": {
+      "type": "object",
+      "description": "TIER 1 - the target label. NEVER a model input. Populate only from published_guidance / final_appraisal_determination / final_draft_guidance.",
+      "properties": {
+        "recommendation_class": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "recommended_with_restrictions",
+                "recommended_only_in_research_or_with_special_arrangements",
+                "not_recommended",
+                "terminated_no_company_submission"
+              ]
+            },
+            "provenance": {"$ref": "#/$defs/Provenance"}
+          }
+        },
+        "recommendation_text": {"$ref": "#/$defs/TracedString"},
+        "recommendation_rationale": {"$ref": "#/$defs/TracedString"},
+        "restriction_components": {
+          "type": "array",
+          "description": "Decomposed restriction grammar observed across the corpus. The count and mix of these is a richer label than a 3-class enum.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "bmi_floor", "bmi_band", "ethnicity_adjusted_bmi_threshold",
+              "comorbidity_requirement", "comorbidity_count_requirement",
+              "biomarker_requirement", "cardiovascular_risk_requirement",
+              "specialist_service_setting", "secondary_care_prescribing_only",
+              "maximum_treatment_duration", "stopping_rule_non_response",
+              "commercial_arrangement_condition", "phased_implementation_cohorts",
+              "clinical_governance_consent_audit", "research_only",
+              "data_submission_to_registry", "grandfathering_clause"
+            ]
+          }
+        },
+        "restriction_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED from restriction_components. Do not extract."},
+        "eligible_population_final": {"$ref": "#/$defs/BmiCriterion"},
+        "population_restricted_vs_scope": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "Did the COMMITTEE recommend a narrower population than the company proposed? Distinct from decision_population.population_narrowed_vs_scope."},
+        "subgroup_level_decisions": {
+          "type": "array",
+          "description": "TA1026 recommended BMI>=35 and declined BMI 30-35 in the same appraisal. Modelling at appraisal level loses this; each subgroup decision is a usable training row.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subgroup_label": {"type": "string"},
+              "decision": {"type": "string", "enum": ["recommended", "not_cost_effective", "not_considered"]},
+              "icer_cited": {"$ref": "#/$defs/IcerEstimate"}
+            }
+          }
+        },
+        "funding_variation_granted": {"$ref": "#/$defs/TracedBool"},
+        "implementation_period_months": {"$ref": "#/$defs/TracedNumber"},
+        "phased_rollout_cohorts": {"type": "array", "items": {"type": "object", "properties": {"phase": {"type": "string"}, "start": {"type": "string"}, "criteria": {"type": "string"}, "estimated_patients": {"type": ["integer", "null"]}}}},
+        "evidence_generation_required": {"$ref": "#/$defs/TracedBool"},
+        "review_commitment": {"$ref": "#/$defs/TracedString"},
+        "appeal_lodged": {"$ref": "#/$defs/TracedBool"},
+        "appeal_grounds": {"type": "array", "items": {"type": "string", "enum": ["ground_1a_failed_to_act_fairly", "ground_1b_exceeded_powers", "ground_2_unreasonable_in_light_of_evidence"]}},
+        "appeal_outcome": {"type": "string", "enum": ["dismissed_all_grounds", "upheld_in_part", "upheld", "not_applicable"]},
+        "termination_reason": {"type": "string", "enum": ["no_company_submission", "insufficient_evidence_for_economic_model", "withdrawn_by_company", "not_applicable"]},
+        "grandfathering_clause_present": {"$ref": "#/$defs/TracedBool"}
+      }
+    },
+
+    "extraction_meta": {
+      "type": "object",
+      "description": "TIER 1 - traceability at record level. Per-value provenance lives in the Traced* envelopes.",
+      "properties": {
+        "documents_ingested": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_id": {"type": "string"},
+              "document_type": {"$ref": "#/$defs/DocumentType"},
+              "document_stage": {"$ref": "#/$defs/DocumentStage"},
+              "file_name": {"type": "string"},
+              "page_count": {"type": ["integer", "null"]},
+              "pages_read": {"type": ["integer", "null"], "description": "How many pages of this document were actually put in front of the extractor. A record sourced from one summary document is weaker than one sourced from the company submission and EAG report, and this field makes that visible."},
+              "contains_confidential_redactions": {"type": ["boolean", "null"]},
+              "parser": {"type": "string"}
+            }
+          }
+        },
+        "extraction_model": {"type": "string"},
+        "extraction_timestamp": {"type": "string", "format": "date-time"},
+        "schema_version": {"type": "string"},
+        "core_parameters_reported": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED: how many of the 15 tier-1 parameters have status 'reported'. The headline completeness figure."},
+        "fields_populated_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED. Do not extract."},
+        "fields_redacted_count": {"type": ["integer", "null"], "readOnly": true, "description": "COMPUTED. Do not extract."},
+        "unresolved_conflicts": {"type": "array", "items": {"type": "string"}},
+        "leakage_guard": {
+          "type": "object",
+          "description": "Set by the pipeline, asserted at train time. If any document of stage fad_fdg / final_publication / acd_consultation was used to populate a feature field, the record must be flagged.",
+          "properties": {
+            "feature_fields_sourced_only_from_pre_decision_documents": {"type": ["boolean", "null"]},
+            "violation_count": {"type": ["integer", "null"], "readOnly": true},
+            "violations": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

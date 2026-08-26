@@ -1,0 +1,36 @@
+"""TA494 (naltrexone-bupropion) tier-1 core parameters. The only rejection.
+Pre-decision: company submission (bundle 2be4f2ed). ICER/weight-loss from published guidance (6b3c0d8c).
+"""
+SUB="2be4f2ed"; FG="6b3c0d8c"
+CORE=[
+("development_phase","Phase III (COR programme: COR-I, COR-II, COR-BMOD, COR-DM)",None,None,None,None,"reported",SUB,75,
+ "Table 70: Standard management instantaneous adverse event rates – COR-I Phase III",0.88,"company"),
+("mechanism","Combination of naltrexone (opioid antagonist) and bupropion, as a prolonged-release oral tablet containing 8 mg naltrexone and 90 mg bupropion hydrochloride",None,None,None,None,"reported",SUB,95,
+ "Each tablet contains 8mg naltrexone and 90mg bupropion hydrochloride",0.92,"company"),
+("target_population","Adults who are obese; the committee focused on people who are obese because trial data on overweight patients were very limited",None,None,None,None,"reported",FG,10,
+ "Therefore, the committee concluded that the appraisal should focus on people who are obese because there is very limited data to inform a decision on people who are overweight.",0.95,"committee"),
+("bmi_threshold","Marketing authorisation covers BMI >=30, or 27-30 with one or more weight-related comorbidities. No NICE BMI threshold was set because the technology was not recommended",30.0,None,"kg/m2",None,"reported",FG,5,
+ "Naltrexone–bupropion (Mysimba) is indicated for the management of weight in adult patients (aged 18 and over) with an initial BMI of • 30 kg/m 2 or more (obese) or • from 27 kg/m 2 to 30 kg/m 2 (overweight) in the presence of one or more weight-related co-morbidities (such as type 2 diabetes, dyslipidaemia, or controlled hypertension).",0.96,"marketing_authorisation"),
+("comorbidities","Type 2 diabetes, dyslipidaemia, or controlled hypertension",None,None,None,None,"reported",FG,5,
+ "(such as type 2 diabetes, dyslipidaemia, or controlled hypertension).",0.93,"marketing_authorisation"),
+("comparator","Standard management (lifestyle measures); orlistat rejected as the sole comparator because it is not often used in practice",None,None,None,None,"reported",FG,7,
+ "The committee heard from the clinical experts, and from consultees after consultation on the appraisal consultation document that standard management (lifestyle measures) is the relevant comparator because orlistat is not often used in clinical practice.",0.96,"committee"),
+("mean_weight_loss","-6.1% vs -1.3% placebo at week 56 (COR-I, modified ITT); -6.6% vs -2.1% at week 28 (COR-II); -9.7% vs -5.5% (COR-BMOD); -5.1% vs -1.8% (COR-DM)",-6.1,None,"% body weight from baseline","56 weeks","reported",FG,9,
+ "COR-I included people who were obese or overweight. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 6.1% compared with 1.3% with placebo.",0.96,"company"),
+("trial_follow_up","56 weeks for COR-I, COR-BMOD and COR-DM; 28 weeks for COR-II. The committee considered the trials of short duration",56.0,None,"weeks","56 weeks","reported",FG,9,
+ "The committee considered that the trials were all good quality but were of short duration.",0.9,"committee"),
+("safety_profile",None,None,None,None,None,"not_reported",SUB,74,
+ "Table 42: Summary of safety data from COR-I, safety analysis set ................................... 148",0.5,"company"),
+("treatment_duration","Discontinue at 16 weeks if less than 5% of initial body weight lost; otherwise continue as long as clinical benefit is observed. The committee concluded treatment would be long-term or recurrent for many people",None,None,None,None,"reported",SUB,95,
+ "At 16 weeks, treatment should be discontinued if patients have not lost at least 5% of their initial body weight. For patients continuing treatment post 16 weeks, treatment should be continued as long as clinical benefit is observed.",0.96,"marketing_authorisation"),
+("weight_regain_assumption","After stopping, people regain weight to a predicted BMI (the BMI expected had they not lost weight) rather than to baseline; the ERG preferred a return to baseline BMI",None,None,None,None,"reported",FG,13,
+ "The company assumed that after stopping all treatment, people regained weight to a predicted BMI (that is, the BMI predicted for the person if they had not lost weight after having naltrexone–bupropion in the trial) rather than returning to their baseline weight.",0.95,"company"),
+("annual_price","£73.00 per pack of 112 tablets (excluding VAT); modelled lifetime acquisition cost £995 per average NHS patient",73.0,None,"GBP per pack of 112 tablets",None,"reported",SUB,95,
+ "£73.00 per pack of 112 tablets",0.95,"company"),
+("icer","£23,750 per QALY gained versus standard management alone; incremental QALY gain 0.0434",23750.0,None,"GBP per QALY gained","lifetime horizon","reported",FG,14,
+ "The committee noted that the ICER for naltrexone–bupropion with standard management compared with standard management alone is £23,750 per quality- adjusted life year (QALY) gained.",0.98,"committee"),
+("specialist_service_requirement","Anticipated care setting is the home; the clinical expert suggested tier 3 services initially with likely move to primary care",None,None,None,None,"reported",SUB,95,
+ "Anticipated care setting Home setting",0.85,"company"),
+("stopping_rule","Discontinue at 16 weeks if less than 5% of initial body weight has been lost",5.0,None,"% initial body weight","at 16 weeks","reported",SUB,95,
+ "At 16 weeks, treatment should be discontinued if patients have not lost at least 5% of their initial body weight.",0.97,"marketing_authorisation"),
+]

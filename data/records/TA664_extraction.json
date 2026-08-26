@@ -3,53 +3,112 @@
   "appraisal_id": "TA664",
   "technology_name": "Liraglutide",
   "company": "Novo Nordisk",
+  "technology_class": "glp1_receptor_agonist",
   "guidance_programme": "technology_appraisal"
  },
- "decision_population": {
-  "marketing_authorisation_population": {
-   "value": "BMI >=30, or >=27 to <30 with >=1 weight-related comorbidity",
+ "core_parameters": {
+  "development_phase": {
+   "value": "Phase 3a (SCALE programme); pivotal trial 1839",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 6,
-    "supporting_quote": "Liraglutide (Saxenda, Novo Nordisk) is indicated 'as an adjunct to a reduced- calorie diet and increased physical activity for weight management in adult patients with an initial BMI of ≥30 kg/m² (obese), or ≥27 kg/m² to <30 kg/m² (overweight) in the presence of at least one weight-related comorbidity such as dysglycaemia (pre-diabetes or type 2 diabetes mellitus), hypertension, dyslipidaemia or obstructive sleep apnoea'.",
-    "value_status": "reported",
-    "asserted_by": "marketing_authorisation",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  },
-  "company_target_population": {
-   "value": "BMI >=35 with non-diabetic hyperglycaemia and high cardiovascular risk",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 7,
-    "supporting_quote": "The company only presented evidence for people with a BMI of 35 kg/m 2 or more, with pre-diabetes (non-diabetic hyperglycaemia) and a high risk of cardiovascular disease. It stated that these people are at high risk of experiencing the adverse consequences of obesity and are likely to gain the most from liraglutide.",
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 36,
+    "supporting_quote": "Four confirmatory Phase 3a trials - SCALE (Satiety and Clinical Adiposity – Liraglutide Evidence):",
     "value_status": "reported",
     "asserted_by": "company",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
+    "extraction_confidence": 0.94,
+    "is_pre_decision": true
    }
   },
-  "population_narrowed_vs_scope": {
-   "value": true,
+  "mechanism": {
+   "value": "Glucagon-like peptide-1 (GLP-1) analogue produced by recombinant DNA technology",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 7,
-    "supporting_quote": "The NICE scope included people with a body mass index (BMI) of 30 kg/m 2 or more (obese), or with a BMI from 27 kg/m 2 to less than 30 kg/m 2 (overweight) in the presence of at least 1 weight-related comorbidity. This is the population in the marketing authorisation.",
+    "source_document_id": "2484ded79098206a58169c1e3c17fa3adf0d22fcee79d8569e8005c7af689b03",
+    "source_document_type": "final_scope",
+    "source_document_stage": "scoping",
+    "page_number": 2,
+    "supporting_quote": "Liraglutide (Saxenda, Novo Nordisk Limited) is a glucagon-like peptide-1 (GLP-1) analogue produced by recombinant DNA technology in saccharomyces cerevisiae.",
     "value_status": "reported",
     "asserted_by": "scope",
     "extraction_confidence": 0.96,
-    "is_pre_decision": false
+    "is_pre_decision": true
    }
   },
-  "comparators_accepted_by_committee": {
-   "value": "lifestyle changes without medicines (diet and exercise)",
+  "target_population": {
+   "value": "Adults with BMI >=35 kg/m2 with non-diabetic hyperglycaemia (prediabetes) at high risk of type 2 diabetes - a subpopulation of the EMA licence",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 12,
+    "supporting_quote": "This submission will focus on a subpopulation of the EMA licence which are patients with:",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": true
+   }
+  },
+  "bmi_threshold": {
+   "value": "BMI >=30 kg/m2 (obesity), or >=27 to <30 kg/m2 (overweight) with at least one weight-related comorbidity; submission narrowed to BMI >=35",
+   "value_numeric": 30.0,
+   "value_numeric_high": null,
+   "unit": "kg/m2",
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 12,
+    "supporting_quote": "≥30 kg/m2 (obesity); or • ≥27 kg/m2 to <30 kg/m2 (overweight) in the presence of at least one weight-related comorbidity such as dysglycemia (prediabetes or type 2 diabetes), hypertension, dyslipidaemia or obstructive sleep apnoea.",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": true
+   }
+  },
+  "comorbidities": {
+   "value": "Dysglycaemia (prediabetes or type 2 diabetes), hypertension, dyslipidaemia or obstructive sleep apnoea",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 12,
+    "supporting_quote": "dysglycemia (prediabetes or type 2 diabetes), hypertension, dyslipidaemia or obstructive sleep apnoea.",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": true
+   }
+  },
+  "comparator": {
+   "value": "Lifestyle changes without medicines (diet and exercise); orlistat and bariatric surgery not considered alternatives for most people",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
     "source_document_type": "published_guidance",
@@ -58,54 +117,150 @@
     "supporting_quote": "orlistat and bariatric surgery would not be alternatives to liraglutide for most people, and that the appropriate comparator is lifestyle changes without medicines.",
     "value_status": "reported",
     "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "comparators_excluded_with_reason": {
-   "value": "orlistat and bariatric surgery excluded: poor tolerability, only 0.1% of eligible patients have surgery",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "The clinical experts explained that liraglutide would only be considered if orlistat or bariatric surgery are not an option for the patient or they do not want to have these treatments. Only around 0.1% of people who are eligible for bariatric surgery have it.",
-    "value_status": "reported",
-    "asserted_by": "clinical_expert",
     "extraction_confidence": 0.95,
     "is_pre_decision": false
    }
   },
-  "list_price": {
-   "value": 196.2,
+  "mean_weight_loss": {
+   "value": null,
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": "% body weight from baseline",
+   "timeframe": null,
+   "status": "not_reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 36,
+    "supporting_quote": "The main findings of Trial 1839 were published in Pi-Sunyer et al., 2015 (80) and Le Roux et al., 2017 (81).",
+    "value_status": "not_reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.5,
+    "is_pre_decision": true
+   }
+  },
+  "trial_follow_up": {
+   "value": "56 weeks main trial, with a pre-planned 2-year extension for the prediabetes subgroup giving 3 years total",
+   "value_numeric": 156.0,
+   "value_numeric_high": null,
+   "unit": "weeks",
+   "timeframe": "3 years total",
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 36,
+    "supporting_quote": "The main trial was 56 weeks in duration and included patients with obesity (BMI ≥30 kg/m2) or overweight (BMI ≥27 kg/m2 plus comorbidities) both with and without prediabetes (n=3,731 patients in total). In addition, the trial had a pre-planned 2-year extension period for patients with prediabetes at screening (2,254 patients in total)",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": true
+   }
+  },
+  "safety_profile": {
+   "value": null,
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "not_reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 35,
+    "supporting_quote": "The clinical development programme for liraglutide 3.0mg was designed to assess its efficacy and safety on weight loss and comorbidities associated with obesity.",
+    "value_status": "not_reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.5,
+    "is_pre_decision": true
+   }
+  },
+  "treatment_duration": {
+   "value": "Economic model assumes 2 years of treatment",
+   "value_numeric": 2.0,
+   "value_numeric_high": null,
+   "unit": "years",
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 21,
+    "supporting_quote": "The economic model assumes 2 years of treatment.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": true
+   }
+  },
+  "weight_regain_assumption": {
+   "value": "Weight returns to baseline over the 3 years after stopping a 2-year course; glucose tolerance reverts to prediabetes after 3 years",
+   "value_numeric": 3.0,
+   "value_numeric_high": null,
+   "unit": "years",
+   "timeframe": "3 years after stopping",
+   "status": "reported",
    "provenance": {
     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 6,
-    "supporting_quote": "The list price of liraglutide (Saxenda) is £196.20 for 5 × 6 mg/ml 3‑ml (18 mg) pre- filled pens (excluding VAT; BNF online, accessed September 2020).",
+    "page_number": 12,
+    "supporting_quote": "The company assumed that after completing a 2‑year course of liraglutide, weight would gradually increase over the next 3 years. It also assumed that people whose glucose tolerance became normal on treatment would revert to being pre-diabetic after 3 years.",
     "value_status": "reported",
     "asserted_by": "company",
-    "extraction_confidence": 0.97,
+    "extraction_confidence": 0.95,
     "is_pre_decision": false
    }
   },
-  "commercial_arrangement_present": {
-   "value": true,
+  "annual_price": {
+   "value": "£2,289.00 in year 1 and £2,380.56 in year 2 at list price (pack of 5 pre-filled pens £196.20); a confidential patient access scheme discount applies",
+   "value_numeric": 2289.0,
+   "value_numeric_high": 2380.56,
+   "unit": "GBP per patient per year",
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 21,
+    "supporting_quote": "The annual cost in the 1st year of treatment is £2,289.00 and £2,380.56 in the 2nd year.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": true
+   }
+  },
+  "icer": {
+   "value": "£11,293 per QALY (company base case); £13,569 per QALY (ERG base case), versus diet and exercise",
+   "value_numeric": 11293.0,
+   "value_numeric_high": 13569.0,
+   "unit": "GBP per QALY gained",
+   "timeframe": "lifetime horizon",
+   "status": "reported",
    "provenance": {
     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 6,
-    "supporting_quote": "The company has a commercial arrangement. This makes the Saxenda brand of liraglutide available to the NHS with a discount only if it is purchased through a secondary- care tier 3 weight management service. The size of the discount is commercial in confidence.",
+    "page_number": 14,
+    "supporting_quote": "The company's base-case ICER for liraglutide plus diet and exercise compared with diet and exercise alone was £11,293 per QALY gained.",
     "value_status": "reported",
     "asserted_by": "company",
-    "extraction_confidence": 0.97,
+    "extraction_confidence": 0.98,
     "is_pre_decision": false
    }
   },
-  "treatment_setting_proposed": {
-   "value": "secondary-care tier 3 specialist multidisciplinary weight management service",
+  "specialist_service_requirement": {
+   "value": "Prescribed in secondary care by a specialist multidisciplinary tier 3 weight management service",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
     "source_document_type": "published_guidance",
@@ -114,187 +269,32 @@
     "supporting_quote": "The committee concluded that a tier 3 service is the appropriate context in which liraglutide would be offered but acknowledged that, at present, access to these services varies.",
     "value_status": "reported",
     "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "unmet_need_asserted": {
-   "value": true,
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "Most people referred to a tier 3 service will have tried and stopped orlistat, so there is a high clinical need for other pharmacological options.",
-    "value_status": "reported",
-    "asserted_by": "clinical_expert",
-    "extraction_confidence": 0.95,
-    "is_pre_decision": false
-   }
-  },
-  "service_capacity_concern_raised": {
-   "value": true,
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "Access to these services varies across England.",
-    "value_status": "reported",
-    "asserted_by": "clinical_expert",
-    "extraction_confidence": 0.9,
-    "is_pre_decision": false
-   }
-  }
- },
- "clinical_evidence": {
-  "primary_endpoint_type": {
-   "value": "surrogate_weight_change",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 9,
-    "supporting_quote": "Weight-related outcomes (BMI and percentage weight loss) significantly favoured liraglutide compared with placebo.",
-    "value_status": "reported",
-    "asserted_by": "company",
     "extraction_confidence": 0.94,
     "is_pre_decision": false
    }
   },
-  "trials[1839]": {
-   "design": {
-    "value": "rct_double_blind",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "This is a randomised double-blind trial of liraglutide or placebo, alongside diet and exercise.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "sample_size_total": {
-    "value": 3721,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "It included 3,721 people with and without pre-diabetes (non-diabetic hyperglycaemia).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "prediabetes_subgroup_n": {
-    "value": 2254,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "Pre-diabetes was a pre-defined subgroup of 2,254 people who were followed up for 3 years.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "posthoc_subgroup_n": {
-    "value": 800,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "It included 800 people with a BMI of 35 kg/m 2 or more, with pre-diabetes",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.94,
-     "is_pre_decision": false
-    }
-   },
-   "evidence_is_posthoc_subgroup": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "The company presented a post-hoc subgroup analysis of trial 1839.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "follow_up_weeks": {
-    "value": 156,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "Pre-diabetes was a pre-defined subgroup of 2,254 people who were followed up for 3 years.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.9,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "secondary_outcomes": {
-   "t2dm_incidence": {
-    "value": "statistically significantly fewer developed type 2 diabetes with liraglutide",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "Statistically significantly fewer people developed type 2 diabetes with liraglutide than with placebo, and more patients reverted to normal glucose tolerance on liraglutide than on placebo.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "hard_outcome_effect": {
-   "cardiovascular": {
-    "value": "no significant reduction in cardiovascular events over 3 years",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 10,
-     "supporting_quote": "The committee considered the evidence from the full population of trial 1839, which did not show a significant reduction in cardiovascular events in people having liraglutide compared with placebo over the 3 years of the trial.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "generalisability_concerns": {
-   "value": "post-hoc subgroup carries more uncertainty than the pre-defined pre-diabetes population",
+  "stopping_rule": {
+   "value": "Discontinue after 12 weeks on the 3.0 mg/day maintenance dose if less than 5% of initial body weight has been lost",
+   "value_numeric": 5.0,
+   "value_numeric_high": null,
+   "unit": "% initial body weight",
+   "timeframe": "at 12 weeks",
+   "status": "reported",
    "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 9,
-    "supporting_quote": "The committee noted that the post-hoc subgroup is associated with more uncertainty than the larger pre-defined pre- diabetes trial population.",
+    "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 12,
+    "supporting_quote": "As part of the EMA licence, a stopping rule is applied to ‘non-responders’ of liraglutide 3.0mg, where treatment should be discontinued after 12 weeks on the 3.0mg/day maintenance dose if patients have not lost 5% of their initial body weight.",
     "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.95,
-    "is_pre_decision": false
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": true
    }
   }
  },
+ "decision_population": {},
+ "clinical_evidence": {},
  "economic_evidence": {
   "results": {
    "icers": [
@@ -302,7 +302,6 @@
      "value": 11475.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Diet & exercise",
      "base_case_owner": "eag_erg",
      "price_basis": "unspecified",
@@ -311,19 +310,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 13,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 27313.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Diet & exercise",
      "base_case_owner": "eag_erg",
      "price_basis": "unspecified",
@@ -332,19 +329,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 13,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 11419.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Liraglutide 3.0mg",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -353,19 +348,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 31,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 7612.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Company base case",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -374,19 +367,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 32,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 8375.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Company base case + no T2DM after CV event",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -395,19 +386,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 32,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 9415.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Company base case + Liraglutide non-responder efficacy have diet & exercise non-responder effectiveness",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -416,19 +405,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 32,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 11293.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Liraglutide 3.0mg",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -437,19 +424,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 33,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 8635.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Liraglutide 3.0mg",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -458,19 +443,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 33,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 11293.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Liraglutide 3.0mg",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -479,19 +462,17 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 34,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
      "value": 10042.0,
      "currency": "GBP",
      "per": "QALY",
-     "subgroup_label": null,
      "comparator": "Liraglutide 3.0mg",
      "base_case_owner": "company",
      "price_basis": "unspecified",
@@ -500,12 +481,11 @@
       "source_document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
-      "is_pre_decision": false,
       "page_number": 34,
-      "table_or_figure_ref": null,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
      }
     },
     {
@@ -521,7 +501,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 159,
       "table_or_figure_ref": "Table 52: Base case results based on PAS price",
       "value_status": "reported",
@@ -542,7 +521,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -563,7 +541,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -584,7 +561,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -605,7 +581,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -626,7 +601,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -647,7 +621,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -668,7 +641,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -689,7 +661,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -710,7 +681,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -731,7 +701,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -752,7 +721,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 53: Deterministic sensitivity analyses results",
       "value_status": "reported",
@@ -773,7 +741,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 168,
       "table_or_figure_ref": "Table 55: Costs, LYs and QALYs discounted at 6%",
       "value_status": "reported",
@@ -794,7 +761,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 168,
       "table_or_figure_ref": "Table 56: Costs, LYs and QALYs discounted at 0%",
       "value_status": "reported",
@@ -815,7 +781,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 169,
       "table_or_figure_ref": "Table 57: Five-year time horizon",
       "value_status": "reported",
@@ -836,7 +801,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 169,
       "table_or_figure_ref": "Table 58: Ten-year time horizon",
       "value_status": "reported",
@@ -857,7 +821,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 169,
       "table_or_figure_ref": "Table 59: Twenty-year time horizon",
       "value_status": "reported",
@@ -878,7 +841,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 60: Thirty-year time horizon",
       "value_status": "reported",
@@ -899,7 +861,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 61: Exclusion of all complications (impact of BMI on QALYs only)",
       "value_status": "reported",
@@ -920,7 +881,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 171,
       "table_or_figure_ref": "Table 62: Inclusion of type 2 diabetes and BMI impact on QALY",
       "value_status": "reported",
@@ -941,7 +901,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 171,
       "table_or_figure_ref": "Table 63: Inclusion of cardiovascular disease, type 2 diabetes, BMI impact on",
       "value_status": "reported",
@@ -962,7 +921,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 171,
       "table_or_figure_ref": "Table 64: Inclusion of sleep apnoea in addition to complications above",
       "value_status": "reported",
@@ -983,7 +941,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 172,
       "table_or_figure_ref": "Table 65: Inclusion of cancers with relationship with obesity baseline age 50",
       "value_status": "reported",
@@ -1004,7 +961,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 172,
       "table_or_figure_ref": "Table 66: Inclusion of cancers with relationship with obesity baseline age 48",
       "value_status": "reported",
@@ -1025,7 +981,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 173,
       "table_or_figure_ref": "Table 67: Treatment duration of one year",
       "value_status": "reported",
@@ -1046,7 +1001,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 68: Treatment duration of three years",
       "value_status": "reported",
@@ -1067,7 +1021,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 69: Immediate loss of treatment effect (i.e. no waning of treatment",
       "value_status": "reported",
@@ -1088,7 +1041,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 175,
       "table_or_figure_ref": "Table 70: Waning of treatment effect applied over one year post treatment stop",
       "value_status": "reported",
@@ -1109,7 +1061,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 175,
       "table_or_figure_ref": "Table 71: Waning of treatment effect applied over three years post treatment",
       "value_status": "reported",
@@ -1130,7 +1081,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 176,
       "table_or_figure_ref": "Table 72: All patients discontinue to no treatment and physiological",
       "value_status": "reported",
@@ -1151,7 +1101,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 176,
       "table_or_figure_ref": "Table 73: Not high risk of CVD",
       "value_status": "reported",
@@ -1172,7 +1121,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 177,
       "table_or_figure_ref": "Table 74: Increased SBP, total cholesterol and HDL",
       "value_status": "reported",
@@ -1193,7 +1141,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 177,
       "table_or_figure_ref": "Table 75: BOCF data imputation method",
       "value_status": "reported",
@@ -1214,7 +1161,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 178,
       "table_or_figure_ref": "Table 76: MI-ME data imputation method",
       "value_status": "reported",
@@ -1235,7 +1181,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 178,
       "table_or_figure_ref": "Table 77: Exclude bariatric surgery from the model",
       "value_status": "reported",
@@ -1256,7 +1201,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 179,
       "table_or_figure_ref": "Table 78: Bariatric surgery criteria - minimum BMI 47 kg/m2",
       "value_status": "reported",
@@ -1277,7 +1221,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 179,
       "table_or_figure_ref": "Table 79: Incidence of bariatric surgery per year of 0.57%",
       "value_status": "reported",
@@ -1298,11 +1241,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 232,
       "table_or_figure_ref": "Table 16: Scenario treatment discontinuation during the two-year treatment period",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1319,11 +1261,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 236,
       "table_or_figure_ref": "Table 18: Extrapolated treatment discontinuation, using parametric survival models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1340,7 +1281,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 240,
       "table_or_figure_ref": "Table 19: Scenario prediabetic patients do not develop type 2 diabetes after ACS or",
       "value_status": "reported",
@@ -1361,7 +1301,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 259,
       "table_or_figure_ref": "Table 31: Scenario alternative sources for death probabilities",
       "value_status": "reported",
@@ -1382,11 +1321,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 265,
       "table_or_figure_ref": "Table 36: Scenario: changes in SBP, total and HDL cholesterol",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1403,11 +1341,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 269,
       "table_or_figure_ref": "Table 40: Scenario analyses results including costs and disutilities for severe gastro-",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1424,11 +1361,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 269,
       "table_or_figure_ref": "Table 41: Scenario analyses results incl. disutilities and costs for severe",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1445,11 +1381,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 278,
       "table_or_figure_ref": "Table 44: Scenario: baseline utilities from SCALE",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1466,11 +1401,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 279,
       "table_or_figure_ref": "Table 45: Scenario assessing impact of applying 1-year disutility for osteoarthritis",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1480,14 +1414,12 @@
      "per": "QALY",
      "subgroup_label": "Table 53: Original base case ICER",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 296,
       "table_or_figure_ref": "Table 53: Original base case ICER",
       "value_status": "reported",
@@ -1501,14 +1433,12 @@
      "per": "QALY",
      "subgroup_label": "Table 54: Revised base case ICER",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
-      "is_pre_decision": true,
       "page_number": 297,
       "table_or_figure_ref": "Table 54: Revised base case ICER",
       "value_status": "reported",
@@ -1529,7 +1459,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 483,
       "table_or_figure_ref": "Table 2: Revised company base case",
       "value_status": "reported",
@@ -1543,14 +1472,12 @@
      "per": "QALY",
      "subgroup_label": "Table 3: Revised cost-effectiveness results - No automatic development of type 2 diabetes post CV event",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 485,
       "table_or_figure_ref": "Table 3: Revised cost-effectiveness results - No automatic development of type 2 diabetes post CV event",
       "value_status": "reported",
@@ -1564,14 +1491,12 @@
      "per": "QALY",
      "subgroup_label": "Table 3: Revised cost-effectiveness results - No automatic development of type 2 diabetes post CV event",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 485,
       "table_or_figure_ref": "Table 3: Revised cost-effectiveness results - No automatic development of type 2 diabetes post CV event",
       "value_status": "reported",
@@ -1592,7 +1517,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 486,
       "table_or_figure_ref": "Table 4: Revised cost-effectiveness – including liraglutide 3.0mg non-responder efficacy have the same",
       "value_status": "reported",
@@ -1613,7 +1537,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 486,
       "table_or_figure_ref": "Table 4: Revised cost-effectiveness – including liraglutide 3.0mg non-responder efficacy have the same",
       "value_status": "reported",
@@ -1634,7 +1557,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 491,
       "table_or_figure_ref": "Table B: Base case cost-effectiveness submitted in CS",
       "value_status": "reported",
@@ -1655,7 +1577,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 491,
       "table_or_figure_ref": "Table C: Updated cost-effectiveness submitted during ERG questions",
       "value_status": "reported",
@@ -1676,7 +1597,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 491,
       "table_or_figure_ref": "Table D: Updated cost-effectiveness after update 1",
       "value_status": "reported",
@@ -1690,14 +1610,12 @@
      "per": "QALY",
      "subgroup_label": "Table E: Updated cost-effectiveness incorporating update 1 & 2",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 492,
       "table_or_figure_ref": "Table E: Updated cost-effectiveness incorporating update 1 & 2",
       "value_status": "reported",
@@ -1711,14 +1629,12 @@
      "per": "QALY",
      "subgroup_label": "Table F: Updated cost-effectiveness following quality check",
      "comparator": "Liraglutide 3.0mg",
-     "base_case_owner": null,
      "price_basis": "unspecified",
      "is_dominant": null,
      "provenance": {
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 492,
       "table_or_figure_ref": "Table F: Updated cost-effectiveness following quality check",
       "value_status": "reported",
@@ -1739,7 +1655,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 493,
       "table_or_figure_ref": "Table G: Revised cost-effectiveness – incorporating the ERG preferred cost of",
       "value_status": "reported",
@@ -1760,7 +1675,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 493,
       "table_or_figure_ref": "Table H: Revised cost-effectiveness – incorporating cost of bariatric surgery",
       "value_status": "reported",
@@ -1781,7 +1695,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 494,
       "table_or_figure_ref": "Table I: Revised company base case - incorporating cost of bariatric surgery,",
       "value_status": "reported",
@@ -1802,7 +1715,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 494,
       "table_or_figure_ref": "Table J: Scenario analysis – Issue 6 - incorporating the assumption that",
       "value_status": "reported",
@@ -1823,7 +1735,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 495,
       "table_or_figure_ref": "Table K: Scenario analysis – Issue 7 - incorporating the assumption that",
       "value_status": "reported",
@@ -1844,11 +1755,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table L: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1865,11 +1775,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table L: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1886,11 +1795,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table L: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1907,11 +1815,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table M: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1928,11 +1835,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table M: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1949,11 +1855,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 496,
       "table_or_figure_ref": "Table M: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -1970,7 +1875,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 497,
       "table_or_figure_ref": "Table N: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -1991,7 +1895,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 497,
       "table_or_figure_ref": "Table N: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2012,7 +1915,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 497,
       "table_or_figure_ref": "Table N: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2033,7 +1935,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 497,
       "table_or_figure_ref": "Table N: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2054,7 +1955,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 498,
       "table_or_figure_ref": "Table O: Revised company base case with maximum treatment duration of 1",
       "value_status": "reported",
@@ -2075,7 +1975,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 498,
       "table_or_figure_ref": "Table O: Revised company base case with maximum treatment duration of 1",
       "value_status": "reported",
@@ -2096,7 +1995,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 501,
       "table_or_figure_ref": "Table B: Revised cost-effectiveness – incorporating the ERG preferred cost of",
       "value_status": "reported",
@@ -2117,7 +2015,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 501,
       "table_or_figure_ref": "Table C: Revised cost-effectiveness – incorporating cost of bariatric surgery and",
       "value_status": "reported",
@@ -2138,7 +2035,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 502,
       "table_or_figure_ref": "Table D: Revised company base case - incorporating cost of bariatric surgery,",
       "value_status": "reported",
@@ -2159,7 +2055,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 502,
       "table_or_figure_ref": "Table E: Scenario analysis – Issue 6 - incorporating the assumption that",
       "value_status": "reported",
@@ -2180,11 +2075,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 503,
       "table_or_figure_ref": "Table F: Scenario analysis – Issue 7 - incorporating the assumption that",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -2201,11 +2095,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 503,
       "table_or_figure_ref": "Table G: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -2222,11 +2115,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 503,
       "table_or_figure_ref": "Table G: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -2243,11 +2135,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 503,
       "table_or_figure_ref": "Table G: Scenario analyses – Selection of risk models",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -2264,7 +2155,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 504,
       "table_or_figure_ref": "Table H: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
@@ -2285,7 +2175,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 504,
       "table_or_figure_ref": "Table H: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
@@ -2306,7 +2195,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 504,
       "table_or_figure_ref": "Table H: Scenario analyses combining issues (deterministic)",
       "value_status": "reported",
@@ -2327,7 +2215,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 505,
       "table_or_figure_ref": "Table I: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2348,7 +2235,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 505,
       "table_or_figure_ref": "Table I: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2369,7 +2255,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 505,
       "table_or_figure_ref": "Table I: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2390,7 +2275,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 505,
       "table_or_figure_ref": "Table I: Probabilistic revised company base case and cumulative scenario",
       "value_status": "reported",
@@ -2411,7 +2295,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 506,
       "table_or_figure_ref": "Table J: Revised company base case with maximum treatment duration of 1 and",
       "value_status": "reported",
@@ -2432,7 +2315,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 506,
       "table_or_figure_ref": "Table J: Revised company base case with maximum treatment duration of 1 and",
       "value_status": "reported",
@@ -2453,7 +2335,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 539,
       "table_or_figure_ref": "Table C: Revised company base case - incorporating cost of bariatric surgery, assuming patients with missing response values to be",
       "value_status": "reported",
@@ -2474,11 +2355,10 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 547,
       "table_or_figure_ref": "Table D: Scenario analysis – Issue 7 - incorporating the assumption that liraglutide 3.0mg non-responders have the same efficacy as",
       "value_status": "reported",
-      "asserted_by": "scenario",
+      "asserted_by": "company",
       "extraction_confidence": 0.96
      }
     },
@@ -2495,7 +2375,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 548,
       "table_or_figure_ref": "Table 1 (from revised ERG base-case): Deterministic and probabilistic ERG base-case",
       "value_status": "reported",
@@ -2516,7 +2395,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 548,
       "table_or_figure_ref": "Table 1 (from revised ERG base-case): Deterministic and probabilistic ERG base-case",
       "value_status": "reported",
@@ -2537,7 +2415,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 548,
       "table_or_figure_ref": "Table 1 (from revised ERG base-case): Deterministic and probabilistic ERG base-case",
       "value_status": "reported",
@@ -2558,7 +2435,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 548,
       "table_or_figure_ref": "Table 1 (from revised ERG base-case): Deterministic and probabilistic ERG base-case",
       "value_status": "reported",
@@ -2579,7 +2455,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2600,7 +2475,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2621,7 +2495,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2642,7 +2515,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2663,7 +2535,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2684,7 +2555,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2705,7 +2575,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 556,
       "table_or_figure_ref": "Table 1: ERG base-case (deterministic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2726,7 +2595,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2747,7 +2615,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2768,7 +2635,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2789,7 +2655,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2810,7 +2675,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2831,7 +2695,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2852,7 +2715,6 @@
       "source_document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
-      "is_pre_decision": true,
       "page_number": 557,
       "table_or_figure_ref": "Table 2: ERG base-case (probabilistic) based on the liraglutide revised PAS price and revised",
       "value_status": "reported",
@@ -2860,439 +2722,59 @@
       "extraction_confidence": 0.96
      }
     }
-   ],
-   "icers[company_base_case]": {
-    "value": 11293,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 14,
-     "supporting_quote": "The company's base-case ICER for liraglutide plus diet and exercise compared with diet and exercise alone was £11,293 per QALY gained.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.98,
-     "is_pre_decision": false
-    }
-   },
-   "icers[eag_base_case]": {
-    "value": 13569,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 14,
-     "supporting_quote": "The ERG's preferred base-case ICER for liraglutide plus diet and exercise compared with diet and exercise alone was £13,569 per QALY gained.",
-     "value_status": "reported",
-     "asserted_by": "eag_erg",
-     "extraction_confidence": 0.98,
-     "is_pre_decision": false
-    }
-   },
-   "all_scenarios_below_threshold": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 15,
-     "supporting_quote": "The company's and the ERG's scenario analyses all resulted in an ICER below £20,000 per QALY gained.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "model": {
-   "model_type": {
-    "value": "cohort_state_transition",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 11,
-     "supporting_quote": "The company submitted a cohort state-transition model with 10 health states, to estimate the cost effectiveness of liraglutide compared with diet and exercise alone.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "health_states_count": {
-    "value": 10,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 11,
-     "supporting_quote": "The company submitted a cohort state-transition model with 10 health states, to estimate the cost effectiveness of liraglutide compared with diet and exercise alone.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "extrapolation": {
-   "uses_risk_equations": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 12,
-     "supporting_quote": "The company's model used risk equations to estimate the long-term risk of myocardial infarction, angina and stroke (including transient ischaemic attack).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "risk_equations_named": {
-    "value": "UKPDS-82 (company); Qrisk-3 and Framingham recurring CHD (ERG)",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 14,
-     "supporting_quote": "used the UKPDS‑82 risk equation to model primary and secondary cardiovascular disease outcomes (see section 3.9)",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.94,
-     "is_pre_decision": false
-    }
-   },
-   "time_to_weight_regain_years": {
-    "value": 3,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 12,
-     "supporting_quote": "The company assumed that after completing a 2‑year course of liraglutide, weight would gradually increase over the next 3 years. It also assumed that people whose glucose tolerance became normal on treatment would revert to being pre-diabetic after 3 years.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
+   ]
   }
  },
  "uncertainty_and_reasoning": {
   "key_issues": [],
-  "acceptable_icer_threshold_stated": {
-   "value": 20000,
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 13,
-    "supporting_quote": "Because of the uncertainties in the modelling assumptions, particularly what happens after stopping liraglutide and the calculation of long-term benefits, the committee agreed that an acceptable ICER would not be higher than £20,000 per QALY gained.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  },
-  "surrogate_to_outcome_link_accepted": {
-   "value": "accepted_with_reservations",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 10,
-    "supporting_quote": "The committee acknowledged that relying on surrogates is uncertain but accepted that surrogate outcomes were the only available evidence to estimate cardiovascular benefits.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "weight_regain_uncertainty": {
-   "value": "moderate",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 12,
-    "supporting_quote": "The committee noted that people in the model regained their initial weight. But they might be expected to regain more weight after treatment stopped, resulting in a higher weight than before starting treatment.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.94,
-    "is_pre_decision": false
-   }
-  },
-  "treatment_duration_concern": {
-   "value": "2-year cap not ideal for a chronic condition",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 11,
-    "supporting_quote": "The committee concluded that treating a chronic condition such as obesity for only 2 years is not ideal.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  }
+  "key_issue_count": 0
  },
- "ground_truth": {
-  "recommendation_class": {
-   "value": "recommended_with_restrictions",
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 4,
-    "supporting_quote": "Liraglutide is recommended as an option for managing overweight and obesity alongside a reduced-calorie diet and increased physical activity in adults, only if:",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.98,
-    "is_pre_decision": false
-   }
-  },
-  "restriction_components": {
-   "bmi_floor": {
-    "value": 35.0,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "they have a body mass index (BMI) of at least 35 kg/m 2 (or at least 32.5 kg/m 2 for members of minority ethnic groups known to be at equivalent risk of the consequences of obesity at a lower BMI than the white population) and",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "ethnicity_adjusted_bmi_threshold": {
-    "value": 32.5,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 15,
-     "supporting_quote": "It concluded that the BMI threshold of at least 35 kg/m 2 should be adjusted appropriately when considering liraglutide for people from minority ethnic groups known to be at equivalent risk of the consequences of obesity at a lower BMI than the white population.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.95,
-     "is_pre_decision": false
-    }
-   },
-   "biomarker_requirement": {
-    "value": "HbA1c 42-47 mmol/mol or fasting plasma glucose 5.5-6.9 mmol/litre",
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "they have non-diabetic hyperglycaemia (defined as a haemoglobin A1c level of 42 mmol/mol to 47 mmol/mol [6.0% to 6.4%] or a fasting plasma glucose level of 5.5 mmol/litre to 6.9 mmol/litre) and",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "cardiovascular_risk_requirement": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "they have a high risk of cardiovascular disease based on risk factors such as hypertension and dyslipidaemia and",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "secondary_care_prescribing_only": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "it is prescribed in secondary care by a specialist multidisciplinary tier 3 weight management service and",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "commercial_arrangement_condition": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "the company provides it according to the commercial arrangement.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.95,
-     "is_pre_decision": false
-    }
-   },
-   "grandfathering_clause": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "This recommendation is not intended to affect treatment with liraglutide that was started in the NHS before this guidance was published.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "population_restricted_vs_scope": {
-   "value": true,
-   "provenance": {
-    "source_document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "However, the evidence presented did not allow the committee to make a recommendation for the full population covered by the marketing authorisation. The committee therefore agreed to focus on the population proposed by the company.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  }
- },
+ "ground_truth": {},
  "extraction_meta": {
-  "schema_version": "hta_extraction_schema/1",
-  "extraction_model": "layout-aware tables (pymupdf.find_tables) + model-extracted prose, every quote verified",
-  "extraction_timestamp": "2026-08-26T09:06:13.442282+00:00",
+  "schema_version": "hta_extraction_schema/2.0.0",
+  "extraction_model": "claude-opus-5 acting as the extraction model; tables via pymupdf.find_tables; every quote verified",
+  "extraction_timestamp": "2026-08-26T18:21:35.938745+00:00",
   "documents_ingested": [
    {
-    "document_id": "5b0766029455692e0f5a331b6c41312a359812dc79565b9e7921d4be31b68eee",
-    "file_name": "1-3.pdf",
-    "page_count": 38,
-    "sections": null,
-    "icers": 10,
-    "redacted": 0,
-    "key_issues": 0,
-    "seconds": 0.4
-   },
-   {
     "document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "document_type": "company_submission_document_b",
+    "document_stage": "submission",
     "file_name": "appraisal-consultation-committee-papers-pdf-8952596893.pdf",
     "page_count": 558,
-    "sections": [
-     {
-      "start_page": 4,
-      "end_page": 199,
-      "document_type": "company_submission_document_b",
-      "stage": "submission",
-      "asserted_by": "company",
-      "header": "Company evidence submission for liraglutide 3.0mg in the management of overweight and obes",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 200,
-      "end_page": 303,
-      "document_type": "clarification_questions_and_responses",
-      "stage": "clarification",
-      "asserted_by": "company",
-      "header": "Clarification questions Page 1 of 104 NATIONAL INSTITUTE FOR HEALTH AND",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 304,
-      "end_page": 333,
-      "document_type": "stakeholder_submission",
-      "stage": "eag_assessment",
-      "asserted_by": "patient_organisation",
-      "header": "Patient organisation submission Liraglutide for managing overweight and obesity [ID740] 1 ",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 334,
-      "end_page": 464,
-      "document_type": "expert_statement",
-      "stage": "technical_engagement",
-      "asserted_by": "clinical_expert",
-      "header": "Clinical expert statement Liraglutide for managing overweight and obesity [ID740] 1 of 12",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 465,
-      "end_page": 476,
-      "document_type": "eag_erg_factual_accuracy_check",
-      "stage": "eag_assessment",
-      "asserted_by": "eag_erg",
-      "header": "National Institute for Health and Care Excellence Centre for Health Technology Evaluation ",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 477,
-      "end_page": 558,
-      "document_type": "technical_engagement_response",
-      "stage": "technical_engagement",
-      "asserted_by": "company",
-      "header": "Technical engagement response form Liraglutide for managing overweight and obesity [ID740]",
-      "is_pre_decision": true
-     }
-    ],
-    "icers": 112,
-    "redacted": 0,
-    "key_issues": 0,
-    "seconds": 18.5
+    "pages_read": 10,
+    "parser": "pymupdf"
+   },
+   {
+    "document_id": "2484ded79098206a58169c1e3c17fa3adf0d22fcee79d8569e8005c7af689b03",
+    "document_type": "final_scope",
+    "document_stage": "scoping",
+    "file_name": "final-scope.pdf",
+    "page_count": 5,
+    "pages_read": 1,
+    "parser": "pymupdf"
+   },
+   {
+    "document_id": "005997062ae0db1ecdd5a65701fcd21419ffee7234ab704e6221da8993d2b2e9",
+    "document_type": "published_guidance",
+    "document_stage": "final_publication",
+    "file_name": "liraglutide-for-managing-overweight-and-obesity-pdf-82609259121349.pdf",
+    "page_count": 19,
+    "pages_read": 4,
+    "parser": "pymupdf"
    }
   ],
-  "prose_values_verified": 41,
-  "prose_values_dropped": 0,
-  "icer_estimates": 122,
-  "icer_reported": 122,
+  "core_parameters_reported": 13,
+  "fields_populated_count": 135,
   "fields_redacted_count": 0,
-  "key_issue_count": 0,
   "leakage_guard": {
    "feature_fields_sourced_only_from_pre_decision_documents": false,
-   "violation_count": 32,
+   "violation_count": 4,
    "violations": [
-    "decision_population.marketing_authorisation_population <- published_guidance p6",
-    "decision_population.company_target_population <- published_guidance p7",
-    "decision_population.population_narrowed_vs_scope <- published_guidance p7",
-    "decision_population.comparators_accepted_by_committee <- published_guidance p9",
-    "decision_population.comparators_excluded_with_reason <- published_guidance p8",
-    "decision_population.list_price <- published_guidance p6",
-    "decision_population.commercial_arrangement_present <- published_guidance p6",
-    "decision_population.treatment_setting_proposed <- published_guidance p8",
-    "decision_population.unmet_need_asserted <- published_guidance p8",
-    "decision_population.service_capacity_concern_raised <- published_guidance p8",
-    "clinical_evidence.primary_endpoint_type <- published_guidance p9",
-    "clinical_evidence.trials[1839].design <- published_guidance p9",
-    "clinical_evidence.trials[1839].sample_size_total <- published_guidance p9",
-    "clinical_evidence.trials[1839].prediabetes_subgroup_n <- published_guidance p9",
-    "clinical_evidence.trials[1839].posthoc_subgroup_n <- published_guidance p9",
-    "clinical_evidence.trials[1839].evidence_is_posthoc_subgroup <- published_guidance p9",
-    "clinical_evidence.trials[1839].follow_up_weeks <- published_guidance p9",
-    "clinical_evidence.secondary_outcomes.t2dm_incidence <- published_guidance p9",
-    "clinical_evidence.hard_outcome_effect.cardiovascular <- published_guidance p10",
-    "clinical_evidence.generalisability_concerns <- published_guidance p9",
-    "economic_evidence.model.model_type <- published_guidance p11",
-    "economic_evidence.model.health_states_count <- published_guidance p11",
-    "economic_evidence.extrapolation.uses_risk_equations <- published_guidance p12",
-    "economic_evidence.extrapolation.risk_equations_named <- published_guidance p14",
-    "economic_evidence.extrapolation.time_to_weight_regain_years <- published_guidance p12",
-    "economic_evidence.results.icers[company_base_case] <- published_guidance p14",
-    "economic_evidence.results.icers[eag_base_case] <- published_guidance p14",
-    "economic_evidence.results.all_scenarios_below_threshold <- published_guidance p15",
-    "uncertainty_and_reasoning.acceptable_icer_threshold_stated <- published_guidance p13",
-    "uncertainty_and_reasoning.surrogate_to_outcome_link_accepted <- published_guidance p10",
-    "uncertainty_and_reasoning.weight_regain_uncertainty <- published_guidance p12",
-    "uncertainty_and_reasoning.treatment_duration_concern <- published_guidance p11"
-   ],
-   "note": "ground_truth is expected to come from post-decision documents. Feature-branch entries listed here were read from published guidance or the FAD because those state the facts most plainly; for model training they must be re-sourced from the company submission, EAG report or final scope."
+    "core_parameters.comparator",
+    "core_parameters.weight_regain_assumption",
+    "core_parameters.icer",
+    "core_parameters.specialist_service_requirement"
+   ]
   }
  }
 }

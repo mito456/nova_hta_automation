@@ -3,81 +3,226 @@
   "appraisal_id": "TA1152",
   "technology_name": "Semaglutide (cardiovascular)",
   "company": "Novo Nordisk",
-  "guidance_programme": "technology_appraisal",
-  "evaluation_process_type": {
-   "value": "streamlined_evaluation",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "This topic was done as a streamlined evaluation by the committee chair, vice chair and a subset of committee members (from here, the lead team).",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  }
+  "technology_class": "glp1_receptor_agonist",
+  "guidance_programme": "technology_appraisal"
  },
- "decision_population": {
-  "marketing_authorisation_population": {
-   "value": "established CVD and BMI >=27",
+ "core_parameters": {
+  "development_phase": {
+   "value": "Phase 3 (SELECT, multinational randomised double-blind placebo-controlled)",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 6,
-    "supporting_quote": "Semaglutide (Wegovy, Novo Nordisk) is indicated 'as an adjunct to a reduced- calorie diet and increased physical activity to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established cardiovascular disease and either obesity or overweight (body mass index [BMI] ≥27 kg/m 2)'.",
+    "page_number": 9,
+    "supporting_quote": "The company presented evidence for semaglutide in this indication from SELECT, a multinational randomised double-blind placebo-controlled phase 3 trial.",
     "value_status": "reported",
-    "asserted_by": "marketing_authorisation",
+    "asserted_by": "company",
     "extraction_confidence": 0.97,
     "is_pre_decision": false
    }
   },
-  "comparators_accepted_by_committee": {
-   "value": "standard care (lifestyle changes plus medicines to reduce cardiovascular risk)",
+  "mechanism": {
+   "value": "Glucagon-like peptide-1 (GLP-1) receptor agonist",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "Standard care for CVD includes lifestyle changes and medicines aimed at reducing the risk of secondary cardiovascular events. Lifestyle changes include improving diet, increasing physical activity, reducing alcohol intake, stopping smoking and managing weight.",
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 15,
+    "supporting_quote": "Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist (RA)",
     "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "care_pathway_position": {
-   "value": "additional option alongside standard care for secondary prevention",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 8,
-    "supporting_quote": "Semaglutide is positioned as another treatment option alongside standard care for the secondary prevention of cardiovascular events.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "treatment_setting_proposed": {
-   "value": "not specified",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 5,
-    "supporting_quote": "This guidance does not specify which setting semaglutide should be used in.",
-    "value_status": "reported",
-    "asserted_by": "committee",
+    "asserted_by": "company",
     "extraction_confidence": 0.95,
+    "is_pre_decision": true
+   }
+  },
+  "target_population": {
+   "value": "Adults with established cardiovascular disease (previous MI, ischaemic or haemorrhagic stroke, or symptomatic peripheral arterial disease) and a BMI of at least 27 kg/m2",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 16,
+    "supporting_quote": "Clinical trial evidence shows that semaglutide plus standard care reduces the risk of a MACE compared with placebo plus standard care for people with established CVD (previous MI, stroke or PAD) and a BMI of at least 27 kg/m 2.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
     "is_pre_decision": false
    }
   },
-  "list_price": {
-   "value": "£175.80 (2.4mg), £124.53 (1.7mg), £73.25 (0.25/0.5/1.0mg) per pack",
+  "bmi_threshold": {
+   "value": "BMI of at least 27 kg/m2",
+   "value_numeric": 27.0,
+   "value_numeric_high": null,
+   "unit": "kg/m2",
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "It enrolled 17,604 people with a BMI of at least 27 kg/m 2 and established CVD.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comorbidities": {
+   "value": "Established cardiovascular disease: previous myocardial infarction, previous ischaemic or haemorrhagic stroke, or symptomatic peripheral arterial disease",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "Established CVD was defined as having had an MI, or ischaemic or haemorrhagic stroke, or having symptomatic PAD.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparator": {
+   "value": "Placebo plus standard care (lifestyle changes and medicines to reduce cardiovascular risk)",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "The trial compared subcutaneous once-weekly semaglutide plus standard care (n=8,803) with placebo plus standard care (n=8,801).",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "mean_weight_loss": {
+   "value": "-9.39% mean change in body weight at Week 104 vs -0.88% placebo (estimated treatment difference -8.51 percentage points)",
+   "value_numeric": -9.39,
+   "value_numeric_high": null,
+   "unit": "% body weight from baseline",
+   "timeframe": "104 weeks (Year 2)",
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 85,
+    "supporting_quote": "The estimated mean change in body weight (%) from baseline (randomisation) to Year 2 (Week 104) was −9.39% in the semaglutide group vs −0.88% in the placebo group.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": true
+   }
+  },
+  "trial_follow_up": {
+   "value": "Outcomes reported to Year 2 (Week 104); SELECT ran to cardiovascular event accrual",
+   "value_numeric": 104.0,
+   "value_numeric_high": null,
+   "unit": "weeks",
+   "timeframe": "to Week 104",
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 85,
+    "supporting_quote": "At Week 104, a reduction in mean body weight was observed in both groups, although greater weight reduction was seen with semaglutide than with placebo.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.9,
+    "is_pre_decision": true
+   }
+  },
+  "safety_profile": {
+   "value": "Semaglutide is described as generally well-tolerated and already used extensively in clinical practice for type 2 diabetes and weight management",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
+   "provenance": {
+    "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "source_document_type": "company_submission_document_b",
+    "source_document_stage": "submission",
+    "page_number": 15,
+    "supporting_quote": "Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist (RA) already used extensively in clinical practice for type 2 diabetes (T2D) and weight management, and is known to be generally well-tolera",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.8,
+    "is_pre_decision": true
+   }
+  },
+  "treatment_duration": {
+   "value": null,
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "not_reported",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 13,
+    "supporting_quote": "It noted that, without this analysis, the company's estimates of treatment stopping, and so the costs associated with semaglutide, were uncertain.",
+    "value_status": "not_reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.5,
+    "is_pre_decision": false
+   }
+  },
+  "weight_regain_assumption": {
+   "value": null,
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "not_applicable",
+   "provenance": {
+    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 12,
+    "supporting_quote": "The risk of a further cardiovascular event (first modelled event) was estimated using parametric survival (time-to-event) extrapolations fitted to data from SELECT.",
+    "value_status": "not_applicable",
+    "asserted_by": "company",
+    "extraction_confidence": 0.75,
+    "is_pre_decision": false
+   }
+  },
+  "annual_price": {
+   "value": "£175.80 per pack (2.4 mg), £124.53 (1.7 mg), £73.25 (0.25/0.5/1.0 mg), excluding VAT; a commercial arrangement provides an undisclosed discount",
+   "value_numeric": 175.8,
+   "value_numeric_high": null,
+   "unit": "GBP per pack",
+   "timeframe": "per pack (4 doses)",
+   "status": "reported",
    "provenance": {
     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
     "source_document_type": "published_guidance",
@@ -86,187 +231,70 @@
     "supporting_quote": "The list price of semaglutide 2.4 mg is £175.80 per pack, of 1.7 mg is £124.53 per pack, and of 0.25 mg, 0.5 mg and 1.0 mg is £73.25 per pack (excluding VAT; BNF online accessed March 2026).",
     "value_status": "reported",
     "asserted_by": "company",
-    "extraction_confidence": 0.98,
-    "is_pre_decision": false
-   }
-  },
-  "commercial_arrangement_present": {
-   "value": true,
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 6,
-    "supporting_quote": "The company has a commercial arrangement. This makes semaglutide available to the NHS with a discount. The details of this arrangement are commercial in confidence.",
-    "value_status": "reported",
-    "asserted_by": "company",
     "extraction_confidence": 0.97,
     "is_pre_decision": false
    }
   },
-  "commercial_arrangement_type_changed": {
-   "value": "termed a 'commercial access agreement' at final draft guidance, 'commercial arrangement' when published",
-   "provenance": {
-    "source_document_id": "2a968d696874e32ee0f67daf202bf99612757d1e0e1347b6c688e26b5321808c",
-    "source_document_type": "final_draft_guidance",
-    "source_document_stage": "fad_fdg",
-    "page_number": 3,
-    "supporting_quote": "The company has a commercial access agreement. This makes semaglutide available to the NHS with a discount. The details of this agreement are commercial in confidence.",
-    "value_status": "reported",
-    "asserted_by": "company",
-    "extraction_confidence": 0.93,
-    "is_pre_decision": false
-   }
-  }
- },
- "clinical_evidence": {
-  "primary_endpoint_type": {
-   "value": "hard_clinical_outcome_mace",
+  "icer": {
+   "value": "£6,878 to £14,594 per QALY gained, depending on the approach to adjusting cardiovascular-event rates",
+   "value_numeric": 6878.0,
+   "value_numeric_high": 14594.0,
+   "unit": "GBP per QALY gained",
+   "timeframe": "lifetime horizon",
+   "status": "reported",
    "provenance": {
     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 9,
-    "supporting_quote": "The primary endpoint was the time from randomisation to first occurrence of a major adverse cardiovascular event (MACE) after randomisation. This was a composite endpoint consisting of cardiovascular death, non-fatal MI or non-fatal stroke.",
+    "page_number": 15,
+    "supporting_quote": "When including this assumption, the ICERs ranged from £6,878 (using the EAG's approach to adjusting cardiovascular-event rates) to £14,594 (using the company's approach to adjusting cardiovascular-event rates).",
     "value_status": "reported",
-    "asserted_by": "company",
+    "asserted_by": "committee",
     "extraction_confidence": 0.98,
     "is_pre_decision": false
    }
   },
-  "trials[SELECT]": {
-   "design": {
-    "value": "rct_double_blind",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "The company presented evidence for semaglutide in this indication from SELECT, a multinational randomised double-blind placebo-controlled phase 3 trial.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "sample_size_total": {
-    "value": 17604,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "It enrolled 17,604 people with a BMI of at least 27 kg/m 2 and established CVD.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "arms": {
-    "value": "semaglutide plus standard care n=8,803 vs placebo plus standard care n=8,801",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "The trial compared subcutaneous once-weekly semaglutide plus standard care (n=8,803) with placebo plus standard care (n=8,801).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.97,
-     "is_pre_decision": false
-    }
-   },
-   "exclusion_criteria": {
-    "value": "people with diabetes excluded; recent cardiovascular events within 60 days excluded",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 10,
-     "supporting_quote": "SELECT excluded people with diabetes, but they are not excluded from the marketing authorisation for this indication.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "hard_outcome_effect": {
-   "mace_hr": {
-    "value": 0.8,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "There was a statistically significant reduction in the risk of first MACE with semaglutide compared with placebo (hazard ratio [HR] 0.80; 95% confidence interval [CI] 0.72 to 0.90).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.98,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "secondary_outcomes": {
-   "non_fatal_mi_hr": {
-    "value": 0.72,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 9,
-     "supporting_quote": "• non-fatal MI (HR 0.72, 95% CI 0.61 to 0.85)",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.94,
-     "is_pre_decision": false
-    }
-   },
-   "all_cause_death_hr": {
-    "value": 0.81,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 10,
-     "supporting_quote": "• all-cause death (HR 0.81; 95% CI: 0.77 to 0.93).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.94,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "generalisability_concerns": {
-   "value": "diabetes and recent-event populations excluded from the trial but not from the marketing authorisation",
+  "specialist_service_requirement": {
+   "value": "No setting requirement - the guidance does not specify where semaglutide should be used",
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "reported",
    "provenance": {
     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 11,
-    "supporting_quote": "semaglutide seen in SELECT was likely to be generalisable to people with diabetes. So, it also concluded that this population should not be excluded from the recommendation.",
+    "page_number": 5,
+    "supporting_quote": "This guidance does not specify which setting semaglutide should be used in.",
     "value_status": "reported",
     "asserted_by": "committee",
-    "extraction_confidence": 0.95,
+    "extraction_confidence": 0.96,
     "is_pre_decision": false
    }
   },
-  "mechanism_independent_of_weight_loss": {
-   "value": true,
+  "stopping_rule": {
+   "value": null,
+   "value_numeric": null,
+   "value_numeric_high": null,
+   "unit": null,
+   "timeframe": null,
+   "status": "not_applicable",
    "provenance": {
     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
     "source_document_type": "published_guidance",
     "source_document_stage": "final_publication",
-    "page_number": 11,
-    "supporting_quote": "The EAG noted that the clinical effectiveness of semaglutide in reducing the risk of MACE was seen shortly after starting treatment, before any substantial effect on weight loss was reported. This shows that there is a mechanism of action independent of weight loss.",
-    "value_status": "reported",
-    "asserted_by": "eag_erg",
-    "extraction_confidence": 0.96,
+    "page_number": 4,
+    "supporting_quote": "Semaglutide can only be used if the company provides it according to the commercial arrangement.",
+    "value_status": "not_applicable",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.7,
     "is_pre_decision": false
    }
   }
  },
+ "decision_population": {},
+ "clinical_evidence": {},
  "economic_evidence": {
   "results": {
    "icers": [
@@ -283,7 +311,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -304,7 +331,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -325,7 +351,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -346,7 +371,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -367,7 +391,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -388,7 +411,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -409,7 +431,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 170,
       "table_or_figure_ref": "Table 51: Scenario analyses results",
       "value_status": "reported",
@@ -430,7 +451,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -451,7 +471,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -472,7 +491,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -493,7 +511,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -514,7 +531,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -535,7 +551,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
-      "is_pre_decision": true,
       "page_number": 174,
       "table_or_figure_ref": "Table 53: Subgroup analyses – cost-effectiveness results",
       "value_status": "reported",
@@ -556,7 +571,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -577,7 +591,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -598,7 +611,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -619,7 +631,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -640,7 +651,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -661,7 +671,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -682,7 +691,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 343,
       "table_or_figure_ref": "Table B Summary of EAG’s preferred assumptions and deterministic ICERs, semaglutide",
       "value_status": "reported",
@@ -703,7 +711,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 396,
       "table_or_figure_ref": "Table 11 Company’s deterministic base-case cost-effectiveness results",
       "value_status": "reported",
@@ -724,7 +731,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 396,
       "table_or_figure_ref": "Table 12 Company’s probabilistic base-case cost-effectiveness results",
       "value_status": "reported",
@@ -745,7 +751,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 399,
       "table_or_figure_ref": "Table 14 Company scenario analyses results",
       "value_status": "reported",
@@ -766,7 +771,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 402,
       "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
       "value_status": "reported",
@@ -787,7 +791,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 402,
       "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
       "value_status": "reported",
@@ -808,7 +811,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 402,
       "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
       "value_status": "reported",
@@ -829,7 +831,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 402,
       "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
       "value_status": "reported",
@@ -850,7 +851,6 @@
       "source_document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
-      "is_pre_decision": true,
       "page_number": 402,
       "table_or_figure_ref": "Table 16 Results of EAG’s exploratory analyses using company’s base case",
       "value_status": "reported",
@@ -858,318 +858,57 @@
       "extraction_confidence": 0.96
      }
     }
-   ],
-   "icers[range]": {
-    "value": "£6,878 (EAG approach) to £14,594 (company approach) per QALY",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 15,
-     "supporting_quote": "When including this assumption, the ICERs ranged from £6,878 (using the EAG's approach to adjusting cardiovascular-event rates) to £14,594 (using the company's approach to adjusting cardiovascular-event rates).",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.98,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "model": {
-   "model_type": {
-    "value": "cohort_state_transition",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 12,
-     "supporting_quote": "The company developed a state-transition model. People entered the model in the 'established CVD' health state (see section 3.1).",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "extrapolation": {
-   "uses_risk_equations": {
-    "value": false,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 12,
-     "supporting_quote": "The risk of a further cardiovascular event (first modelled event) was estimated using parametric survival (time-to-event) extrapolations fitted to data from SELECT.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.94,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "costs": {
-   "service_delivery_costs_included": {
-    "value": "none",
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 14,
-     "supporting_quote": "The company's model did not include any healthy lifestyle counselling costs in either the semaglutide or placebo arms.",
-     "value_status": "reported",
-     "asserted_by": "company",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "service_delivery_cost_contested": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 15,
-     "supporting_quote": "The lead team concluded that the additional cost of introducing healthy lifestyle counselling for people having semaglutide compared with standard care was uncertain.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.95,
-     "is_pre_decision": false
-    }
-   }
+   ]
   }
  },
  "uncertainty_and_reasoning": {
   "key_issues": [],
-  "acceptable_icer_threshold_stated": {
-   "value": 20000,
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 15,
-    "supporting_quote": "The lead team discussed that its preferred ICERs were substantially lower than £20,000 per quality-adjusted life year (QALY) gained.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  },
-  "uncertainty_tolerated_because_icer_low": {
-   "value": true,
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 15,
-    "supporting_quote": "Substantial increases in the costs associated with semaglutide would be needed for it to no longer be considered cost effective. So, the uncertainties around time on semaglutide and costs of healthy lifestyle counselling were acceptable.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  },
-  "long_term_effect_uncertainty": {
-   "value": "moderate",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 13,
-    "supporting_quote": "It noted that, without this analysis, the company's estimates of treatment stopping, and so the costs associated with semaglutide, were uncertain.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.94,
-    "is_pre_decision": false
-   }
-  },
-  "equality_issues[ethnicity]": {
-   "value": "higher CVD risk at lower BMI in some ethnic groups; not acted on because below-27 BMI is outside the marketing authorisation",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 15,
-    "supporting_quote": "The lead team noted that people from South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean ethnic backgrounds are at a higher risk for CVD at lower BMI thresholds. This means that BMI-based criteria for treatment eligibility may not account for ethnic variations in risk.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.96,
-    "is_pre_decision": false
-   }
-  }
+  "key_issue_count": 0
  },
- "ground_truth": {
-  "recommendation_class": {
-   "value": "recommended_with_restrictions",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 4,
-    "supporting_quote": "Semaglutide (up to a maintenance dose of 2.4 mg once weekly) can be used, within its marketing authorisation, alongside a reduced-calorie diet and increased physical activity, as an option for reducing the risk of a major adverse cardiovascular event (that is, cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with both:",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.98,
-    "is_pre_decision": false
-   }
-  },
-  "restriction_components": {
-   "bmi_floor": {
-    "value": 27.0,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 16,
-     "supporting_quote": "Clinical trial evidence shows that semaglutide plus standard care reduces the risk of a MACE compared with placebo plus standard care for people with established CVD (previous MI, stroke or PAD) and a BMI of at least 27 kg/m 2.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   },
-   "commercial_arrangement_condition": {
-    "value": true,
-    "provenance": {
-     "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-     "source_document_type": "published_guidance",
-     "source_document_stage": "final_publication",
-     "page_number": 4,
-     "supporting_quote": "Semaglutide can only be used if the company provides it according to the commercial arrangement.",
-     "value_status": "reported",
-     "asserted_by": "committee",
-     "extraction_confidence": 0.96,
-     "is_pre_decision": false
-    }
-   }
-  },
-  "implementation_period_months": {
-   "value": 3,
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 5,
-    "supporting_quote": "Semaglutide must be funded in England within 90 days of final publication of this guidance.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.95,
-    "is_pre_decision": false
-   }
-  },
-  "recommendation_rationale": {
-   "value": "cost-effectiveness estimates within the acceptable range",
-   "provenance": {
-    "source_document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
-    "source_document_type": "published_guidance",
-    "source_document_stage": "final_publication",
-    "page_number": 5,
-    "supporting_quote": "The cost-effectiveness estimates for semaglutide are within the range that NICE considers an acceptable use of NHS resources. So, it can be used.",
-    "value_status": "reported",
-    "asserted_by": "committee",
-    "extraction_confidence": 0.97,
-    "is_pre_decision": false
-   }
-  }
- },
+ "ground_truth": {},
  "extraction_meta": {
-  "schema_version": "hta_extraction_schema/1",
-  "extraction_model": "layout-aware tables (pymupdf.find_tables) + model-extracted prose, every quote verified",
-  "extraction_timestamp": "2026-08-26T09:06:13.439842+00:00",
+  "schema_version": "hta_extraction_schema/2.0.0",
+  "extraction_model": "claude-opus-5 acting as the extraction model; tables via pymupdf.find_tables; every quote verified",
+  "extraction_timestamp": "2026-08-26T18:21:35.930858+00:00",
   "documents_ingested": [
    {
+    "document_id": "dc2ace8477784df456271faa43c90c5514ef4f36cdc4827407b45683079ff5bf",
+    "document_type": "published_guidance",
+    "document_stage": "final_publication",
+    "file_name": "semaglutide-for-reducing-the-risk-of-major-adverse-cardiovascular-events-in-people-with-cardiovascular-disease-and-overweight-or-obesity-pdf-2973530689049797.pdf",
+    "page_count": 19,
+    "pages_read": 11,
+    "parser": "pymupdf"
+   },
+   {
     "document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "document_type": "company_submission_document_b",
+    "document_stage": "submission",
     "file_name": "committee-papers-pdf-15676237117.pdf",
     "page_count": 466,
-    "sections": [
-     {
-      "start_page": 3,
-      "end_page": 210,
-      "document_type": "company_submission_document_b",
-      "stage": "submission",
-      "asserted_by": "company",
-      "header": "Company evidence submission for semaglutide for preventing major cardiovascular events in ",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 211,
-      "end_page": 247,
-      "document_type": "clarification_questions_and_responses",
-      "stage": "clarification",
-      "asserted_by": "company",
-      "header": "Clarification questions Page 1 of 37 NATIONAL INSTITUTE FOR HEALTH AND",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 248,
-      "end_page": 330,
-      "document_type": "stakeholder_submission",
-      "stage": "eag_assessment",
-      "asserted_by": "patient_organisation",
-      "header": "Professional organisation submission Semaglutide for preventing major cardiovascular event",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 331,
-      "end_page": 423,
-      "document_type": "eag_erg_report",
-      "stage": "eag_assessment",
-      "asserted_by": "eag_erg",
-      "header": "Confidential until published Semaglutide for preventing major CV events in people with CVD",
-      "is_pre_decision": true
-     },
-     {
-      "start_page": 424,
-      "end_page": 466,
-      "document_type": "eag_erg_factual_accuracy_check",
-      "stage": "eag_assessment",
-      "asserted_by": "eag_erg",
-      "header": "EAG report – factual accuracy check and confidential information check: EAG response (5 De",
-      "is_pre_decision": true
-     }
-    ],
-    "icers": 28,
-    "redacted": 0,
-    "key_issues": 0,
-    "seconds": 16.7
+    "pages_read": 4,
+    "parser": "pymupdf"
    }
   ],
-  "prose_values_verified": 32,
-  "prose_values_dropped": 0,
-  "icer_estimates": 28,
-  "icer_reported": 28,
+  "core_parameters_reported": 12,
+  "fields_populated_count": 40,
   "fields_redacted_count": 0,
-  "key_issue_count": 0,
   "leakage_guard": {
    "feature_fields_sourced_only_from_pre_decision_documents": false,
-   "violation_count": 26,
+   "violation_count": 11,
    "violations": [
-    "decision_population.marketing_authorisation_population <- published_guidance p6",
-    "decision_population.comparators_accepted_by_committee <- published_guidance p8",
-    "decision_population.care_pathway_position <- published_guidance p8",
-    "decision_population.treatment_setting_proposed <- published_guidance p5",
-    "decision_population.list_price <- published_guidance p6",
-    "decision_population.commercial_arrangement_present <- published_guidance p6",
-    "decision_population.commercial_arrangement_type_changed <- final_draft_guidance p3",
-    "clinical_evidence.primary_endpoint_type <- published_guidance p9",
-    "clinical_evidence.trials[SELECT].design <- published_guidance p9",
-    "clinical_evidence.trials[SELECT].sample_size_total <- published_guidance p9",
-    "clinical_evidence.trials[SELECT].arms <- published_guidance p9",
-    "clinical_evidence.hard_outcome_effect.mace_hr <- published_guidance p9",
-    "clinical_evidence.secondary_outcomes.non_fatal_mi_hr <- published_guidance p9",
-    "clinical_evidence.secondary_outcomes.all_cause_death_hr <- published_guidance p10",
-    "clinical_evidence.trials[SELECT].exclusion_criteria <- published_guidance p10",
-    "clinical_evidence.generalisability_concerns <- published_guidance p11",
-    "clinical_evidence.mechanism_independent_of_weight_loss <- published_guidance p11",
-    "economic_evidence.model.model_type <- published_guidance p12",
-    "economic_evidence.extrapolation.uses_risk_equations <- published_guidance p12",
-    "economic_evidence.results.icers[range] <- published_guidance p15",
-    "economic_evidence.costs.service_delivery_costs_included <- published_guidance p14",
-    "economic_evidence.costs.service_delivery_cost_contested <- published_guidance p15",
-    "uncertainty_and_reasoning.acceptable_icer_threshold_stated <- published_guidance p15",
-    "uncertainty_and_reasoning.uncertainty_tolerated_because_icer_low <- published_guidance p15",
-    "uncertainty_and_reasoning.long_term_effect_uncertainty <- published_guidance p13",
-    "uncertainty_and_reasoning.equality_issues[ethnicity] <- published_guidance p15"
-   ],
-   "note": "ground_truth is expected to come from post-decision documents. Feature-branch entries listed here were read from published guidance or the FAD because those state the facts most plainly; for model training they must be re-sourced from the company submission, EAG report or final scope."
+    "core_parameters.development_phase",
+    "core_parameters.target_population",
+    "core_parameters.bmi_threshold",
+    "core_parameters.comorbidities",
+    "core_parameters.comparator",
+    "core_parameters.treatment_duration",
+    "core_parameters.weight_regain_assumption",
+    "core_parameters.annual_price",
+    "core_parameters.icer",
+    "core_parameters.specialist_service_requirement",
+    "core_parameters.stopping_rule"
+   ]
   }
  }
 }

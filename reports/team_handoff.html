@@ -1,0 +1,272 @@
+<title>Obesity HTA Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#FBFBF9; --card:#FFFFFF; --sunk:#F2F2EE;
+  --ink:#12171C; --ink-2:#39424B; --slate:#5A6570; --slate-2:#8A939C;
+  --line:#DEDED7; --line-2:#EAEAE4;
+  --accent:#0F6E63; --accent-soft:#E4F0EE;
+  --amber:#A9701A; --amber-soft:#F7EEDC;
+  --rust:#9C3B2E; --rust-soft:#F7E7E3;
+  --green:#2E6B4F; --green-soft:#E3EFE8;
+  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:"Newsreader",Iowan Old Style,Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+}}
+:root[data-theme="dark"]{
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px 96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);padding:1.5px 5px;border-radius:3px}
+p{margin:0 0 14px} p:last-child{margin-bottom:0}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin:0}
+
+header.top{padding:56px 0 30px;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(31px,4.8vw,48px);line-height:1.06;letter-spacing:-.018em;margin:14px 0 0}
+header.top .sub{font-family:var(--serif);font-size:19px;color:var(--ink-2);max-width:60ch;margin:17px 0 0}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-family:var(--mono);
+  font-size:12.5px;color:var(--slate)}
+.tally b{color:var(--ink);font-weight:700}
+
+section{margin-top:58px}
+.sec-h{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sec-h h2{font-size:25px;letter-spacing:-.012em}
+.sec-h .note{font-size:13.5px;color:var(--slate);margin:7px 0 0;max-width:62ch}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
+th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line-2);vertical-align:top}
+th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+  font-weight:700;background:var(--sunk);border-top:0;white-space:nowrap}
+td.n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{background:none;padding:0;color:var(--accent);font-weight:500}
+tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--sunk)}
+.pill{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:2.5px 7px;border-radius:3px;white-space:nowrap}
+.pill.yes{background:var(--green-soft);color:var(--green)}
+.pill.no{background:var(--rust-soft);color:var(--rust)}
+.pill.split{background:var(--amber-soft);color:var(--amber)}
+
+/* stage diff */
+.stages{display:flex;flex-direction:column;gap:2px}
+.stage{display:grid;grid-template-columns:74px 1fr;gap:20px;padding:19px 0;
+  border-top:1px solid var(--line-2)}
+.stage:first-child{border-top:0}
+.stage .tag{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--accent);
+  padding-top:2px}
+.stage h3{font-size:15.5px;font-family:var(--sans);font-weight:700;margin-bottom:6px}
+.stage p{font-size:14px;color:var(--ink-2);max-width:66ch;margin-bottom:8px}
+.delta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.delta span{font-family:var(--mono);font-size:11.5px;background:var(--sunk);
+  padding:4px 9px;border-radius:4px;color:var(--ink-2)}
+.delta span b{color:var(--accent)}
+
+/* reading order */
+.read{counter-reset:r;display:flex;flex-direction:column;gap:2px}
+.item{display:grid;grid-template-columns:auto 1fr;gap:17px;padding:17px 0;
+  border-top:1px solid var(--line-2)}
+.item:first-child{border-top:0}
+.item::before{counter-increment:r;content:counter(r);font-family:var(--mono);font-size:12px;
+  font-weight:700;color:var(--accent);background:var(--accent-soft);width:26px;height:26px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.item h3{font-size:14.5px;font-family:var(--mono);font-weight:500;margin-bottom:5px;
+  word-break:break-word;color:var(--ink)}
+.item p{font-size:13.8px;color:var(--ink-2);max-width:66ch;margin:0}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:19px;
+  display:flex;flex-direction:column;gap:7px}
+.t .stat{font-family:var(--mono);font-size:25px;font-weight:700;line-height:1;
+  font-variant-numeric:tabular-nums}
+.t h3{font-size:14px;font-family:var(--sans);font-weight:700}
+.t p{font-size:13px;color:var(--slate);line-height:1.5;margin:0}
+.t.ok{border-top:3px solid var(--green)} .t.ok .stat{color:var(--green)}
+.t.judge{border-top:3px solid var(--amber)} .t.judge .stat{color:var(--amber)}
+.t.open{border-top:3px solid var(--slate-2)} .t.open .stat{color:var(--slate)}
+
+.ask{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;
+  padding:22px 26px;margin-top:20px}
+.ask h3{font-size:16px;font-family:var(--sans);font-weight:700;margin-bottom:8px}
+.ask ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:14.2px}
+.ask li{margin:7px 0}
+.ask li b{color:var(--ink)}
+
+.caveat{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rust);
+  border-radius:0 8px 8px 0;padding:18px 22px;margin-bottom:14px}
+.caveat h3{font-size:14.8px;font-family:var(--sans);font-weight:700;margin-bottom:6px}
+.caveat p{font-size:14px;color:var(--ink-2);max-width:70ch}
+
+footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--slate-2);font-family:var(--mono);line-height:1.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:620px){.wrap{padding:0 18px 64px}.stage,.item{grid-template-columns:1fr;gap:9px}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Progress handoff &middot; NICE obesity HTA pipeline</p>
+  <h1>Obesity HTA Records</h1>
+  <p class="sub">Five appraisals now exist as structured, quote-verified records &mdash; one file each. This is what changed, where it lives, and what still needs a decision.</p>
+  <p class="tally">
+    <span><b>5</b> appraisal records</span>
+    <span><b>535</b> ICER estimates</span>
+    <span><b>192</b> traced prose values</span>
+    <span><b>120</b> documents audited</span>
+    <span><b>366</b> tests passing</span>
+    <span><b>2</b> commits</span>
+  </p>
+</header>
+
+<section>
+  <div class="sec-h">
+    <h2>The deliverable</h2>
+    <p class="note">One self-contained record per appraisal, shaped to <code>hta_extraction_schema.json</code>. Never combined into a single file.</p>
+  </div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th>File</th><th>Technology</th><th>Decision</th>
+      <th class="n">ICERs</th><th class="n">redacted</th><th class="n">prose</th><th class="n">issues</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><code>data/records/TA664.json</code></td><td>Liraglutide</td>
+          <td><span class="pill yes">recommended</span></td><td class="n">122</td><td class="n">0</td><td class="n">41</td><td class="n">0</td></tr>
+      <tr><td><code>data/records/TA875.json</code></td><td>Semaglutide</td>
+          <td><span class="pill yes">recommended</span></td><td class="n">103</td><td class="n">59</td><td class="n">41</td><td class="n">12</td></tr>
+      <tr><td><code>data/records/TA1152.json</code></td><td>Semaglutide &mdash; cardiovascular</td>
+          <td><span class="pill yes">recommended</span></td><td class="n">28</td><td class="n">0</td><td class="n">32</td><td class="n">0</td></tr>
+      <tr><td><code>data/records/TA1026.json</code></td><td>Tirzepatide</td>
+          <td><span class="pill split">split by BMI</span></td><td class="n">246</td><td class="n">0</td><td class="n">40</td><td class="n">2</td></tr>
+      <tr><td><code>data/records/TA494.json</code></td><td>Naltrexone&ndash;bupropion</td>
+          <td><span class="pill no">not recommended</span></td><td class="n">36</td><td class="n">0</td><td class="n">38</td><td class="n">0</td></tr>
+      <tr class="tot"><td colspan="3">total</td><td class="n">535</td><td class="n">59</td><td class="n">192</td><td class="n">14</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:16px;font-size:13.8px;color:var(--slate);max-width:70ch">
+    Every value carries a <code>Provenance</code> envelope &mdash; quote, page, document type, appraisal stage and asserting party. <b>All 192 prose quotes were re-verified against <code>pages.jsonl</code> at merge time;</b> a value whose quote no longer matched would have been dropped. Zero drops.
+  </p>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>What changed in the pipeline</h2>
+    <p class="note">Architecture untouched &mdash; same four stages, same deterministic IDs, same atomic writers. One existing function was modified; everything else is new files alongside.</p>
+  </div>
+  <div class="stages">
+    <div class="stage"><span class="tag">M1</span><div>
+      <h3>Spreadsheets became readable</h3>
+      <p><code>extract_xlsx()</code> flattened an entire workbook into one page &mdash; a costing template produced 1.5&nbsp;million characters of &ldquo;page 1&rdquo;, which broke page-level citation and exceeded any context window. Now one page per visible worksheet, hidden analyst sheets skipped. Still stdlib-only; no new dependency.</p>
+      <div class="delta"><span>largest page <b>1,527,462 &rarr; 132,570</b> chars</span><span>pages <b>8,494 &rarr; 8,518</b></span><span>0 orphans</span></div>
+    </div></div>
+    <div class="stage"><span class="tag">M2.5</span><div>
+      <h3>Every classification audited against its source text</h3>
+      <p>All 120 parsed documents read and graded field by field. Originals preserved verbatim; corrections live in companion columns. Agreement is <b>100%</b> on lifecycle stage but only <b>65%</b> on document type and <b>64%</b> on role &mdash; the rules read folder paths well and document identity badly.</p>
+      <div class="delta"><span><b>840</b> verdicts</span><span><b>744</b> agree</span><span><b>80</b> disagree</span><span><b>10</b> rule bugs</span><span><b>4</b> unreadable</span></div>
+    </div></div>
+    <div class="stage"><span class="tag">M3</span><div>
+      <h3>Tables recovered properly, prose extracted and verified</h3>
+      <p>With the source PDFs available, MuPDF returns the real cell grid. That matters because a blank cell produces no text, so the old text-only parser silently shifted every later cell left &mdash; on one document it claimed <b>149</b> ICER cells where only <b>65</b> exist. Column alignment went from <b>30% to 100%</b>.</p>
+      <div class="delta"><span>ICERs <b>535</b></span><span>reported <b>471</b></span><span>prose <b>192/192</b> verified</span><span><b>191</b> exact matches</span></div>
+    </div></div>
+    <div class="stage"><span class="tag">NEW</span><div>
+      <h3>Committee papers split into their real constituent documents</h3>
+      <p>A committee-papers PDF is a bundle. TA875&rsquo;s 538 pages hold the company submission (p3&ndash;178), clarification Q&amp;A, the ERG report (p231&ndash;364) and technical engagement responses &mdash; each authored by a different party at a different stage. Treating it as one document put <code>asserted_by: eag_erg</code> on company figures and collapsed the company-vs-EAG contrast.</p>
+      <div class="delta"><span>company <b>375</b></span><span>scenario <b>85</b></span><span>EAG <b>74</b></span><span>committee <b>1</b></span></div>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>Where to look, in order</h2>
+    <p class="note">Everything is committed. <code>git pull</code> and start at the top.</p>
+  </div>
+  <div class="read">
+    <div class="item"><div><h3>data/records/*.json</h3>
+      <p>The actual deliverable. Start with <code>TA1026.json</code> &mdash; it is the richest (246 ICERs) and the only appraisal that recommended one BMI subgroup while declining another in the same guidance.</p></div></div>
+    <div class="item"><div><h3>scripts/audit_semaglutide_output.py</h3>
+      <p>Independent verifier &mdash; imports nothing from <code>hta_predictor</code>, so it cannot inherit a bug from the code that produced the output. Run it before trusting anything else.</p></div></div>
+    <div class="item"><div><h3>data/classification_disagreements.jsonl</h3>
+      <p>The 96 classification corrections. Each cites a page and gives a reason. <b>This is the part that most needs a human eye</b> &mdash; nobody has confirmed any of them.</p></div></div>
+    <div class="item"><div><h3>hta_predictor/pdf_tables.py &middot; bundle_sections.py</h3>
+      <p>The new machinery: layout-aware table recovery and bundle segmentation. <code>table_blocks.py</code> is the text-only fallback, marked as lower-fidelity for documents whose source PDF we do not have.</p></div></div>
+    <div class="item"><div><h3>data/prose/*_prose.py</h3>
+      <p>The 192 traced narrative values, one module per appraisal &mdash; readable as a plain list of (field, value, page, quote).</p></div></div>
+    <div class="item"><div><h3>prompts/</h3>
+      <p>Hardened extraction and verification prompts, written from the failure modes that actually occurred rather than in the abstract.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>What is proven, and what is not</h2>
+  </div>
+  <div class="trust">
+    <div class="t ok"><span class="stat">192/192</span><h3>Mechanically verified</h3>
+      <p>Every prose quote matches its cited source page, re-checked at merge time. 191 are exact matches. Re-runnable at any time.</p></div>
+    <div class="t judge"><span class="stat">96</span><h3>Needs human judgement</h3>
+      <p>Classification corrections. Each carries a page citation and a reason, but no domain expert has confirmed them.</p></div>
+    <div class="t open"><span class="stat">?</span><h3>Unmeasured</h3>
+      <p>Recall. 535 ICERs and 192 prose values were found; nobody knows how much was missed. There is no gold-standard set to score against.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>Known gaps</h2></div>
+  <div class="caveat">
+    <h3>price_basis is unset on 496 of 535 ICERs</h3>
+    <p>List price versus commercial arrangement is the difference between <b>&pound;22,456 and &pound;17,194</b> on the same TA664 comparison. It is usually stated in prose around the table rather than in the caption I read. Deterministic to fix, and it improves every estimate at once. <b>Highest-value remaining fix.</b></p>
+  </div>
+  <div class="caveat">
+    <h3>The schema file is not in the repo</h3>
+    <p><code>schema/</code> is empty. The records were built to <code>hta_extraction_schema.json</code> by hand-matching field names &mdash; <b>they have never been validated against the actual JSON Schema.</b> Save it and run a validator before building anything on top.</p>
+  </div>
+  <div class="caveat">
+    <h3>149 leakage flags &mdash; working as designed, not a bug</h3>
+    <p>Feature values were read from published guidance and FADs because those state facts most plainly, and those are post-decision documents. Each record lists exactly which fields and where they came from. Fine for a comparator; must be re-sourced from the company submission or EAG report before anything predictive.</p>
+  </div>
+  <div class="caveat">
+    <h3>Two TA494 appeal letters are unreadable</h3>
+    <p>They extract to zero text &mdash; the corpus&rsquo;s only <code>needs_ocr</code> documents. Recorded as <code>insufficient_evidence</code> rather than guessed. TA494 is the only appraisal with an appeal, so those schema fields stay empty without OCR.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>Decisions we need</h2></div>
+  <div class="ask">
+    <h3>Three questions, in priority order</h3>
+    <ol>
+      <li><b>Is the goal a predictor or a comparator?</b> The corpus caps out at five appraisals &mdash; roughly seven rows once subgroup decisions are counted separately. That will not train a classifier. It is a strong evidence base for structured comparison. This choice decides whether the leakage work matters.</li>
+      <li><b>Can someone check the 96 classification corrections?</b> About thirty minutes with the disagreements file. It is the only part of this that rests purely on model judgement.</li>
+      <li><b>Can we get the two TA494 appeal letters OCR&rsquo;d?</b> Small, bounded, and the only route to the appeal branch of the schema.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  Extraction performed by Claude Opus 5 reading pages.jsonl and the source PDFs directly, standing in for the Gemini calls &mdash; no API quota used.<br>
+  Page selection, quote verification, consensus, tiering and all writers are the repository&rsquo;s own code; only the model judgement was substituted.<br>
+  Commits f8fa144 and 9efb88a &middot; 366 tests passing &middot; original classifications preserved verbatim throughout.
+</footer>
+</div>
