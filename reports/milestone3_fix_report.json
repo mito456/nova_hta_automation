@@ -1,0 +1,85 @@
+{
+  "milestone": 3,
+  "status": "PASS",
+  "date": "2026-08-22",
+  "summary": "Two M3 test failures fixed. Both were real bugs (one production code, one test fixture). No architecture changes required.",
+  "original_failures": [
+    {
+      "test": "tests/test_evidence_pipeline.py::test_refuses_overwrite_without_force",
+      "type": "real_bug",
+      "root_cause": "Overwrite protection checked hardcoded global DATA_DIR paths instead of the output_dir argument. Custom output directories could be silently overwritten.",
+      "fix": "Changed overwrite check to derive paths from the output_dir argument. Removed unused imports of EXTRACTED_EVIDENCE_OUT, EVIDENCE_REVIEW_OUT, EXTRACTION_REPORT_OUT.",
+      "files_modified": ["hta_predictor/evidence_pipeline.py"]
+    },
+    {
+      "test": "tests/test_evidence_pipeline.py::test_full_pipeline",
+      "type": "outdated_test",
+      "root_cause": "Mock page text did not contain the mock extractor's returned quotes, so quote verification rejected all evidence. Additionally, @patch targeted the wrong module namespace.",
+      "fix": "Updated sample_pages fixture to contain expected quotes. Changed @patch targets to hta_predictor.evidence_pipeline.GeminiExtractor. Added document-aware mock side_effect.",
+      "files_modified": ["tests/test_evidence_pipeline.py"]
+    }
+  ],
+  "files_modified": [
+    "hta_predictor/evidence_pipeline.py",
+    "tests/test_evidence_pipeline.py"
+  ],
+  "test_results": {
+    "total": 269,
+    "passed": 269,
+    "failed": 0,
+    "suites": {
+      "M1": {"tests": 9, "passed": 9},
+      "M2": {"tests": 117, "passed": 117},
+      "M2.5": {"tests": 90, "passed": 90},
+      "M3": {"tests": 53, "passed": 53}
+    }
+  },
+  "smoke_test": {
+    "model_used": "gemini-3.5-flash",
+    "documents_processed": 5,
+    "eligible_documents": 148,
+    "documents_with_evidence": 5,
+    "total_evidence_items": 43,
+    "verified_items": 16,
+    "conflict_items": 27,
+    "review_items": 64,
+    "output_files": {
+      "extracted_evidence.jsonl": {"size_bytes": 32032, "lines": 43},
+      "evidence_review.jsonl": {"size_bytes": 31703, "lines": 64},
+      "extraction_report.json": {"size_bytes": 868, "lines": 36}
+    },
+    "documents_tested": [
+      {"document_id": "b90506ec59d9ef55", "type": "evidence_review", "role": "primary_evidence", "appraisal": "HTG293"},
+      {"document_id": "195bc309e75711e4", "type": "final_guidance", "role": "primary_decision", "appraisal": "HTG293"},
+      {"document_id": "e90e76e9cfafaaff", "type": "stakeholder_comments", "role": "supporting_evidence", "appraisal": "HTG293"},
+      {"document_id": "11dcd6c6963374d1", "type": "equality_impact_assessment", "role": "supporting_evidence", "appraisal": "HTG293"},
+      {"document_id": "cf550c8504b7a508", "type": "final_guidance", "role": "primary_decision", "appraisal": null}
+    ],
+    "quote_verification": {
+      "method": "normalized_text_exact_match",
+      "verified_count": 16,
+      "all_passed": true
+    },
+    "evidence_by_field": {
+      "uncertainty": 9,
+      "clinical_effectiveness": 7,
+      "subgroup_information": 6,
+      "recommendation": 4,
+      "magnitude_of_benefit": 3,
+      "resource_use": 3,
+      "patient_population": 3,
+      "economic_evidence": 2,
+      "evidence_duration": 2,
+      "intervention": 2,
+      "costs": 1,
+      "comparator": 1
+    }
+  },
+  "remaining_issues": [
+    {
+      "severity": "P2",
+      "description": "Default GEMINI_MODEL config fallback (gemini-2.0-flash-exp) is deprecated. Should be updated to gemini-3.5-flash or newer."
+    }
+  ],
+  "verdict": "PASS"
+}

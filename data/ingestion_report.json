@@ -1,0 +1,88 @@
+{
+  "documents_scanned": 210,
+  "documents_parsed": 181,
+  "documents_failed": 0,
+  "pdf_count": 180,
+  "html_count": 17,
+  "other_count": 13,
+  "pages_extracted": 8494,
+  "documents_needing_ocr": 2,
+  "duplicate_files": 29,
+  "empty_pages": 24,
+  "low_text_pages": 17,
+  "extraction_failed_pages": 0,
+  "missing_page_extraction": 0,
+  "failures": [],
+  "duplicates": {
+    "Technology appraisal guidance/Published/Liraglutide (TA664)/Evidence/appraisal-consultation-committee-papers-pdf-8952596893.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/History/Draft guidance/committee-papers-2.pdf"
+    ],
+    "Technology appraisal guidance/Published/Liraglutide (TA664)/Evidence/final-appraisal-determination-committee-papers-pdf-8952596894.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/History/Final draft guidance/committee-papers.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Case studies/injectable-antiobesity-medications-in-specialist-weight-management-services-supporting-people-with-complex-needs-pdf-19835384795845.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Case studies/injectable-antiobesity-medications-in-specialist-weight-management-services-supporting-people-with-complex-needs-pdf-19835384795845.pdf",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Case studies/injectable-antiobesity-medications-in-specialist-weight-management-services-supporting-people-with-complex-needs-pdf-19835384795845.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Case studies/injectable-antiobesity-medications-in-specialist-weight-management-services-supporting-people-with-complex-needs-pdf-19835384795845.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Implementation support/BDA-OSG-MFO-v6.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Implementation Support/BDA-OSG-MFO-v6.pdf",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Implementation Support_/BDA-OSG-MFO-v6.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Implementation support/BDA-OSG-MFO-v6.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Implementation support/british-dietetic-association-medications-for-obesity-resource-pdf-20392353859525.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Implementation Support/british-dietetic-association-medications-for-obesity-resource-pdf-20392353859525.pdf",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Implementation Support_/british-dietetic-association-medications-for-obesity-resource-pdf-20392353859525.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Implementation support/british-dietetic-association-medications-for-obesity-resource-pdf-20392353859525.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Resource impact/resource-impact-summary-report-pdf-17647357430725.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Resource impact/resource-impact-summary-report-pdf-17647357430725.pdf",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Resource impact/resource-impact-summary-report-pdf-17647357430725.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Resource impact/resource-impact-summary-report-pdf-17647357430725.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Resource impact/resource-impact-template-and-summary-report-pdf-17647355751109.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Resource impact/resource-impact-template-and-summary-report-pdf-17647355751109.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Resource impact/resource-impact-template-and-summary-report-pdf-17647355751109.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Resource impact/resource-impact-template-excel-13616751853.xlsx": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Resource impact/resource-impact-template-excel-13616751853.xlsx",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Resource impact/resource-impact-template-excel-13616751853.xlsx",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Resource impact/resource-impact-template-excel-13616751853.xlsx"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Summary versions/summary-of-nice-guidance-for-glp1-receptor-agonists-and-tirzepatide-in-adults-pdf-15721582861.pdf": [
+      "Technology appraisal guidance/Published/Liraglutide (TA664)/Tools and Resources/Summary versions/summary-of-nice-guidance-for-glp1-receptor-agonists-and-tirzepatide-in-adults-pdf-15721582861.pdf",
+      "Technology appraisal guidance/Published/Semaglutide (TA875)/Tools and Resources/Summary versions/summary-of-nice-guidance-for-glp1-receptor-agonists-and-tirzepatide-in-adults-pdf-15721582861.pdf",
+      "Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/Tools and Resources/Summary versions/summary-of-nice-guidance-for-glp1-receptor-agonists-and-tirzepatide-in-adults-pdf-15721582861.pdf",
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Summary versions/summary-of-nice-guidance-for-glp1-receptor-agonists-and-tirzepatide-in-adults-pdf-15721582861.pdf"
+    ],
+    "Technology appraisal guidance/Published/Tirzepatide (TA1026)/History/Final draft guidance 1/801.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/History/Final draft guidance 1/equality-and-health-inequalities.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Education/tirzepatide-a-discussion-guide-for-healthcare-professionals-and-patients-pdf-15363543421.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Education/tirzepatide-a-discussion-guide-for-healthcare-professionals-and-patients-pdf-15363543421.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Implementation support/a-guide-for-prescribing-medicines-to-manage-overweight-and-obesity-pdf-19828318651333.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Implementation support/a-guide-for-prescribing-medicines-to-manage-overweight-and-obesity-pdf-19828318651333.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Implementation support/tirzepatide-local-formulary-information-pdf-17647359110341.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Implementation support/tirzepatide-local-formulary-information-pdf-17647359110341.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Summary versions/visual-summary-principles-of-care-pdf-13620109789.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Summary versions/visual-summary-principles-of-care-pdf-15370493869.pdf"
+    ],
+    "NICE guidelines/Overweight and obesity management/Tools and resources/Summary versions/visual-summary-the-potential-care-journey-pdf-13620109790.pdf": [
+      "Technology appraisal guidance/Published/Tirzepatide (TA1026)/Tools and Resources/Summary versions/visual-summary-the-potential-care-journey-pdf-15370495165.pdf"
+    ]
+  },
+  "metadata": {
+    "pipeline_version": "0.1.0",
+    "document_id_algorithm": "SHA256(relative_path + \":\" + file_sha256)",
+    "generated_at": "2026-08-20T04:20:32.021785+00:00",
+    "source_dir": "C:\\Users\\Lenovo\\OneDrive\\Documents\\novo_pipeline\\Diet Nutrition and Obesity Produts 2",
+    "source_relative_to_project_root": ".\\Diet Nutrition and Obesity Produts 2",
+    "limit": null,
+    "partial": false,
+    "ocr_performed": false,
+    "extended_length_paths_used": true
+  }
+}

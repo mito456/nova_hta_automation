@@ -1,0 +1,22 @@
+{
+  "total_failures": 30,
+  "analysis_timestamp": "2026-08-22",
+  "milestone": "2.5",
+  "failures": [],
+  "summary": {
+    "by_category": {
+      "REAL_BUG": 5,
+      "OUTDATED_MOCK": 18,
+      "OUTDATED_TEST": 3,
+      "SDK_COMPATIBILITY": 1,
+      "CONFIGURATION": 1,
+      "EXPECTED_BEHAVIOUR": 1
+    },
+    "by_severity": {
+      "P1": 13,
+      "P2": 12,
+      "P3": 5
+    },
+    "blocking": 2
+  }
+}
