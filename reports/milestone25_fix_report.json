@@ -1,0 +1,122 @@
+{
+  "milestone": "2.5",
+  "verdict": "PASS",
+  "summary": {
+    "tests_before": 76,
+    "passing_before": 46,
+    "failing_before": 30,
+    "passing_after": 76,
+    "failing_after": 0,
+    "m2_regressions": 0
+  },
+  "fixes": [
+    {
+      "id": 1,
+      "category": "OUTDATED_MOCK",
+      "description": "FakeClient missing failure_type static method",
+      "files_changed": ["tests/test_verification_cli.py"],
+      "failures_resolved": 18,
+      "severity": "P1"
+    },
+    {
+      "id": 2,
+      "category": "REAL_BUG",
+      "description": "Consensus logic returned PROBABLE_RULE_ERROR for single-model disagreement",
+      "files_changed": ["hta_predictor/verification_engine.py", "tests/test_verification_engine.py"],
+      "failures_resolved": 4,
+      "severity": "P0"
+    },
+    {
+      "id": 3,
+      "category": "REAL_BUG",
+      "description": "--limit applied before resume exclusion",
+      "files_changed": ["scripts/verify_classification.py", "tests/test_verification_cli.py"],
+      "failures_resolved": 1,
+      "severity": "P1"
+    },
+    {
+      "id": 4,
+      "category": "REAL_BUG",
+      "description": "Client instantiated when no docs need verification",
+      "files_changed": ["scripts/verify_classification.py"],
+      "failures_resolved": 1,
+      "severity": "P1"
+    },
+    {
+      "id": 5,
+      "category": "SDK_COMPATIBILITY",
+      "description": "FakeModel/ScriptedModel generate_content missing request_options kwarg",
+      "files_changed": ["tests/test_verification_client.py", "tests/test_verification_engine.py"],
+      "failures_resolved": 3,
+      "severity": "P1"
+    },
+    {
+      "id": 6,
+      "category": "REAL_BUG",
+      "description": "GeminiInvalidResponseError swallowed by generic exception handler",
+      "files_changed": ["hta_predictor/verification_client.py"],
+      "failures_resolved": 1,
+      "severity": "P1"
+    },
+    {
+      "id": 7,
+      "category": "OUTDATED_TEST",
+      "description": "Stale test data: Final Guidance vs final_guidance, wrong tier expectation",
+      "files_changed": ["tests/test_verification_engine.py"],
+      "failures_resolved": 2,
+      "severity": "P2"
+    },
+    {
+      "id": 8,
+      "category": "CONFIGURATION",
+      "description": "GEMINI_PRIMARY_MODEL empty in test context",
+      "files_changed": ["tests/conftest.py"],
+      "failures_resolved": 13,
+      "severity": "P0"
+    },
+    {
+      "id": 9,
+      "category": "EXPECTED_BEHAVIOUR",
+      "description": "Page selection test: first_page boost (+10) outranks appraisal_id boost (+4)",
+      "files_changed": ["tests/test_verification_context.py"],
+      "failures_resolved": 1,
+      "severity": "P3"
+    },
+    {
+      "id": 10,
+      "category": "OUTDATED_TEST",
+      "description": "Config validation test stale: GEMINI_API_KEY loaded from .env",
+      "files_changed": ["tests/test_verification_client.py"],
+      "failures_resolved": 1,
+      "severity": "P2"
+    },
+    {
+      "id": 11,
+      "category": "OUTDATED_TEST",
+      "description": "Judge prompt assertion checked wrong string format",
+      "files_changed": ["tests/test_verification_engine.py"],
+      "failures_resolved": 1,
+      "severity": "P3"
+    },
+    {
+      "id": 12,
+      "category": "OUTDATED_TEST",
+      "description": "Resume retry test assertion grouped statuses incorrectly",
+      "files_changed": ["tests/test_verification_cli.py"],
+      "failures_resolved": 1,
+      "severity": "P2"
+    }
+  ],
+  "remaining_failures": [
+    {
+      "test": "test_evidence_pipeline.py::TestRunExtractionPipeline::test_full_pipeline",
+      "milestone": 3,
+      "reason": "Pre-existing M3 failure, unrelated to M2.5"
+    },
+    {
+      "test": "test_evidence_pipeline.py::TestRunExtractionPipeline::test_refuses_overwrite_without_force",
+      "milestone": 3,
+      "reason": "Pre-existing M3 failure, unrelated to M2.5"
+    }
+  ]
+}

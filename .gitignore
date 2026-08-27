@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets - never commit
+.env
+
+# Source documents (too large for git)
+Diet Nutrition and Obesity Produts 2/
+Diet Nutrition and Obesity Produts/
+
+# Internal/temp
+.freebuff/

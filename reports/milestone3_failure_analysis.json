@@ -1,0 +1,38 @@
+{
+  "total_failures": 2,
+  "analysis_timestamp": "2026-08-22",
+  "milestone": "3",
+  "failures": [
+    {
+      "test_name": "test_full_pipeline",
+      "file": "tests/test_evidence_pipeline.py",
+      "line": 301,
+      "category": "OUTDATED_TEST",
+      "severity": "P2",
+      "root_cause": "Mock extractor returns quote that does not match mock page text. Quote verification fails.",
+      "recommended_fix": "Update mock page text to contain the expected quote",
+      "blocks_milestone": false
+    },
+    {
+      "test_name": "test_refuses_overwrite_without_force",
+      "file": "tests/test_evidence_pipeline.py",
+      "line": 348,
+      "category": "REAL_BUG",
+      "severity": "P1",
+      "root_cause": "Overwrite check uses hardcoded DATA_DIR paths instead of output_dir parameter",
+      "recommended_fix": "Replace hardcoded paths with output_dir / filename pattern in evidence_pipeline.py:136",
+      "blocks_milestone": false
+    }
+  ],
+  "summary": {
+    "by_category": {
+      "REAL_BUG": 1,
+      "OUTDATED_TEST": 1
+    },
+    "by_severity": {
+      "P1": 1,
+      "P2": 1
+    },
+    "blocking": 1
+  }
+}
