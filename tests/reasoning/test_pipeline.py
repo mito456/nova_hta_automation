@@ -7,12 +7,12 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from workstream3 import EvidencePacket, ReasoningAgent, ReasoningOutput
-from workstream3.precedent import build_precedent_comparison
+from hta_predictor.reasoning import EvidencePacket, ReasoningAgent, ReasoningOutput
+from hta_predictor.reasoning.precedent import build_precedent_comparison
 
-SAMPLE = Path(__file__).resolve().parent.parent / "examples" / "sample_evidence_packet.json"
+SAMPLE = Path(__file__).resolve().parents[2] / "examples" / "sample_evidence_packet.json"
 
 
 def load_packet() -> EvidencePacket:

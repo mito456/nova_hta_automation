@@ -6,9 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from hta_predictor.retrieval.contracts import EvidencePacket
-from hta_predictor.retrieval.lancedb_store import LanceRetrievalStore
-from hta_predictor.retrieval.orchestrator import retrieve
+from pipeline.orchestrator import retrieve_evidence
 
 
 def main() -> int:
@@ -17,9 +15,7 @@ def main() -> int:
     parser.add_argument("--asset", type=Path, required=True, help="JSON asset input")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
-    store = LanceRetrievalStore(str(args.index))
-    packet = retrieve(json.loads(args.asset.read_text(encoding="utf-8")), store)
-    packet = EvidencePacket.model_validate(packet.model_dump(mode="json"))
+    packet = retrieve_evidence(json.loads(args.asset.read_text(encoding="utf-8")), index_path=args.index)
     payload = packet.model_dump(mode="json")
     text = json.dumps(payload, indent=2, sort_keys=True)
     if args.output:

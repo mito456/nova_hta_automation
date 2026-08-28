@@ -1,0 +1,75 @@
+{
+  "asset_name": "Project ABC-123",
+  "development_phase": {
+    "value": "Phase III",
+    "status": "company_provided"
+  },
+  "mechanism": {
+    "value": "GLP-1/GIP dual receptor agonist",
+    "status": "company_provided"
+  },
+  "target_population": {
+    "value": "Adults with obesity",
+    "status": "company_provided"
+  },
+  "bmi_threshold": {
+    "value": 30,
+    "unit": "kg/m2",
+    "operator": ">=",
+    "status": "company_provided"
+  },
+  "comorbidities": {
+    "value": "At least one weight-related comorbidity",
+    "status": "company_provided"
+  },
+  "comparator": {
+    "value": "Standard management",
+    "status": "company_provided"
+  },
+  "mean_weight_loss": {
+    "value": 20.5,
+    "unit": "percent",
+    "timepoint": "68 weeks",
+    "status": "company_provided"
+  },
+  "trial_follow_up": {
+    "value": 68,
+    "unit": "weeks",
+    "status": "company_provided"
+  },
+  "safety_profile": {
+    "summary": "Preliminary clinical safety data are available.",
+    "status": "preliminary"
+  },
+  "treatment_duration": {
+    "value": null,
+    "summary": "Not yet established",
+    "status": "company_assumption"
+  },
+  "weight_regain_assumption": {
+    "value": "Long-term weight maintenance after discontinuation is uncertain.",
+    "status": "company_assumption"
+  },
+  "annual_price": {
+    "minimum": null,
+    "maximum": null,
+    "currency": "GBP",
+    "unit": "per patient per year",
+    "status": "not_available"
+  },
+  "icer": {
+    "value": null,
+    "currency": "GBP",
+    "unit": "per QALY",
+    "status": "not_available",
+    "validated": false
+  },
+  "specialist_service_requirement": {
+    "value": null,
+    "status": "not_available"
+  },
+  "stopping_rule": {
+    "value": null,
+    "status": "not_available"
+  }
+}

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from hta_predictor.config import EMBEDDING_MODEL
+
 from .lancedb_store import hashing_embedding
 
 SCHEMA_VERSION = "1.0"
@@ -87,7 +89,7 @@ def build_lancedb_index(uri: str | Path, cases: list[Any], passages: list[Any], 
     
     db.create_table("appraisal_cases", data=case_rows, mode="overwrite")
     db.create_table("evidence_chunks", data=passage_rows, mode="overwrite")
-    metadata = {"schema_version": SCHEMA_VERSION, "embedding_model": "hashing-v1", "dimensions": dimensions}
+    metadata = {"schema_version": SCHEMA_VERSION, "embedding_model": EMBEDDING_MODEL, "dimensions": dimensions}
     (temporary / "retrieval_metadata.json").write_text(json.dumps(metadata, sort_keys=True), encoding="utf-8")
     if root.exists():
         import shutil

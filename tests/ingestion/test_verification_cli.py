@@ -15,7 +15,7 @@ from hta_predictor.verification_models import (
     GeminiVerificationResponse,
 )
 
-SCRIPT_PATH = Path(__file__).resolve().parent.parent / "scripts" / "verify_classification.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[2] / "scripts" / "verify_classification.py"
 
 
 def load_script():

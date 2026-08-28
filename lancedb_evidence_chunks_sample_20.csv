@@ -1,0 +1,21 @@
+chunk_id,case_id,page_start,text,confidence
+chunk-0dbbd5034d7936655b57c75b,TA1026,79,Phase 3 (SURMOUNT-1),0.7
+chunk-d266cb9f7a11178a0711db59,TA1026,257,Dual GIP and GLP-1 receptor agonist,0.88
+chunk-1b51a44597f83e55da453b9f,TA1026,7,Adults with a BMI of at least 30 kg/m2 and at least 1 weight-related comorbidity (company proposal); recommendation restricted to BMI of at least 35,0.97
+chunk-93c9987ebab0bef29d71703c,TA1026,5,"Recommended at BMI of at least 35 kg/m2 with at least 1 weight-related comorbidity; 2.5 kg/m2 lower for South Asian, Chinese, other Asian, Middle Eastern, Black African or African-Caribbean backgrounds",0.94
+chunk-ff52683d827717de1ae34968,TA1026,6,"High blood pressure, dyslipidaemia, obstructive sleep apnoea, cardiovascular disease, type 2 diabetes",0.95
+chunk-4febe8c5025428dfae366fac,TA1026,7,Diet and exercise support alone; semaglutide alongside diet and exercise support in specialist weight management services,0.96
+chunk-77c3d973eae53484d4d6b8f3,TA1026,46,Co-primary endpoint was mean percent change in body weight from baseline to Week 72 for tirzepatide 10 mg and 15 mg; specific values not located in the pages read,0.85
+chunk-f639bf4e1387813adb644ba9,TA1026,46,72 weeks (SURMOUNT-1 co-primary endpoint timepoint),0.92
+chunk-a5ea7eaee31e0011e0856e5c,TA1026,79,"Finally, heterogeneity of study design, patient baseline characteristics and placebo response were assessed for the remaining studies;",0.5
+chunk-b8e2cb6c55ae62e0b2ec7787,TA1026,37,No long-term stopping rule for tirzepatide was applied in the company base case,0.9
+chunk-a8ccbbb7dd9367cb4cfd76a1,TA1026,37,Weight regained during the 2 years after stopping treatment,0.93
+chunk-24cb266cc8e61dfd992f02cf,TA1026,8,"£133.00 (2.5 mg) to £330.00 (12.5/15 mg) per 4-week supply, excluding VAT; a commercial arrangement provides a discount",0.98
+chunk-6a7fb0ee21acb0b0872d4062,TA1026,42,"£21,372 per QALY gained for BMI>=35 with >=1 comorbidity (recommended); £28,697-£29,810 for BMI>=30 with >=1 comorbidity (declined)",0.98
+chunk-47527e4be60411df77cf9c5f,TA1026,7,No specialist-service restriction - tirzepatide can be used in primary care or specialist weight management services,0.96
+chunk-a3a99211f9370438687074b7,TA1026,5,"If less than 5% of initial weight has been lost after 6 months on the highest tolerated dose, decide whether to continue",0.97
+chunk-ade2557b9daefbf989f54242,TA1152,9,"Phase 3 (SELECT, multinational randomised double-blind placebo-controlled)",0.97
+chunk-4418562bdebcc3b69f5ce6b2,TA1152,15,Glucagon-like peptide-1 (GLP-1) receptor agonist,0.95
+chunk-8c210e4a7b185cbf1dbe54c9,TA1152,16,"Adults with established cardiovascular disease (previous MI, ischaemic or haemorrhagic stroke, or symptomatic peripheral arterial disease) and a BMI of at least 27 kg/m2",0.96
+chunk-0bfb48de378dcd730e76d6c9,TA1152,9,BMI of at least 27 kg/m2,0.96
+chunk-c19b880c5c4d46db1c216120,TA1152,9,"Established cardiovascular disease: previous myocardial infarction, previous ischaemic or haemorrhagic stroke, or symptomatic peripheral arterial disease",0.96

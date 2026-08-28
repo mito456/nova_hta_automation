@@ -6,8 +6,9 @@ import argparse
 import json
 from pathlib import Path
 
+from hta_predictor.config import LANCEDB_PATH
+from hta_predictor.processing.materialization import materialize_rows
 from hta_predictor.retrieval.lancedb_setup import build_lancedb_index
-from hta_predictor.retrieval.materializer import materialize_rows
 
 
 def read_jsonl(path: Path):
@@ -24,7 +25,10 @@ def main() -> int:
     classifications = read_jsonl(root / "data/classification_verified.jsonl")
     documents = read_jsonl(root / "data/documents.jsonl")
     cases, passages = materialize_rows(records, classifications, read_jsonl(root / "data/pages.jsonl"), documents)
-    metadata = build_lancedb_index(args.index or root / "data/lancedb", cases, passages)
+    index = args.index or LANCEDB_PATH
+    if not index.is_absolute():
+        index = root / index
+    metadata = build_lancedb_index(index, cases, passages)
     print(json.dumps({"cases": len(cases), "passages": len(passages), **metadata}, sort_keys=True))
     return 0
 

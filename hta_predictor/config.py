@@ -18,12 +18,16 @@ except ImportError:
 
 VERSION = "0.1.0"
 
-# Workstream 2 retrieval configuration. Values are overridable for local or
-# temporary databases without changing retrieval code.
-RETRIEVAL_KB_VERSION = os.getenv("RETRIEVAL_KB_VERSION", "local-v1")
-RETRIEVAL_INDEX_PATH = Path(os.getenv("RETRIEVAL_INDEX_PATH", "data/lancedb"))
-RETRIEVAL_EMBEDDING_MODEL = os.getenv("RETRIEVAL_EMBEDDING_MODEL", "hashing-v1")
+# Workstream 2 retrieval configuration. The canonical environment variable
+# names are supported first; legacy RETRIEVAL_* names remain as compatibility
+# aliases for existing scripts.
+KNOWLEDGE_BASE_VERSION = os.getenv("KNOWLEDGE_BASE_VERSION") or os.getenv("RETRIEVAL_KB_VERSION", "local-v1")
+LANCEDB_PATH = Path(os.getenv("LANCEDB_PATH") or os.getenv("RETRIEVAL_INDEX_PATH", "data/lancedb"))
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL") or os.getenv("RETRIEVAL_EMBEDDING_MODEL", "hashing-v1")
 RETRIEVAL_EMBEDDING_DIMENSIONS = int(os.getenv("RETRIEVAL_EMBEDDING_DIMENSIONS", "128"))
+RETRIEVAL_KB_VERSION = KNOWLEDGE_BASE_VERSION
+RETRIEVAL_INDEX_PATH = LANCEDB_PATH
+RETRIEVAL_EMBEDDING_MODEL = EMBEDDING_MODEL
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 

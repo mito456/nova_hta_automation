@@ -17,6 +17,11 @@ Diet Nutrition and Obesity Produts/
 # Internal/temp
 .freebuff/
 
+# Generated retrieval indexes and pipeline outputs
+*.lance/
+data/lancedb*/
+outputs/
+
 # Source documents (too large for git)
 papers/
 

@@ -78,6 +78,10 @@ class LanceRetrievalStore(MockRetrievalStore):
             return []
         return self._tables[table].to_arrow().to_pylist()
 
+    def table_rows(self, table: str) -> list[dict[str, Any]]:
+        """Return a table as plain Python rows through the single LanceDB adapter."""
+        return self._rows(table)
+
     def find_cases(self, filters: Mapping[str, Any], limit: int = 50) -> list[dict[str, Any]]:
         rows = self._rows("appraisal_cases")
         return [row for row in rows if self._matches(row, filters)][:limit] or super().find_cases(filters, limit)
@@ -90,22 +94,44 @@ class LanceRetrievalStore(MockRetrievalStore):
         scored = []
         query_vector = hashing_embedding(query)
         for row in rows:
-            # Deserialize retrieval field from JSON string if needed
             if isinstance(row.get("retrieval"), str):
                 import json
                 try:
                     row["retrieval"] = json.loads(row["retrieval"])
                 except (json.JSONDecodeError, TypeError):
                     row["retrieval"] = {}
-            
+
             if not self._matches(row, filters):
                 continue
             text = row.get("text", "")
             keyword = len(terms & set(re.findall(r"[a-z0-9]+", text.lower())))
             embedding = row.get("vector") or hashing_embedding(text)
             vector = sum(a * b for a, b in zip(query_vector, embedding))
-            scored.append((-(vector + keyword * 0.05), row))
+            if mode in {"keyword", "fts"}:
+                combined = float(keyword)
+                methods = ["fts"]
+            elif mode == "vector":
+                combined = float(vector)
+                methods = ["vector"]
+            else:
+                combined = float(vector + keyword * 0.05)
+                methods = ["vector", "fts"]
+            if combined or not terms:
+                scored.append((-combined, row, vector, keyword, methods))
         result = []
-        for score, row in sorted(scored, key=lambda item: (item[0], item[1].get("chunk_id", "")))[:top_k]:
-            result.append(EvidencePassage.from_mapping({**row, "score": -score, "retrieval": {"mode": mode, "vector_score": -score}}))
+        for score, row, vector, keyword, methods in sorted(scored, key=lambda item: (item[0], item[1].get("chunk_id", "")))[:top_k]:
+            result.append(
+                EvidencePassage.from_mapping(
+                    {
+                        **row,
+                        "score": -score,
+                        "retrieval": {
+                            "mode": mode,
+                            "methods": methods,
+                            "vector_score": vector,
+                            "keyword_score": keyword,
+                        },
+                    }
+                )
+            )
         return result
