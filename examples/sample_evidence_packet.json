@@ -1,0 +1,159 @@
+{
+  "request_id": "REQ-001",
+  "created_at": "2026-08-26T22:20:00+05:30",
+  "knowledge_base": {
+    "version": "2026-08-26-v1",
+    "backend": "LanceDB",
+    "case_table": "appraisal_cases",
+    "evidence_table": "evidence_chunks",
+    "embedding_model": "sentence-transformers-model-name",
+    "schema_version": "1.0"
+  },
+  "asset": {
+    "asset_name": "Project ABC-123",
+    "development_phase": "Phase 3",
+    "mechanism": "GLP-1/GIP dual receptor agonist",
+    "target_population": "Adults with obesity and at least one weight-related comorbidity",
+    "bmi_threshold": {"value": 35, "unit": "kg/m2", "operator": ">="},
+    "comorbidities": ["Type 2 diabetes", "Hypertension", "Cardiovascular disease"],
+    "comparator": ["Lifestyle intervention", "Current standard of care"],
+    "mean_weight_loss": {"value": 20.5, "unit": "percent", "timepoint": "68 weeks", "status": "company_provided"},
+    "trial_follow_up": {"value": 68, "unit": "weeks", "status": "company_provided"},
+    "safety_profile": {"summary": "Mainly gastrointestinal adverse events", "status": "preliminary"},
+    "treatment_duration": {"value": "Long-term treatment", "status": "company_assumption"},
+    "weight_regain_assumption": {"value": "Weight regain expected after discontinuation", "status": "company_assumption"},
+    "annual_price": {"minimum": 4000, "maximum": 6000, "currency": "GBP", "unit": "per patient per year", "status": "company_estimate"},
+    "icer": {"value": 28000, "currency": "GBP", "unit": "per QALY", "status": "company_provided", "validated": false},
+    "specialist_service_requirement": {"value": true, "status": "company_proposed"},
+    "stopping_rule": {"value": "Reassess or stop if weight loss is below 5% after 6 months", "status": "company_proposed"}
+  },
+  "retrieval_queries": [
+    {"query_id": "Q-001", "query": "Adult obesity precedents with similar efficacy and specialist-service setting", "query_type": "precedent", "methods": ["structured", "vector", "keyword"]},
+    {"query_id": "Q-002", "query": "Long-term weight regain after treatment discontinuation", "query_type": "durability", "methods": ["vector", "keyword", "hybrid"]},
+    {"query_id": "Q-003", "query": "Treatment duration and response-based stopping rules", "query_type": "restriction", "methods": ["vector", "keyword", "hybrid"]},
+    {"query_id": "Q-004", "query": "ICER uncertainty and economic model assumptions", "query_type": "economic", "methods": ["vector", "keyword", "hybrid"]}
+  ],
+  "precedents": [
+    {
+      "rank": 1,
+      "case_id": "TA875",
+      "asset_name": "Semaglutide",
+      "recommendation_class": "recommended_with_restrictions",
+      "structured_similarity": 0.82,
+      "semantic_relevance": 0.76,
+      "source_quality": 0.95,
+      "final_retrieval_score": 0.81,
+      "feature_similarity": {
+        "population": 0.91, "clinical": 0.84, "comparator": 0.62, "economic": 0.77,
+        "implementation": 0.88, "treatment_duration": 0.90, "evidence_maturity": 0.55
+      },
+      "matching_features": [
+        "Adult obesity population", "High-risk comorbidities",
+        "Specialist-service delivery", "Comparable weight-loss outcome"
+      ],
+      "differences": [
+        "Theoretical asset has less mature long-term evidence",
+        "Comparator evidence is less developed",
+        "Cardiovascular outcomes are unavailable"
+      ],
+      "historical_restrictions": [
+        "Specialist weight-management service",
+        "Defined treatment duration",
+        "Stopping or reassessment rule"
+      ],
+      "source_references": ["TA875 final guidance", "TA875 committee paper", "TA875 EAG report"]
+    },
+    {
+      "rank": 2,
+      "case_id": "TA1026",
+      "asset_name": "Tirzepatide",
+      "recommendation_class": "recommended_with_restrictions",
+      "structured_similarity": 0.79,
+      "semantic_relevance": 0.74,
+      "source_quality": 0.95,
+      "final_retrieval_score": 0.78,
+      "feature_similarity": {
+        "population": 0.87, "clinical": 0.86, "comparator": 0.68, "economic": 0.71,
+        "implementation": 0.84, "treatment_duration": 0.82, "evidence_maturity": 0.61
+      },
+      "matching_features": [
+        "Adult obesity population", "Similar treatment pathway",
+        "Specialist-service delivery", "Comparable clinical outcome"
+      ],
+      "differences": [
+        "Different mechanism", "Different comparator assumptions", "Different economic model structure"
+      ],
+      "historical_restrictions": [
+        "Defined eligibility criteria", "Treatment response reassessment", "Structured service pathway"
+      ],
+      "source_references": ["TA1026 final guidance", "TA1026 committee paper", "TA1026 EAG report"]
+    }
+  ],
+  "retrieved_evidence": [
+    {
+      "rank": 1,
+      "chunk_id": "TA875_P42_C03",
+      "case_id": "TA875",
+      "text": "The committee considered the long-term treatment benefit uncertain.",
+      "source": {
+        "source_file": "TA875_committee_paper.pdf", "document_id": "TA875_COMMITTEE_001",
+        "document_type": "Committee paper", "source_role": "NICE committee",
+        "section": "Economic modelling", "page_start": 42, "page_end": 42
+      },
+      "retrieval": {
+        "score": 0.91, "methods": ["vector", "keyword", "hybrid"],
+        "queries": ["Long-term weight regain after treatment discontinuation", "ICER uncertainty and economic model assumptions"],
+        "fusion_method": "LanceDB hybrid search"
+      },
+      "driver_tags": ["durability", "economic_uncertainty"]
+    },
+    {
+      "rank": 2,
+      "chunk_id": "TA1026_P38_C02",
+      "case_id": "TA1026",
+      "text": "The committee considered the implications of treatment duration and response-based continuation.",
+      "source": {
+        "source_file": "TA1026_committee_paper.pdf", "document_id": "TA1026_COMMITTEE_001",
+        "document_type": "Committee paper", "source_role": "NICE committee",
+        "section": "Committee considerations", "page_start": 38, "page_end": 38
+      },
+      "retrieval": {
+        "score": 0.87, "methods": ["vector", "keyword", "hybrid"],
+        "queries": ["Treatment duration and response-based stopping rules"],
+        "fusion_method": "LanceDB hybrid search"
+      },
+      "driver_tags": ["treatment_duration", "stopping_rule"]
+    },
+    {
+      "rank": 3,
+      "chunk_id": "TA875_P15_C01",
+      "case_id": "TA875",
+      "text": "Treatment was considered in the context of a specialist weight-management service.",
+      "source": {
+        "source_file": "TA875_guidance.pdf", "document_id": "TA875_GUIDANCE_001",
+        "document_type": "Final guidance", "source_role": "NICE",
+        "section": "Recommendations", "page_start": 15, "page_end": 15
+      },
+      "retrieval": {
+        "score": 0.84, "methods": ["hybrid"],
+        "queries": ["Specialist weight-management service"],
+        "fusion_method": "LanceDB hybrid search"
+      },
+      "driver_tags": ["implementation", "specialist_service"]
+    }
+  ],
+  "retrieval_warnings": [
+    {"code": "MISSING_ACTIVE_COMPARATOR", "severity": "high", "message": "No direct active-comparator evidence was supplied."},
+    {"code": "LIMITED_DURABILITY", "severity": "high", "message": "Long-term weight-maintenance and withdrawal evidence is limited."},
+    {"code": "MISSING_CARDIOVASCULAR_DATA", "severity": "medium", "message": "Cardiovascular-outcome evidence is not available."},
+    {"code": "UNVALIDATED_ICER", "severity": "medium", "message": "The ICER was supplied by the company and has not been independently validated."}
+  ],
+  "retrieval_quality": {
+    "cases_returned": 3,
+    "passages_returned": 8,
+    "case_diversity_applied": true,
+    "deduplication_applied": true,
+    "provenance_complete": true,
+    "hybrid_search_status": "complete"
+  }
+}
