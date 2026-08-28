@@ -1,20 +1,20 @@
 #!/usr/bin/env python
 """Phase 1: Multi-Model Benchmark for M3 Evidence Extraction.
 
-Runs the same ~10 eligible documents through gemini-3.7-flash, gemini-3.6-flash,
-and gemini-3.5-flash. Compares structured response quality, evidence count,
-quote verification, latency, and failure rate.
+Runs the same ~10 eligible documents through configured FREE models from
+both Gemini and OpenRouter. Compares structured response quality, evidence
+count, quote verification, latency, and failure rate.
 
 Usage:
     python scripts/benchmark_models.py
     python scripts/benchmark_models.py --limit 10
-    python scripts/benchmark_models.py --models gemini-3.7-flash gemini-3.6-flash gemini-3.5-flash
+    python scripts/benchmark_models.py --models gemini-3.7-flash nvidia/nemotron-3-ultra:free
 
 Outputs:
     data/reports/milestone3_model_benchmark.md
     data/reports/milestone3_model_benchmark.json
 
-Requires GEMINI_API_KEY in .env or environment.
+Requires GEMINI_API_KEY and OPENROUTER_API_KEY in .env or environment.
 """
 
 from __future__ import annotations
@@ -35,8 +35,9 @@ from hta_predictor.config import (  # noqa: E402
     BENCHMARK_REPORT_JSON,
     BENCHMARK_REPORT_MD,
     DATA_DIR,
-    GEMINI_MODEL_PRIORITY,
+    MODEL_REGISTRY,
     REPORTS_DIR,
+    validate_model_registry,
 )
 from hta_predictor.classification import ClassifiedDocument  # noqa: E402
 from hta_predictor.evidence_extraction import (  # noqa: E402
@@ -55,11 +56,8 @@ from hta_predictor.evidence_utils import verify_quote_detailed  # noqa: E402
 from hta_predictor.models import EvidenceStatus, PageRecord  # noqa: E402
 
 
-DEFAULT_BENCHMARK_MODELS = [
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
-]
+# Default: all enabled models from registry
+DEFAULT_BENCHMARK_MODELS = [m.model_id for m in MODEL_REGISTRY if m.enabled]
 
 
 def _select_benchmark_docs(
@@ -93,13 +91,17 @@ def _benchmark_single_model(
     on_log=None,
 ) -> dict:
     """Run benchmark for a single model. Returns metrics dict."""
+    # Detect provider from model name
+    provider = "gemini" if model_name.startswith("gemini") else "openrouter"
+
     if on_log:
         on_log(f"\n{'='*60}")
-        on_log(f"Benchmarking: {model_name}")
+        on_log(f"Benchmarking: {model_name} (provider: {provider})")
         on_log(f"{'='*60}")
 
     metrics = {
         "model": model_name,
+        "provider": provider,
         "total_batches": 0,
         "total_api_calls": 0,
         "total_evidence_items": 0,
@@ -117,7 +119,7 @@ def _benchmark_single_model(
     }
 
     try:
-        extractor = GeminiExtractor(model_name=model_name)
+        extractor = GeminiExtractor(model_name=model_name, provider=provider)
     except RuntimeError as e:
         metrics["errors"].append(f"Init failed: {e}")
         if on_log:
@@ -228,17 +230,18 @@ def _generate_markdown_report(all_metrics: list[dict], benchmark_docs: list[Clas
         f"**Date**: {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}",
         f"**Documents tested**: {len(benchmark_docs)}",
         f"**Batch size**: 2",
+        f"**Free models only**: Yes",
         "",
         "## Models Tested",
         "",
     ]
 
     # Summary table
-    lines.append("| Model | Evidence Items | Verified | Conflicts | Review | Failed Batches | Avg Latency |")
-    lines.append("|-------|---------------|----------|-----------|--------|----------------|-------------|")
+    lines.append("| Model | Provider | Evidence Items | Verified | Conflicts | Review | Failed Batches | Avg Latency |")
+    lines.append("|-------|----------|---------------|----------|-----------|--------|----------------|-------------|")
     for m in all_metrics:
         lines.append(
-            f"| {m['model']} | {m['total_evidence_items']} | {m['verified_items']} "
+            f"| {m['model']} | {m['provider']} | {m['total_evidence_items']} | {m['verified_items']} "
             f"| {m['conflict_items']} | {m['review_items']} | {m['failed_batches']} "
             f"| {m['avg_latency_per_batch']:.1f}s |"
         )

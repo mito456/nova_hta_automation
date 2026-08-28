@@ -122,24 +122,11 @@ def mock_gemini_response():
 # ---------------------------------------------------------------------------
 
 class TestPageSelection:
-    def test_selects_all_when_under_limit(self, sample_pages):
-        selected = select_pages_for_extraction(sample_pages, sample_pages[0].document_id, max_pages=10)
+    def test_selects_all_pages_with_text(self, sample_pages, sample_classified_doc):
+        selected = select_pages_for_extraction(sample_pages, sample_classified_doc)
         assert len(selected) == 4
 
-    def test_respects_max_pages(self, sample_pages):
-        selected = select_pages_for_extraction(sample_pages, sample_pages[0].document_id, max_pages=2)
-        assert len(selected) == 2
-
-    def test_prioritizes_relevant_pages(self, sample_pages):
-        # Page 1 gets first+last page boost (8), Page 14 has many keywords (4)
-        # Page 4 has "recommendation" (1), Page 6 has "intervention" (1)
-        selected = select_pages_for_extraction(sample_pages, sample_pages[0].document_id, max_pages=2)
-        page_nums = [p.page_number for p in selected]
-        # Page 1 gets boost, page 14 has "icer", "cost", "qaly", "cost-effective"
-        assert 1 in page_nums  # First page boost
-        assert 14 in page_nums  # High keyword score
-
-    def test_skips_empty_pages(self, sample_pages):
+    def test_skips_empty_pages(self, sample_pages, sample_classified_doc):
         pages_with_empty = sample_pages + [
             PageRecord(
                 document_id="doc123",
@@ -150,8 +137,28 @@ class TestPageSelection:
                 empty=True,
             )
         ]
-        selected = select_pages_for_extraction(pages_with_empty, sample_pages[0].document_id, max_pages=10)
+        selected = select_pages_for_extraction(pages_with_empty, sample_classified_doc)
         assert len(selected) == 4  # Empty page excluded
+
+    def test_respects_token_budget(self, sample_pages, sample_classified_doc):
+        # Create pages with large text to test token limiting
+        large_pages = []
+        for i in range(10):
+            large_pages.append(PageRecord(
+                document_id="doc123",
+                page_number=i + 1,
+                text="word " * 10000,  # ~50K chars = ~12.5K tokens each
+                text_length=50000,
+                extraction_status="complete",
+                empty=False,
+            ))
+        # With 800K token budget, should fit all pages (10 * 12.5K = 125K tokens)
+        selected = select_pages_for_extraction(large_pages, sample_classified_doc, max_tokens=800_000)
+        assert len(selected) == 10
+
+        # With 50K token budget, should only fit ~4 pages
+        selected = select_pages_for_extraction(large_pages, sample_classified_doc, max_tokens=50_000)
+        assert len(selected) < 10
 
 
 # ---------------------------------------------------------------------------
@@ -384,75 +391,57 @@ class TestExtractEvidenceFromDocument:
 # ---------------------------------------------------------------------------
 
 class TestGeminiExtractor:
-    @patch("hta_predictor.evidence_extraction.genai")
-    @patch("hta_predictor.evidence_extraction.validate_gemini_config")
-    def test_initialization(self, mock_validate, mock_genai):
-        """Test extractor initialization with mocked genai."""
-        mock_validate.return_value = (True, None)
-        mock_model = MagicMock()
-        mock_genai.GenerativeModel.return_value = mock_model
+    @patch("hta_predictor.evidence_extraction.create_client")
+    def test_initialization(self, mock_create_client):
+        """Test extractor initialization with mocked client."""
+        mock_client = MagicMock()
+        mock_create_client.return_value = mock_client
         
-        extractor = GeminiExtractor()
+        extractor = GeminiExtractor(model_name="gemini-3.7-flash", provider="gemini")
         assert extractor is not None
-        mock_genai.configure.assert_called_once()
-        mock_genai.GenerativeModel.assert_called_once()
+        mock_create_client.assert_called_once_with("gemini", "gemini-3.7-flash")
 
-    @patch("hta_predictor.evidence_extraction.genai")
-    @patch("hta_predictor.evidence_extraction.validate_gemini_config")
-    def test_extract_with_retry(self, mock_validate, mock_genai):
-        mock_validate.return_value = (True, None)
-        mock_model = MagicMock()
-        mock_genai.GenerativeModel.return_value = mock_model
+    @patch("hta_predictor.evidence_extraction.create_client")
+    def test_extract_with_retry(self, mock_create_client):
+        mock_client = MagicMock()
+        mock_create_client.return_value = mock_client
 
         # First two calls fail, third succeeds
-        mock_response1 = MagicMock()
-        mock_response1.text = None  # Empty response
-        mock_response2 = MagicMock()
-        mock_response2.text = 'not json'
-        mock_response3 = MagicMock()
-        mock_response3.text = '[{"field": "test", "value": "val", "page": 1, "quote": "quote", "confidence": 0.9}]'
-
-        mock_model.generate_content.side_effect = [
-            mock_response1,
-            mock_response2,
-            mock_response3,
+        mock_client.generate_json.side_effect = [
+            ValueError("Empty response"),
+            json.JSONDecodeError("Expecting value", "", 0),
+            [{"field": "test", "value": "val", "page": 1, "quote": "quote text for meaning", "confidence": 0.9}],
         ]
 
-        extractor = GeminiExtractor()
+        extractor = GeminiExtractor(model_name="gemini-3.7-flash", provider="gemini")
         result = extractor.extract("test prompt")
 
         assert len(result) == 1
         assert result[0]["field"] == "test"
-        assert mock_model.generate_content.call_count == 3
+        assert mock_client.generate_json.call_count == 3
 
-    @patch("hta_predictor.evidence_extraction.genai")
-    @patch("hta_predictor.evidence_extraction.validate_gemini_config")
-    def test_extract_all_retries_exhausted(self, mock_validate, mock_genai):
-        mock_validate.return_value = (True, None)
-        mock_model = MagicMock()
-        mock_genai.GenerativeModel.return_value = mock_model
-        mock_model.generate_content.side_effect = Exception("API down")
+    @patch("hta_predictor.evidence_extraction.create_client")
+    def test_extract_all_retries_exhausted(self, mock_create_client):
+        mock_client = MagicMock()
+        mock_create_client.return_value = mock_client
+        mock_client.generate_json.side_effect = Exception("API down")
 
-        extractor = GeminiExtractor()
+        extractor = GeminiExtractor(model_name="gemini-3.7-flash", provider="gemini")
         with pytest.raises(RuntimeError, match="failed after 3 attempts"):
             extractor.extract("test prompt")
 
-    @patch("hta_predictor.evidence_extraction.genai")
-    @patch("hta_predictor.evidence_extraction.validate_gemini_config")
-    def test_extract_batch_returns_dict(self, mock_validate, mock_genai):
-        mock_validate.return_value = (True, None)
-        mock_model = MagicMock()
-        mock_genai.GenerativeModel.return_value = mock_model
+    @patch("hta_predictor.evidence_extraction.create_client")
+    def test_extract_batch_returns_dict(self, mock_create_client):
+        mock_client = MagicMock()
+        mock_create_client.return_value = mock_client
 
         batch_response = {
             "doc_a": [{"field": "recommendation", "value": "val", "page": 1, "quote": "test quote text here for meaning", "confidence": 0.9}],
             "doc_b": [{"field": "icer", "value": "£5000", "page": 3, "quote": "another meaningful quote text here for testing", "confidence": 0.85}],
         }
-        mock_response = MagicMock()
-        mock_response.text = json.dumps(batch_response)
-        mock_model.generate_content.return_value = mock_response
+        mock_client.generate_json.return_value = batch_response
 
-        extractor = GeminiExtractor()
+        extractor = GeminiExtractor(model_name="gemini-3.7-flash", provider="gemini")
         result = extractor.extract_batch("test prompt")
 
         assert isinstance(result, dict)
@@ -822,34 +811,42 @@ class TestModelCooldown:
 class TestModelOrchestrator:
     def test_init_default_models(self):
         orch = ModelOrchestrator()
-        assert len(orch.model_priority) > 0
-        assert len(orch.model_fallbacks) > 0
-        assert "gemini-2.0-flash" in orch._unavailable_models
+        assert len(orch._models) > 0
+        # Check that all models are free
+        for m in orch._models:
+            assert m.is_free
 
     def test_init_custom_models(self):
-        orch = ModelOrchestrator(
-            model_priority=["model-a", "model-b"],
-            model_fallbacks=["model-c"],
-        )
-        assert orch.model_priority == ["model-a", "model-b"]
-        assert orch.model_fallbacks == ["model-c"]
+        from hta_predictor.config import ModelConfig
+        custom_registry = [
+            ModelConfig(provider="gemini", model_id="model-a", tier=1, is_free=True, enabled=True),
+            ModelConfig(provider="openrouter", model_id="model-b:free", tier=2, is_free=True, enabled=True),
+        ]
+        orch = ModelOrchestrator(model_registry=custom_registry)
+        assert len(orch._models) == 2
+        assert orch._models[0].model_id == "model-a"
+        assert orch._models[1].model_id == "model-b:free"
 
-    def test_available_models_excludes_excluded(self):
+    def test_available_models_only_free(self):
         orch = ModelOrchestrator()
         available = orch.get_available_models()
-        assert "gemini-2.0-flash" not in available
-        assert "gemini-2.0-flash-lite" not in available
+        # All available models should be free
+        for model_id in available:
+            config = orch._model_configs[model_id]
+            assert config.is_free
 
-    @patch("hta_predictor.evidence_extraction.GeminiExtractor")
-    def test_extract_batch_success(self, mock_extractor_class):
-        mock_extractor = MagicMock()
-        batch_response = {
-            "doc_a": [{"field": "recommendation", "value": "val", "page": 1, "quote": "test quote text here for meaning", "confidence": 0.9}],
-        }
-        mock_extractor.extract_batch.return_value = batch_response
-        mock_extractor_class.return_value = mock_extractor
+    @patch("hta_predictor.evidence_extraction.extract_evidence_from_batch")
+    def test_extract_batch_success(self, mock_extract_batch):
+        mock_extract_batch.return_value = [
+            ExtractionResult(document_id="doc_a", evidence_items=[
+                EvidenceItem(document_id="doc_a", field="recommendation", value="val", page=1, quote="test quote text here for meaning", confidence=0.9)
+            ])
+        ]
 
-        orch = ModelOrchestrator(model_priority=["test-model"], model_fallbacks=[])
+        from hta_predictor.config import ModelConfig
+        orch = ModelOrchestrator(model_registry=[
+            ModelConfig(provider="gemini", model_id="test-model", tier=1, is_free=True, enabled=True),
+        ])
         doc = ClassifiedDocument(
             document_id="doc_a",
             document_type="final_guidance",
@@ -865,28 +862,29 @@ class TestModelOrchestrator:
         assert result.batch_id == 1
         assert len(result.results) == 1
 
-    @patch("hta_predictor.evidence_extraction.GeminiExtractor")
-    def test_extract_batch_failover_on_404(self, mock_extractor_class):
+    @patch("hta_predictor.evidence_extraction.extract_evidence_from_batch")
+    def test_extract_batch_failover_on_404(self, mock_extract_batch):
         call_count = {"n": 0}
 
-        def side_effect(model_name=None):
+        def side_effect(documents, extractor, raise_on_error=False, context_limit=800_000):
             n = call_count["n"]
             call_count["n"] += 1
-            mock = MagicMock()
-            if n == 0:  # First model fails with 404
-                mock.extract_batch.side_effect = Exception("404 Not Found")
-            else:  # Second model succeeds
-                mock.extract_batch.return_value = {
-                    "doc_a": [{"field": "rec", "value": "v", "page": 1, "quote": "test meaningful quote text here", "confidence": 0.9}],
-                }
-            return mock
+            if n == 0:
+                raise Exception("404 Not Found")
+            return [
+                ExtractionResult(document_id=doc.document_id, evidence_items=[
+                    EvidenceItem(document_id=doc.document_id, field="rec", value="v", page=1, quote="test meaningful quote text here", confidence=0.9)
+                ])
+                for doc, _ in documents
+            ]
 
-        mock_extractor_class.side_effect = side_effect
+        mock_extract_batch.side_effect = side_effect
 
-        orch = ModelOrchestrator(
-            model_priority=["bad-model", "good-model"],
-            model_fallbacks=[],
-        )
+        from hta_predictor.config import ModelConfig
+        orch = ModelOrchestrator(model_registry=[
+            ModelConfig(provider="gemini", model_id="bad-model", tier=1, is_free=True, enabled=True),
+            ModelConfig(provider="gemini", model_id="good-model", tier=2, is_free=True, enabled=True),
+        ])
         doc = ClassifiedDocument(
             document_id="doc_a",
             document_type="final_guidance",
@@ -901,16 +899,15 @@ class TestModelOrchestrator:
         assert result.model == "good-model"
         assert "bad-model" not in orch.get_available_models()
 
-    @patch("hta_predictor.evidence_extraction.GeminiExtractor")
-    def test_extract_batch_auth_error_stops_cascade(self, mock_extractor_class):
-        mock_extractor = MagicMock()
-        mock_extractor.extract_batch.side_effect = Exception("401 Unauthorized: invalid API key")
-        mock_extractor_class.return_value = mock_extractor
+    @patch("hta_predictor.evidence_extraction.extract_evidence_from_batch")
+    def test_extract_batch_auth_error_stops_cascade(self, mock_extract_batch):
+        mock_extract_batch.side_effect = Exception("401 Unauthorized: invalid API key")
 
-        orch = ModelOrchestrator(
-            model_priority=["model-a", "model-b"],
-            model_fallbacks=["model-c"],
-        )
+        from hta_predictor.config import ModelConfig
+        orch = ModelOrchestrator(model_registry=[
+            ModelConfig(provider="gemini", model_id="model-a", tier=1, is_free=True, enabled=True),
+            ModelConfig(provider="gemini", model_id="model-b", tier=2, is_free=True, enabled=True),
+        ])
         doc = ClassifiedDocument(
             document_id="doc_a",
             document_type="final_guidance",
@@ -922,19 +919,17 @@ class TestModelOrchestrator:
         result = orch.extract_batch([(doc, pages)], batch_id=1)
 
         assert result.status == "failed"
-        # All models should be marked unavailable after auth error
         assert "model-a" in orch._unavailable_models
 
-    @patch("hta_predictor.evidence_extraction.GeminiExtractor")
-    def test_extract_batch_all_models_exhausted(self, mock_extractor_class):
-        mock_extractor = MagicMock()
-        mock_extractor.extract_batch.side_effect = Exception("API down")
-        mock_extractor_class.return_value = mock_extractor
+    @patch("hta_predictor.evidence_extraction.extract_evidence_from_batch")
+    def test_extract_batch_all_models_exhausted(self, mock_extract_batch):
+        mock_extract_batch.side_effect = Exception("API down")
 
-        orch = ModelOrchestrator(
-            model_priority=["model-a"],
-            model_fallbacks=["model-b"],
-        )
+        from hta_predictor.config import ModelConfig
+        orch = ModelOrchestrator(model_registry=[
+            ModelConfig(provider="gemini", model_id="model-a", tier=1, is_free=True, enabled=True),
+            ModelConfig(provider="gemini", model_id="model-b", tier=2, is_free=True, enabled=True),
+        ])
         doc = ClassifiedDocument(
             document_id="doc_a",
             document_type="final_guidance",

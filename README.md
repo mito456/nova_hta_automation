@@ -48,6 +48,23 @@ directory. Optional `--source-dir`, `--output-dir`.
 python -m pytest
 ```
 
+## Workstream 2 retrieval
+
+Build the optional local LanceDB index from the existing canonical extraction
+records (the ingestion pipeline is not modified):
+
+```bash
+python -m pip install -e ".[retrieval]"
+python scripts/build_lancedb_index.py
+python scripts/retrieve_example.py --asset path/to/asset.json --output packet.json
+```
+
+The public result is one immutable, JSON-serializable `EvidencePacket`. The
+mock store and deterministic hashing embeddings keep unit tests and local
+development runnable without LanceDB or network access. Predictive evidence
+retrieval excludes post-decision passages and retains provenance, uncertainty,
+redaction, and conflict statuses for downstream review.
+
 ## Notes / limitations
 
 * Source files are **never modified**. The scanner only reads.

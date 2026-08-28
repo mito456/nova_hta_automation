@@ -7,6 +7,7 @@ caller's current working directory.
 from __future__ import annotations
 
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
 try:
@@ -16,6 +17,13 @@ except ImportError:
     pass  # python-dotenv optional; env vars must be set externally
 
 VERSION = "0.1.0"
+
+# Workstream 2 retrieval configuration. Values are overridable for local or
+# temporary databases without changing retrieval code.
+RETRIEVAL_KB_VERSION = os.getenv("RETRIEVAL_KB_VERSION", "local-v1")
+RETRIEVAL_INDEX_PATH = Path(os.getenv("RETRIEVAL_INDEX_PATH", "data/lancedb"))
+RETRIEVAL_EMBEDDING_MODEL = os.getenv("RETRIEVAL_EMBEDDING_MODEL", "hashing-v1")
+RETRIEVAL_EMBEDDING_DIMENSIONS = int(os.getenv("RETRIEVAL_EMBEDDING_DIMENSIONS", "128"))
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -85,9 +93,14 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_TEMPERATURE = float(os.getenv("GEMINI_TEMPERATURE", "0.1"))
 GEMINI_MAX_TOKENS = int(os.getenv("GEMINI_MAX_TOKENS", "8192"))
-GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "120"))
+GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "300"))
 GEMINI_MAX_RETRIES = int(os.getenv("GEMINI_MAX_RETRIES", "3"))
 GEMINI_RETRY_DELAY_SECONDS = float(os.getenv("GEMINI_RETRY_DELAY_SECONDS", "2.0"))
+
+# OpenRouter Configuration
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+OPENROUTER_TIMEOUT_SECONDS = int(os.getenv("OPENROUTER_TIMEOUT_SECONDS", "120"))
 
 # Extraction configuration
 EVIDENCE_MIN_CONFIDENCE = float(os.getenv("EVIDENCE_MIN_CONFIDENCE", "0.5"))
@@ -127,6 +140,51 @@ GEMINI_MODEL_EXCLUDED = {
 # Orchestration settings
 ORCHESTRATOR_COOLDOWN_SECONDS = float(os.getenv("ORCHESTRATOR_COOLDOWN_SECONDS", "60.0"))
 ORCHESTRATOR_MAX_MODEL_RETRIES = int(os.getenv("ORCHESTRATOR_MAX_MODEL_RETRIES", "3"))
+BATCH_DELAY_SECONDS = float(os.getenv("BATCH_DELAY_SECONDS", "10.0"))
+
+
+# =============================================================================
+# Multi-Provider Model Registry (FREE ONLY)
+# =============================================================================
+
+@dataclass(frozen=True)
+class ModelConfig:
+    """Configuration for a single model in the orchestration pool."""
+    provider: str        # "gemini" | "openrouter"
+    model_id: str        # API model identifier
+    tier: int            # Priority tier (1=highest)
+    is_free: bool        # Must be True
+    enabled: bool        # Toggle on/off
+    context_limit: int = 1_000_000  # Max input tokens (default 1M)
+
+    def __post_init__(self):
+        if not self.is_free:
+            raise ValueError(f"Model {self.model_id} is not marked as free. Only free models are allowed.")
+        if self.provider == "openrouter" and not self.model_id.endswith(":free"):
+            raise ValueError(
+                f"OpenRouter model {self.model_id} missing ':free' suffix. "
+                "Only free models are allowed."
+            )
+
+
+MODEL_REGISTRY: list[ModelConfig] = [
+    # Tier 1 — Gemini (1M context)
+    ModelConfig(provider="gemini", model_id="gemini-3.7-flash", tier=1, is_free=True, enabled=True, context_limit=1_000_000),
+    ModelConfig(provider="gemini", model_id="gemini-3.6-flash", tier=1, is_free=True, enabled=True, context_limit=1_000_000),
+    ModelConfig(provider="gemini", model_id="gemini-3.5-flash", tier=1, is_free=True, enabled=True, context_limit=1_000_000),
+    # Tier 2 — OpenRouter free (tested working, fast)
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-3-nano-30b-a3b:free", tier=2, is_free=True, enabled=True, context_limit=256_000),
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", tier=2, is_free=True, enabled=True, context_limit=256_000),
+    # Tier 3 — OpenRouter free (tested working, medium)
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-3-ultra-550b-a55b:free", tier=3, is_free=True, enabled=True, context_limit=1_000_000),
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-3-super-120b-a12b:free", tier=3, is_free=True, enabled=True, context_limit=262_144),
+    ModelConfig(provider="openrouter", model_id="poolside/laguna-xs-2.1:free", tier=3, is_free=True, enabled=True, context_limit=262_144),
+    ModelConfig(provider="openrouter", model_id="dots-studio/dots-3-note-preview:free", tier=3, is_free=True, enabled=True, context_limit=512_000),
+    # Tier 4 — OpenRouter free (tested working, slow)
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-nano-9b-v2:free", tier=4, is_free=True, enabled=True, context_limit=128_000),
+    ModelConfig(provider="openrouter", model_id="cohere/north-mini-code:free", tier=4, is_free=True, enabled=True, context_limit=256_000),
+    ModelConfig(provider="openrouter", model_id="nvidia/nemotron-3.5-lightning:free", tier=4, is_free=True, enabled=True, context_limit=1_000_000),
+]
 
 # Document types eligible for evidence extraction (by document_role)
 EVIDENCE_ELIGIBLE_ROLES = {
@@ -356,4 +414,29 @@ def validate_gemini_config() -> tuple[bool, str | None]:
     """
     if not GEMINI_API_KEY:
         return False, "GEMINI_API_KEY not set in environment or .env file"
+    return True, None
+
+
+def validate_openrouter_config() -> tuple[bool, str | None]:
+    """Validate OpenRouter API configuration.
+
+    Returns:
+        (is_valid, error_message)
+    """
+    if not OPENROUTER_API_KEY:
+        return False, "OPENROUTER_API_KEY not set in environment or .env file"
+    return True, None
+
+
+def validate_model_registry() -> tuple[bool, str | None]:
+    """Validate that all models in the registry are free.
+
+    Returns:
+        (is_valid, error_message)
+    """
+    for m in MODEL_REGISTRY:
+        if not m.is_free:
+            return False, f"Model {m.model_id} is not marked as free"
+        if m.provider == "openrouter" and not m.model_id.endswith(":free"):
+            return False, f"OpenRouter model {m.model_id} missing :free suffix"
     return True, None

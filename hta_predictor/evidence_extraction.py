@@ -1,6 +1,6 @@
 """LLM-based evidence extraction for NICE HTA documents.
 
-Uses Gemini with structured output to extract atomic, source-grounded evidence items.
+Uses Gemini/OpenRouter with structured output to extract atomic, source-grounded evidence items.
 """
 
 from __future__ import annotations
@@ -10,28 +10,24 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-import google.generativeai as genai
-
 from .classification import ClassifiedDocument
 from .config import (
     EVIDENCE_FIELDS_BY_DOC_TYPE,
     EVIDENCE_MAX_QUOTE_LENGTH,
-    EVIDENCE_MAX_PAGES_PER_DOC,
     EVIDENCE_MIN_CONFIDENCE,
     EXTRACTION_BATCH_SIZE,
-    GEMINI_API_KEY,
     GEMINI_MAX_RETRIES,
-    GEMINI_MAX_TOKENS,
     GEMINI_MODEL,
     GEMINI_RETRY_DELAY_SECONDS,
-    GEMINI_TEMPERATURE,
     GEMINI_TIMEOUT_SECONDS,
-    GEMINI_MODEL_EXCLUDED,
+    MODEL_REGISTRY,
+    ModelConfig,
     ORCHESTRATOR_COOLDOWN_SECONDS,
     ORCHESTRATOR_MAX_MODEL_RETRIES,
     validate_gemini_config,
 )
 from .evidence_utils import is_meaningful_quote, truncate_quote, verify_quote_detailed
+from .llm_client import LLMClient, GeminiClient, OpenRouterClient, create_client
 from .models import EvidenceItem, EvidenceStatus, ExtractionMethod, PageRecord
 
 
@@ -196,95 +192,81 @@ Rules:
 
 
 # ---------------------------------------------------------------------------
-# Gemini Client with Retry Logic
+# LLM Client Wrapper (backward-compatible alias)
 # ---------------------------------------------------------------------------
 
 class GeminiExtractor:
-    """Gemini LLM client for structured evidence extraction."""
+    """Backward-compatible wrapper around LLM clients.
 
-    def __init__(self, model_name: str | None = None):
-        valid, error = validate_gemini_config()
-        if not valid:
-            raise RuntimeError(f"Gemini configuration invalid: {error}")
+    Maintains the same interface as the original GeminiExtractor but delegates
+    to the new LLMClient implementations.
+    """
 
+    def __init__(self, model_name: str | None = None, provider: str | None = None):
         self.model_name = model_name or GEMINI_MODEL
-        genai.configure(api_key=GEMINI_API_KEY)
-        self.model = genai.GenerativeModel(
-            self.model_name,
-            generation_config=genai.GenerationConfig(
-                temperature=GEMINI_TEMPERATURE,
-                max_output_tokens=GEMINI_MAX_TOKENS,
-                response_mime_type="application/json",
-            ),
-        )
+
+        # Auto-detect provider from model name if not specified
+        if provider is None:
+            if self.model_name.startswith("gemini"):
+                provider = "gemini"
+            else:
+                provider = "openrouter"
+
+        self.provider = provider
+        self._client = create_client(provider, self.model_name)
 
     def extract(self, prompt: str) -> list[dict[str, Any]]:
-        """Call Gemini with retry logic and return parsed JSON list."""
+        """Call LLM with retry logic and return parsed JSON list."""
         last_error = None
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ]
 
         for attempt in range(GEMINI_MAX_RETRIES):
             try:
-                response = self.model.generate_content(
-                    [SYSTEM_PROMPT, prompt],
-                    request_options={"timeout": GEMINI_TIMEOUT_SECONDS},
-                )
-
-                if not response.text:
-                    raise ValueError("Empty response from Gemini")
-
-                # Parse JSON response
-                data = json.loads(response.text)
-
+                data = self._client.generate_json(messages, timeout=GEMINI_TIMEOUT_SECONDS)
                 if not isinstance(data, list):
                     raise ValueError(f"Expected JSON array, got {type(data)}")
-
                 return data
-
             except json.JSONDecodeError as e:
-                last_error = f"JSON decode error: {e}. Response: {response.text[:500] if 'response' in locals() else 'N/A'}"
+                last_error = f"JSON decode error: {e}"
             except Exception as e:
                 last_error = f"{type(e).__name__}: {e}"
 
             if attempt < GEMINI_MAX_RETRIES - 1:
                 time.sleep(GEMINI_RETRY_DELAY_SECONDS * (attempt + 1))
 
-        raise RuntimeError(f"Gemini extraction failed after {GEMINI_MAX_RETRIES} attempts: {last_error}")
+        raise RuntimeError(f"LLM extraction failed after {GEMINI_MAX_RETRIES} attempts: {last_error}")
 
     def extract_batch(self, prompt: str) -> dict[str, list[dict[str, Any]]]:
-        """Call Gemini with retry logic and return parsed JSON dict keyed by document_id."""
+        """Call LLM with retry logic and return parsed JSON dict keyed by document_id."""
         last_error = None
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ]
 
         for attempt in range(GEMINI_MAX_RETRIES):
             try:
-                response = self.model.generate_content(
-                    [SYSTEM_PROMPT, prompt],
-                    request_options={"timeout": GEMINI_TIMEOUT_SECONDS},
-                )
-
-                if not response.text:
-                    raise ValueError("Empty response from Gemini")
-
-                data = json.loads(response.text)
-
+                data = self._client.generate_json(messages, timeout=GEMINI_TIMEOUT_SECONDS)
                 if not isinstance(data, dict):
                     raise ValueError(f"Expected JSON dict, got {type(data)}")
 
-                # Validate structure: each value must be a list
                 for doc_id, items in data.items():
                     if not isinstance(items, list):
                         raise ValueError(f"Expected list for document {doc_id}, got {type(items)}")
 
                 return data
-
             except json.JSONDecodeError as e:
-                last_error = f"JSON decode error: {e}. Response: {response.text[:500] if 'response' in locals() else 'N/A'}"
+                last_error = f"JSON decode error: {e}"
             except Exception as e:
                 last_error = f"{type(e).__name__}: {e}"
 
             if attempt < GEMINI_MAX_RETRIES - 1:
                 time.sleep(GEMINI_RETRY_DELAY_SECONDS * (attempt + 1))
 
-        raise RuntimeError(f"Gemini batch extraction failed after {GEMINI_MAX_RETRIES} attempts: {last_error}")
+        raise RuntimeError(f"LLM batch extraction failed after {GEMINI_MAX_RETRIES} attempts: {last_error}")
 
 
 # ---------------------------------------------------------------------------
@@ -328,57 +310,60 @@ class BatchResult:
 
 
 class ModelOrchestrator:
-    """Manages multi-model failover for Gemini extraction.
+    """Manages multi-model failover for evidence extraction.
 
     Handles:
-    - Model priority queue with cooldown tracking
+    - Multi-provider model priority queue (Gemini + OpenRouter)
     - Rate limit detection (429) with exponential backoff
     - 404 model unavailable detection
     - Authentication error detection (stops cascade)
     - Batch-level model tracking
+    - Free-only model enforcement
     """
 
     def __init__(
         self,
-        model_priority: list[str] | None = None,
-        model_fallbacks: list[str] | None = None,
+        model_registry: list[ModelConfig] | None = None,
         on_log=None,
     ):
-        from .config import GEMINI_MODEL_PRIORITY, GEMINI_MODEL_FALLBACKS
-
-        self.model_priority = model_priority or GEMINI_MODEL_PRIORITY
-        self.model_fallbacks = model_fallbacks or GEMINI_MODEL_FALLBACKS
+        self.model_registry = model_registry or MODEL_REGISTRY
         self.on_log = on_log
 
-        # Build full model queue: priority + fallbacks
-        self._all_models = list(self.model_priority) + list(self.model_fallbacks)
+        # Build ordered model list from registry (sorted by tier, then enabled)
+        enabled_models = [m for m in self.model_registry if m.enabled]
+        enabled_models.sort(key=lambda m: m.tier)
+        self._models = enabled_models
 
         # Cooldown tracking per model
         self._cooldowns: dict[str, ModelCooldown] = {}
-        for m in self._all_models:
-            self._cooldowns[m] = ModelCooldown(model_name=m)
+        for m in self._models:
+            self._cooldowns[m.model_id] = ModelCooldown(model_name=m.model_id)
 
         # Track which models are permanently unavailable
-        self._unavailable_models: set[str] = set(GEMINI_MODEL_EXCLUDED)
+        self._unavailable_models: set[str] = set()
 
-        # Cache of initialized extractors per model
-        self._extractors: dict[str, GeminiExtractor] = {}
+        # Cache of initialized clients per model
+        self._clients: dict[str, LLMClient] = {}
+
+        # Model config lookup
+        self._model_configs: dict[str, ModelConfig] = {m.model_id: m for m in self._models}
 
     def _log(self, msg: str) -> None:
         if self.on_log:
             self.on_log(msg)
 
-    def _get_extractor(self, model_name: str) -> GeminiExtractor:
-        """Get or create a GeminiExtractor for a specific model."""
-        if model_name not in self._extractors:
-            self._extractors[model_name] = GeminiExtractor(model_name=model_name)
-        return self._extractors[model_name]
+    def _get_client(self, model_id: str) -> LLMClient:
+        """Get or create an LLM client for a specific model."""
+        if model_id not in self._clients:
+            config = self._model_configs[model_id]
+            self._clients[model_id] = create_client(config.provider, config.model_id)
+        return self._clients[model_id]
 
-    def _is_model_usable(self, model_name: str) -> bool:
+    def _is_model_usable(self, model_id: str) -> bool:
         """Check if a model is available (not excluded, not on cooldown)."""
-        if model_name in self._unavailable_models:
+        if model_id in self._unavailable_models:
             return False
-        cooldown = self._cooldowns.get(model_name)
+        cooldown = self._cooldowns.get(model_id)
         if cooldown and not cooldown.is_available:
             return False
         return True
@@ -415,8 +400,8 @@ class ModelOrchestrator:
         doc_ids = [doc.document_id for doc, _ in documents]
         start_time = time.time()
 
-        # Try primary models first, then fallbacks
-        models_to_try = [m for m in self._all_models if self._is_model_usable(m)]
+        # Try models in priority order
+        models_to_try = [m for m in self._models if self._is_model_usable(m.model_id)]
 
         if not models_to_try:
             return BatchResult(
@@ -428,23 +413,24 @@ class ModelOrchestrator:
                 error="All models unavailable",
             )
 
-        for model_name in models_to_try:
-            extractor = self._get_extractor(model_name)
+        for model_config in models_to_try:
+            model_id = model_config.model_id
+            client = self._get_client(model_id)
 
             for attempt in range(ORCHESTRATOR_MAX_MODEL_RETRIES):
                 try:
-                    self._log(f"    Trying {model_name} (attempt {attempt + 1})")
+                    self._log(f"    Trying {model_id} ({model_config.provider}, attempt {attempt + 1})")
                     batch_start = time.time()
 
-                    batch_results = extract_evidence_from_batch(documents, extractor, raise_on_error=True)
+                    batch_results = extract_evidence_from_batch(documents, client, raise_on_error=True, context_limit=model_config.context_limit)
 
                     latency = time.time() - batch_start
-                    self._cooldowns[model_name].mark_success()
+                    self._cooldowns[model_id].mark_success()
 
                     return BatchResult(
                         batch_id=batch_id,
                         document_ids=doc_ids,
-                        model=model_name,
+                        model=model_id,
                         attempt=attempt + 1,
                         status="success",
                         results=batch_results,
@@ -455,25 +441,25 @@ class ModelOrchestrator:
                     error_type = self._classify_error(e)
 
                     if error_type == "auth_error":
-                        self._log(f"    AUTH ERROR on {model_name}: {e}")
-                        self._unavailable_models.add(model_name)
+                        self._log(f"    AUTH ERROR on {model_id}: {e}")
+                        self._unavailable_models.add(model_id)
                         break  # Stop cascade, don't try other models
 
                     if error_type == "unavailable":
-                        self._log(f"    Model {model_name} unavailable: {e}")
-                        self._cooldowns[model_name].mark_permanently_unavailable()
+                        self._log(f"    Model {model_id} unavailable: {e}")
+                        self._cooldowns[model_id].mark_permanently_unavailable()
                         break  # Move to next model
 
                     if error_type == "rate_limit":
                         cooldown = ORCHESTRATOR_COOLDOWN_SECONDS * (2 ** attempt)
-                        self._log(f"    Rate limited on {model_name}, cooldown {cooldown:.0f}s")
-                        self._cooldowns[model_name].mark_limited(cooldown)
+                        self._log(f"    Rate limited on {model_id}, cooldown {cooldown:.0f}s")
+                        self._cooldowns[model_id].mark_limited(cooldown)
                         if attempt < ORCHESTRATOR_MAX_MODEL_RETRIES - 1:
                             time.sleep(min(cooldown, 10.0))  # Cap sleep at 10s
                         continue  # Retry same model
 
                     # Unknown or malformed error — retry
-                    self._log(f"    Error on {model_name}: {e}")
+                    self._log(f"    Error on {model_id}: {e}")
                     if attempt < ORCHESTRATOR_MAX_MODEL_RETRIES - 1:
                         time.sleep(GEMINI_RETRY_DELAY_SECONDS * (attempt + 1))
 
@@ -489,63 +475,89 @@ class ModelOrchestrator:
         )
 
     def get_model_usage(self) -> dict[str, int]:
-        """Return count of extractors created per model (for reporting)."""
-        return {m: 1 for m in self._extractors}
+        """Return count of clients created per model (for reporting)."""
+        return {m: 1 for m in self._clients}
 
     def get_available_models(self) -> list[str]:
-        """Return list of currently available models."""
-        return [m for m in self._all_models if self._is_model_usable(m)]
+        """Return list of currently available model IDs."""
+        return [m.model_id for m in self._models if self._is_model_usable(m.model_id)]
+
+    def reset_cooldowns(self) -> None:
+        """Reset all model cooldowns so they can be retried fresh."""
+        for cooldown in self._cooldowns.values():
+            if cooldown.unavailable_until != float("inf"):
+                cooldown.unavailable_until = 0.0
+                cooldown.consecutive_failures = 0
 
 
 # ---------------------------------------------------------------------------
 # Page Selection Strategy
 # ---------------------------------------------------------------------------
 
+def _estimate_tokens(text: str) -> int:
+    """Estimate token count for text (roughly 4 chars per token for English)."""
+    return len(text) // 4
+
+
 def select_pages_for_extraction(
     pages: list[PageRecord],
     doc: ClassifiedDocument,
-    max_pages: int = EVIDENCE_MAX_PAGES_PER_DOC,
+    max_tokens: int = 800_000,
+    prompt_overhead_tokens: int = 2_000,
 ) -> list[PageRecord]:
-    """Select the most relevant pages for evidence extraction.
+    """Select pages for evidence extraction, respecting token budget.
 
-    Strategy:
-    1. Prioritize pages with HTA-relevant keywords
-    2. Respect max_pages limit
-    3. Always include first and last pages (often contain summary/recommendations)
+    Args:
+        pages: All page records for the document.
+        doc: Classified document metadata.
+        max_tokens: Maximum tokens for page content (default 800K, leaving room
+                    for prompt template and response).
+        prompt_overhead_tokens: Estimated tokens for prompt template overhead.
+
+    Returns:
+        Selected pages that fit within the token budget.
     """
-    if len(pages) <= max_pages:
-        return [p for p in pages if p.text.strip()]
+    text_pages = [p for p in pages if p.text.strip()]
 
-    # Score pages by relevance
-    hta_keywords = [
-        "recommend", "recommendation", "population", "intervention", "comparator",
-        "clinical", "effectiveness", "efficacy", "benefit", "outcome", "trial",
-        "economic", "icer", "cost", "resource", "qaly", "cost-effective",
-        "uncertainty", "limitation", "subgroup", "duration", "follow-up",
-        "real-world", "commercial", "discount", "arrangement", "price",
-        "scope", "indication", "contraindication", "adverse", "safety",
-    ]
+    if not text_pages:
+        return []
 
-    scored_pages = []
-    for p in pages:
-        if not p.text.strip():
-            continue
-        text_lower = p.text.lower()
-        score = sum(1 for kw in hta_keywords if kw in text_lower)
-        # Boost first and last pages
-        if p.page_number == 1:
-            score += 5
-        if p.page_number == pages[-1].page_number:
-            score += 3
-        scored_pages.append((score, p))
+    # Calculate available budget for page content
+    available_tokens = max_tokens - prompt_overhead_tokens
 
-    # Sort by score descending, then by page number
-    scored_pages.sort(key=lambda x: (-x[0], x[1].page_number))
+    # Estimate total tokens for all pages
+    total_tokens = sum(_estimate_tokens(p.text) for p in text_pages)
 
-    # Take top pages
-    selected = [p for _, p in scored_pages[:max_pages]]
-    # Ensure sorted by page number for readability
+    # If all pages fit, return them all
+    if total_tokens <= available_tokens:
+        return text_pages
+
+    # Otherwise, select pages that fit within budget
+    # Prioritize: first page always included, then by text density (chars/page)
+    selected = []
+    used_tokens = 0
+
+    # Always include first page
+    if text_pages:
+        first_page = text_pages[0]
+        first_tokens = _estimate_tokens(first_page.text)
+        if first_tokens <= available_tokens:
+            selected.append(first_page)
+            used_tokens += first_tokens
+
+    # Sort remaining pages by text length (shorter first to maximize coverage)
+    remaining = text_pages[1:]
+    remaining.sort(key=lambda p: len(p.text))
+
+    for page in remaining:
+        page_tokens = _estimate_tokens(page.text)
+        if used_tokens + page_tokens <= available_tokens:
+            selected.append(page)
+            used_tokens += page_tokens
+
+    # Sort selected pages by page number for consistent output
     selected.sort(key=lambda p: p.page_number)
+
     return selected
 
 
@@ -717,6 +729,7 @@ def extract_evidence_from_document(
     doc: ClassifiedDocument,
     pages: list[PageRecord],
     extractor: GeminiExtractor | None = None,
+    context_limit: int = 800_000,
 ) -> ExtractionResult:
     """Extract evidence from a single classified document."""
     result = ExtractionResult(document_id=doc.document_id)
@@ -728,7 +741,7 @@ def extract_evidence_from_document(
         return result
 
     # Select pages
-    selected_pages = select_pages_for_extraction(pages, doc)
+    selected_pages = select_pages_for_extraction(pages, doc, max_tokens=context_limit)
     result.pages_processed = len(selected_pages)
 
     if not selected_pages:
@@ -765,16 +778,18 @@ def extract_evidence_from_document(
 
 def extract_evidence_from_batch(
     documents: list[tuple[ClassifiedDocument, list[PageRecord]]],
-    extractor: GeminiExtractor | None = None,
+    extractor: GeminiExtractor | LLMClient | None = None,
     raise_on_error: bool = False,
+    context_limit: int = 800_000,
 ) -> list[ExtractionResult]:
-    """Extract evidence from multiple documents in a single Gemini call.
+    """Extract evidence from multiple documents in a single LLM call.
 
     Args:
         documents: List of (doc, pages) tuples. Typically 2 documents.
-        extractor: Reusable GeminiExtractor instance.
+        extractor: Reusable GeminiExtractor or LLMClient instance.
         raise_on_error: If True, re-raise transport/API errors (for orchestrator failover).
                         If False, catch errors and return ExtractionResults with errors (default).
+        context_limit: Maximum tokens for page content (default 800K).
 
     Returns:
         List of ExtractionResult, one per document, in the same order as input.
@@ -782,8 +797,16 @@ def extract_evidence_from_batch(
     if not documents:
         return []
 
+    # Wrap raw LLMClient in GeminiExtractor if needed
     if extractor is None:
         extractor = GeminiExtractor()
+    elif isinstance(extractor, (GeminiClient, OpenRouterClient)):
+        # Wrap raw LLMClient in GeminiExtractor for backward compatibility
+        wrapper = GeminiExtractor.__new__(GeminiExtractor)
+        wrapper.model_id = extractor.model_id
+        wrapper.provider = extractor.provider
+        wrapper._client = extractor
+        extractor = wrapper
 
     # Prepare data: select pages and determine target fields for each doc
     prepared: list[tuple[ClassifiedDocument, list[PageRecord], list[str]]] = []
@@ -798,7 +821,7 @@ def extract_evidence_from_batch(
             results.append(result)
             continue
 
-        selected_pages = select_pages_for_extraction(pages, doc)
+        selected_pages = select_pages_for_extraction(pages, doc, max_tokens=context_limit)
         result.pages_processed = len(selected_pages)
 
         if not selected_pages:

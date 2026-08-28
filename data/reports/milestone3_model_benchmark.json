@@ -1,0 +1,490 @@
+{
+  "generated_at": "2026-08-23T08:45:05Z",
+  "benchmark_docs": [
+    "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
+    "a3b0f11eb7d800d7e3b7bbafd8632fe5d5a318543de38f147350b4d6cd9a896b",
+    "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+    "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+    "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+    "f9f5e08d7777cf8e0943959105cb3a30ca73ec70d5030ed9ffead36c2f11067f",
+    "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+    "9386802f8b196db82e617e248d15b3bce3e43a9cf15f8d81128b6818984ddb0a",
+    "8c970fc124b264e571ecf64d24a7fe3032f816075111020074fb6826c5712b2d",
+    "2be4067f6ee89b0fe7940e08f5b4df95319b36492807e27640ad07391a97e133"
+  ],
+  "models": [
+    {
+      "model": "gemini-3.7-flash",
+      "provider": "gemini",
+      "total_batches": 5,
+      "total_api_calls": 5,
+      "total_evidence_items": 22,
+      "verified_items": 18,
+      "unverified_items": 0,
+      "conflict_items": 4,
+      "review_items": 2,
+      "failed_batches": 0,
+      "failed_documents": 0,
+      "total_latency_seconds": 68.12081861495972,
+      "avg_latency_per_batch": 13.624163722991943,
+      "by_field": {
+        "recommendation": 1,
+        "patient_population": 2,
+        "intervention": 1,
+        "comparator": 1,
+        "magnitude_of_benefit": 2,
+        "icer": 3,
+        "costs": 3,
+        "resource_use": 2,
+        "uncertainty": 2,
+        "evidence_duration": 1,
+        "clinical_effectiveness": 1,
+        "economic_evidence": 1,
+        "subgroup_information": 1,
+        "real_world_evidence": 1
+      },
+      "document_results": [
+        {
+          "document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 22.75373897s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 22\n}\n]"
+          ],
+          "pages_processed": 918,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "a3b0f11eb7d800d7e3b7bbafd8632fe5d5a318543de38f147350b4d6cd9a896b",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 22.75373897s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 22\n}\n]"
+          ],
+          "pages_processed": 921,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 13.71247816s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 13\n}\n]"
+          ],
+          "pages_processed": 613,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 13.71247816s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 13\n}\n]"
+          ],
+          "pages_processed": 558,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 5.218826392s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 5\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "f9f5e08d7777cf8e0943959105cb3a30ca73ec70d5030ed9ffead36c2f11067f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 5.218826392s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 5\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 56.299878274s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 56\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "9386802f8b196db82e617e248d15b3bce3e43a9cf15f8d81128b6818984ddb0a",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.7-flash\nPlease retry in 56.299878274s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.7-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 56\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "8c970fc124b264e571ecf64d24a7fe3032f816075111020074fb6826c5712b2d",
+          "document_type": "final_appraisal_determination",
+          "evidence_count": 12,
+          "review_count": 0,
+          "verified_count": 10,
+          "errors": [],
+          "pages_processed": 158,
+          "verified_quotes": 12,
+          "quote_verification_rate": 1.0
+        },
+        {
+          "document_id": "2be4067f6ee89b0fe7940e08f5b4df95319b36492807e27640ad07391a97e133",
+          "document_type": "committee_papers",
+          "evidence_count": 10,
+          "review_count": 2,
+          "verified_count": 8,
+          "errors": [],
+          "pages_processed": 160,
+          "verified_quotes": 10,
+          "quote_verification_rate": 1.0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "provider": "gemini",
+      "total_batches": 5,
+      "total_api_calls": 5,
+      "total_evidence_items": 10,
+      "verified_items": 8,
+      "unverified_items": 0,
+      "conflict_items": 2,
+      "review_items": 9,
+      "failed_batches": 0,
+      "failed_documents": 0,
+      "total_latency_seconds": 72.83643388748169,
+      "avg_latency_per_batch": 14.567286777496339,
+      "by_field": {
+        "recommendation": 1,
+        "patient_population": 2,
+        "intervention": 1,
+        "clinical_effectiveness": 2,
+        "costs": 1,
+        "resource_use": 1,
+        "evidence_duration": 1,
+        "real_world_evidence": 1
+      },
+      "document_results": [
+        {
+          "document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 17.064815913s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 17\n}\n]"
+          ],
+          "pages_processed": 918,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "a3b0f11eb7d800d7e3b7bbafd8632fe5d5a318543de38f147350b4d6cd9a896b",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 17.064815913s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 17\n}\n]"
+          ],
+          "pages_processed": 921,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 8.384289784s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 8\n}\n]"
+          ],
+          "pages_processed": 613,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 8.384289784s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 8\n}\n]"
+          ],
+          "pages_processed": 558,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 59.452754018s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 59\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "f9f5e08d7777cf8e0943959105cb3a30ca73ec70d5030ed9ffead36c2f11067f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 59.452754018s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 59\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 48.722305693s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 48\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "9386802f8b196db82e617e248d15b3bce3e43a9cf15f8d81128b6818984ddb0a",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.6-flash\nPlease retry in 48.722305693s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.6-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 48\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "8c970fc124b264e571ecf64d24a7fe3032f816075111020074fb6826c5712b2d",
+          "document_type": "final_appraisal_determination",
+          "evidence_count": 8,
+          "review_count": 1,
+          "verified_count": 6,
+          "errors": [],
+          "pages_processed": 158,
+          "verified_quotes": 8,
+          "quote_verification_rate": 1.0
+        },
+        {
+          "document_id": "2be4067f6ee89b0fe7940e08f5b4df95319b36492807e27640ad07391a97e133",
+          "document_type": "committee_papers",
+          "evidence_count": 2,
+          "review_count": 8,
+          "verified_count": 2,
+          "errors": [],
+          "pages_processed": 160,
+          "verified_quotes": 2,
+          "quote_verification_rate": 1.0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "provider": "gemini",
+      "total_batches": 5,
+      "total_api_calls": 5,
+      "total_evidence_items": 26,
+      "verified_items": 16,
+      "unverified_items": 0,
+      "conflict_items": 10,
+      "review_items": 9,
+      "failed_batches": 0,
+      "failed_documents": 0,
+      "total_latency_seconds": 78.68357968330383,
+      "avg_latency_per_batch": 15.736715936660767,
+      "by_field": {
+        "recommendation": 1,
+        "patient_population": 2,
+        "intervention": 1,
+        "comparator": 1,
+        "clinical_effectiveness": 2,
+        "magnitude_of_benefit": 2,
+        "icer": 2,
+        "costs": 4,
+        "resource_use": 2,
+        "uncertainty": 4,
+        "evidence_duration": 1,
+        "subgroup_information": 2,
+        "real_world_evidence": 2
+      },
+      "document_results": [
+        {
+          "document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 4.078285129s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 4\n}\n]"
+          ],
+          "pages_processed": 918,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "a3b0f11eb7d800d7e3b7bbafd8632fe5d5a318543de38f147350b4d6cd9a896b",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 4.078285129s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 4\n}\n]"
+          ],
+          "pages_processed": 921,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 55.137703576s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 55\n}\n]"
+          ],
+          "pages_processed": 613,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 55.137703576s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 55\n}\n]"
+          ],
+          "pages_processed": 558,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
+          "document_type": "appraisal_consultation_document",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 46.516446078s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 46\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "f9f5e08d7777cf8e0943959105cb3a30ca73ec70d5030ed9ffead36c2f11067f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 46.516446078s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 46\n}\n]"
+          ],
+          "pages_processed": 538,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 37.91676465s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 37\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "9386802f8b196db82e617e248d15b3bce3e43a9cf15f8d81128b6818984ddb0a",
+          "document_type": "committee_papers",
+          "evidence_count": 0,
+          "review_count": 0,
+          "verified_count": 0,
+          "errors": [
+            "LLM batch extraction failed: LLM batch extraction failed after 3 attempts: ResourceExhausted: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash\nPlease retry in 37.91676465s. [links {\n  description: \"Learn more about Gemini API quotas\"\n  url: \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n}\n, violations {\n  quota_metric: \"generativelanguage.googleapis.com/generate_content_free_tier_input_token_count\"\n  quota_id: \"GenerateContentInputTokensPerModelPerMinute-FreeTier\"\n  quota_dimensions {\n    key: \"model\"\n    value: \"gemini-3.5-flash\"\n  }\n  quota_dimensions {\n    key: \"location\"\n    value: \"global\"\n  }\n  quota_value: 250000\n}\n, retry_delay {\n  seconds: 37\n}\n]"
+          ],
+          "pages_processed": 466,
+          "verified_quotes": 0,
+          "quote_verification_rate": 0
+        },
+        {
+          "document_id": "8c970fc124b264e571ecf64d24a7fe3032f816075111020074fb6826c5712b2d",
+          "document_type": "final_appraisal_determination",
+          "evidence_count": 14,
+          "review_count": 5,
+          "verified_count": 10,
+          "errors": [],
+          "pages_processed": 158,
+          "verified_quotes": 14,
+          "quote_verification_rate": 1.0
+        },
+        {
+          "document_id": "2be4067f6ee89b0fe7940e08f5b4df95319b36492807e27640ad07391a97e133",
+          "document_type": "committee_papers",
+          "evidence_count": 12,
+          "review_count": 4,
+          "verified_count": 6,
+          "errors": [],
+          "pages_processed": 160,
+          "verified_quotes": 12,
+          "quote_verification_rate": 1.0
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

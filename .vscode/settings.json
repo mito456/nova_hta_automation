@@ -1,0 +1,64 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^python -m pytest tests/test_retrieval_contracts\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest tests/test_retrieval_contracts\\.py tests/test_similarity\\.py tests/test_query_builder\\.py tests/test_fusion\\.py tests/test_diversity\\.py tests/test_lancedb_store\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest tests/test_retrieval_contracts\\.py tests/test_lancedb_store\\.py tests/test_similarity\\.py tests/test_query_builder\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest tests/test_retrieval_end_to_end\\.py tests/test_retrieval_contracts\\.py tests/test_lancedb_store\\.py tests/test_similarity\\.py tests/test_query_builder\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -c \"import importlib\\.util; print\\('lancedb_installed=' \\+ str\\(importlib\\.util\\.find_spec\\('lancedb'\\) is not None\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest tests/test_retrieval_contracts\\.py tests/test_retrieval_end_to_end\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^C:/Python313/python\\.exe scripts/build_lancedb_index\\.py --index data/lancedb_test$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^& 'c:/Users/Lenovo/OneDrive/Documents/novo_pipeline/\\.venv/Scripts/python\\.exe' -c \"from hta_predictor\\.retrieval\\.normalisation import normalize_asset; from pydantic import ValidationError; cases=\\[\\('bmi operator',\\{'asset_name':'x','bmi_threshold':\\{'value':35,'unit':'kg/m2','operator':'>='\\}\\}\\),\\('safety summary',\\{'asset_name':'x','safety_profile':\\{'summary':'ok','status':'preliminary'\\}\\}\\)\\];\nfor label, value in cases:\n try: normalize_asset\\(value\\); print\\(label, 'accepted'\\)\n except ValidationError as error: print\\(label, 'rejected:', error\\.errors\\(\\)\\[0\\]\\['loc'\\], error\\.errors\\(\\)\\[0\\]\\['type'\\]\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^C:/Python313/python\\.exe -m pytest tests/test_retrieval_contracts\\.py tests/test_retrieval_end_to_end\\.py tests/test_similarity\\.py tests/test_query_builder\\.py tests/test_fusion\\.py tests/test_diversity\\.py tests/test_lancedb_store\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^C:/Python313/python\\.exe -c \"import json; from pathlib import Path; from hta_predictor\\.retrieval\\.materializer import materialize_rows; root=Path\\('\\.'\\); records=\\[json\\.loads\\(p\\.read_text\\(encoding='utf-8'\\)\\) for p in sorted\\(\\(root/'data/records'\\)\\.glob\\('\\*_extraction\\.json'\\)\\)\\]; read=lambda p:\\[json\\.loads\\(x\\) for x in p\\.read_text\\(encoding='utf-8'\\)\\.splitlines\\(\\) if x\\.strip\\(\\)\\]; cases, passages=materialize_rows\\(records, read\\(root/'data/classification_verified\\.jsonl'\\), read\\(root/'data/pages\\.jsonl'\\), read\\(root/'data/documents\\.jsonl'\\)\\); print\\(len\\(cases\\), len\\(passages\\), sum\\(bool\\(p\\.source_file\\) for p in passages\\), sum\\(p\\.is_pre_decision is False for p in passages\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^C:/Python313/python\\.exe -m pytest$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -c \"import lancedb; print\\(lancedb\\.__version__\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -c \"import json; from pathlib import Path; from hta_predictor\\.retrieval\\.contracts import AssetInput, EvidencePacket; from hta_predictor\\.retrieval\\.normalisation import CORE_FIELDS; asset=AssetInput\\.model_validate_json\\(Path\\('asset_input\\.json'\\)\\.read_text\\(encoding='utf-8'\\)\\); print\\(len\\(CORE_FIELDS\\), all\\(getattr\\(asset, field\\) is not None for field in CORE_FIELDS\\), asset\\.icer\\.value, asset\\.icer\\.status, asset\\.stopping_rule\\.value\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m pytest tests/test_retrieve_example_demo\\.py tests/test_retrieval_contracts\\.py; python -c \"from pathlib import Path; from hta_predictor\\.retrieval\\.contracts import AssetInput; from hta_predictor\\.retrieval\\.normalisation import CORE_FIELDS; asset=AssetInput\\.model_validate_json\\(Path\\('asset_input\\.json'\\)\\.read_text\\(encoding='utf-8'\\)\\); print\\('fields=', len\\(CORE_FIELDS\\), 'complete=', all\\(getattr\\(asset, field\\) is not None for field in CORE_FIELDS\\), 'icer=', asset\\.icer\\.value, asset\\.icer\\.status, 'stopping_rule=', asset\\.stopping_rule\\.value\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

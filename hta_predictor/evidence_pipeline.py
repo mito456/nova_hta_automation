@@ -13,6 +13,7 @@ Supports incremental processing:
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,6 +25,7 @@ from .config import (
     GEMINI_MODEL,
     PROJECT_ROOT,
     VERSION,
+    BATCH_DELAY_SECONDS,
 )
 from .evidence_extraction import (
     BatchResult,
@@ -333,6 +335,13 @@ def run_extraction_pipeline(
 
         # Track model usage
         model_usage[batch_result.model] = model_usage.get(batch_result.model, 0) + 1
+
+        # Delay between batches and reset cooldowns for fresh attempts
+        if batch_num < total_batches:
+            if on_log:
+                on_log(f"    Waiting {BATCH_DELAY_SECONDS}s before next batch...")
+            time.sleep(BATCH_DELAY_SECONDS)
+            orchestrator.reset_cooldowns()
 
         if batch_result.status == "failed":
             for doc in batch_doc_order:
