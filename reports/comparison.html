@@ -1,0 +1,272 @@
+<title>Five Obesity Appraisals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --paper:#FBFBF9; --card:#FFFFFF; --sunk:#F2F2EE;
+  --ink:#12171C; --ink-2:#39424B; --slate:#5A6570; --slate-2:#8A939C;
+  --line:#DEDED7; --line-2:#EAEAE4;
+  --accent:#0F6E63; --accent-soft:#E4F0EE;
+  --amber:#A9701A; --amber-soft:#F7EEDC;
+  --rust:#9C3B2E; --rust-soft:#F7E7E3;
+  --green:#2E6B4F; --green-soft:#E3EFE8;
+  --sans:"Public Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:"Newsreader",Iowan Old Style,Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+}}
+:root[data-theme="dark"]{
+  --paper:#111519; --card:#171C22; --sunk:#1D242B;
+  --ink:#EDEFF1; --ink-2:#C2C8CE; --slate:#98A1AA; --slate-2:#727C86;
+  --line:#2A323A; --line-2:#222A31;
+  --accent:#5FCFBE; --accent-soft:#16302E;
+  --amber:#D9A54E; --amber-soft:#312816;
+  --rust:#D98675; --rust-soft:#33201C;
+  --green:#6FBF95; --green-soft:#172C21;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px 96px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--sunk);padding:1.5px 5px;border-radius:3px}
+p{margin:0 0 14px} p:last-child{margin-bottom:0}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin:0}
+
+header.top{padding:56px 0 30px;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 0}
+header.top .sub{font-family:var(--serif);font-size:19.5px;color:var(--ink-2);max-width:62ch;margin:18px 0 0}
+.byline{display:flex;flex-wrap:wrap;gap:9px 24px;margin-top:22px;font-family:var(--mono);
+  font-size:12.5px;color:var(--slate)}
+.byline b{color:var(--ink);font-weight:700}
+
+section{margin-top:60px}
+.sec-h{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.sec-h h2{font-size:26px;letter-spacing:-.012em}
+.sec-h .note{font-size:13.5px;color:var(--slate);margin:7px 0 0;max-width:66ch}
+
+/* threshold scale */
+.scale{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 30px 22px}
+.axis{position:relative;height:26px;margin:0 0 4px}
+.axis .thr{position:absolute;top:0;bottom:-330px;width:2px;background:var(--rust);opacity:.55}
+.axis .thrlab{position:absolute;top:-4px;transform:translateX(-50%);font-family:var(--mono);
+  font-size:11px;font-weight:700;color:var(--rust);white-space:nowrap;background:var(--card);padding:0 6px}
+.bar-row{position:relative;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;
+  padding:11px 0;border-top:1px solid var(--line-2)}
+.bar-row .lab{font-size:13px;line-height:1.35}
+.bar-row .lab b{font-family:var(--mono);font-size:12px;display:block;color:var(--ink)}
+.bar-row .lab span{color:var(--slate);font-size:12px}
+.track{position:relative;height:22px}
+.bar{position:absolute;height:22px;border-radius:3px;display:flex;align-items:center;
+  padding:0 8px;font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap}
+.bar.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.bar.edge{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+.bar.no{background:var(--rust-soft);color:var(--rust);border:1px solid var(--rust)}
+.bar.ghost{background:transparent;color:var(--slate-2);border:1px dashed var(--slate-2)}
+.ticks{display:grid;grid-template-columns:190px 1fr;gap:16px;margin-top:6px}
+.ticks div:last-child{display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;color:var(--slate-2)}
+
+/* verdict chips */
+.pill{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:2.5px 7px;border-radius:3px;white-space:nowrap}
+.pill.yes{background:var(--green-soft);color:var(--green)}
+.pill.no{background:var(--rust-soft);color:var(--rust)}
+.pill.split{background:var(--amber-soft);color:var(--amber)}
+
+/* finding blocks */
+.find{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0;padding:20px 24px;margin-bottom:15px}
+.find h3{font-size:16px;font-family:var(--sans);font-weight:700;margin-bottom:7px}
+.find p{font-size:14.2px;color:var(--ink-2);max-width:72ch}
+.find .ev{margin-top:11px;padding:11px 14px;background:var(--sunk);border-radius:5px;
+  font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--ink-2);overflow-x:auto}
+.find .ev b{color:var(--ink)}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:12.8px;min-width:900px}
+th,td{text-align:left;padding:10px 13px;border-top:1px solid var(--line-2);vertical-align:top}
+th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700;
+  background:var(--sunk);border-top:0;position:sticky;top:0}
+td.p{font-family:var(--mono);font-size:11.5px;color:var(--ink);white-space:nowrap;font-weight:500}
+td.na{color:var(--slate-2);font-family:var(--mono);font-size:11px}
+tr.hdr td{background:var(--sunk);font-weight:700;border-top:2px solid var(--line)}
+
+.caveat{background:var(--rust-soft);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;
+  padding:20px 24px;margin-top:18px}
+.caveat h3{font-size:15.5px;font-family:var(--sans);font-weight:700;margin-bottom:7px}
+.caveat p{font-size:14px;color:var(--ink-2);max-width:72ch}
+.caveat p+p{margin-top:9px}
+
+footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;
+  color:var(--slate-2);font-family:var(--mono);line-height:1.75}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:680px){.wrap{padding:0 18px 64px}.bar-row,.ticks{grid-template-columns:1fr}
+  .axis .thr{display:none}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">Cross-appraisal comparison &middot; NICE obesity technology appraisals</p>
+  <h1>Five Obesity Appraisals</h1>
+  <p class="sub">Every NICE obesity decision with a published outcome, extracted against one fixed 15-parameter contract and laid side by side. Every value carries a verified quote from its source document.</p>
+  <p class="byline">
+    <span><b>5</b> appraisals</span><span><b>15</b> parameters each</span>
+    <span><b>75/75</b> quotes verified</span><span><b>87%</b> of cells reported</span>
+    <span><b>535</b> ICER estimates behind them</span>
+  </p>
+</header>
+
+<section>
+  <div class="sec-h">
+    <h2>Where the decision happens</h2>
+    <p class="note">All five committees stated the same acceptability threshold: <b>&pound;20,000 per QALY</b>. Not one used the &pound;20,000&ndash;&pound;30,000 upper band. Here is where each appraisal's ICER fell against it.</p>
+  </div>
+
+  <div class="scale">
+    <div class="axis">
+      <div class="thr" style="left:62.5%"></div>
+      <div class="thrlab" style="left:62.5%">&pound;20,000 threshold</div>
+    </div>
+
+    <div class="bar-row">
+      <div class="lab"><b>TA1152</b><span>Semaglutide &mdash; cardiovascular</span></div>
+      <div class="track"><div class="bar ok" style="left:21.5%;width:24.1%">&pound;6,878&ndash;14,594</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><b>TA664</b><span>Liraglutide</span></div>
+      <div class="track"><div class="bar ok" style="left:35.3%;width:7.1%">&pound;11,293&ndash;13,569</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><b>TA875</b><span>Semaglutide</span></div>
+      <div class="track"><div class="bar ok" style="left:46.3%;width:4.7%">&pound;14,827&ndash;16,337</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><b>TA1026</b><span>Tirzepatide &mdash; BMI&nbsp;&ge;35</span></div>
+      <div class="track"><div class="bar edge" style="left:66.8%;width:14%">&pound;21,372 &nbsp;recommended</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><b>TA494</b><span>Naltrexone&ndash;bupropion</span></div>
+      <div class="track"><div class="bar no" style="left:74.2%;width:15%">&pound;23,750 &nbsp;rejected</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="lab"><b>TA1026</b><span>Tirzepatide &mdash; BMI&nbsp;30&ndash;35</span></div>
+      <div class="track"><div class="bar no" style="left:89.7%;width:10%">&pound;28,697&ndash;29,810 &nbsp;declined</div></div>
+    </div>
+
+    <div class="ticks"><div></div><div>
+      <span>&pound;0</span><span>&pound;8k</span><span>&pound;16k</span><span>&pound;24k</span><span>&pound;32k</span>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>What the five decisions show</h2></div>
+
+  <div class="find">
+    <h3>The threshold is not a cliff &mdash; &pound;21,372 was accepted and &pound;23,750 was refused</h3>
+    <p>Both sit above the stated &pound;20,000. The gap between them is <b>&pound;2,378</b>. So the ICER alone does not decide it; what separated them was how certain the committee was, and how many people would be treated.</p>
+    <p>TA1026's committee accepted &pound;21,372 as <em>&ldquo;sufficiently close&rdquo;</em> because the EAG base case was deliberately conservative. TA494's refused &pound;23,750 citing <em>&ldquo;the uncertainty around the ICER, the potentially large patient population and long duration of treatment.&rdquo;</em></p>
+  </div>
+
+  <div class="find">
+    <h3>Restrictions are the lever, not the verdict</h3>
+    <p>NICE rarely says no outright. It narrows the population until the economics work &mdash; and the count of restrictions tracks how uncomfortable the committee was.</p>
+    <div class="ev">
+      TA1152 &nbsp;&pound;6,878&ndash;14,594 &nbsp;<b>2 restrictions</b> &nbsp;&middot;&nbsp; BMI floor 27<br>
+      TA875 &nbsp;&nbsp;&pound;14,827&ndash;16,337 &nbsp;<b>5 restrictions</b> &nbsp;&middot;&nbsp; BMI floor 30<br>
+      TA664 &nbsp;&nbsp;&pound;11,293&ndash;13,569 &nbsp;<b>7 restrictions</b> &nbsp;&middot;&nbsp; BMI floor 30, narrowed to 35 + biomarker + CV risk<br>
+      TA1026 &nbsp;&pound;21,372 &nbsp;<b>7 restrictions</b> &nbsp;&middot;&nbsp; BMI floor raised 30 &rarr; <b>35</b>, phased rollout
+    </div>
+    <p style="margin-top:11px">TA1026 is the clearest case: the company asked for BMI&nbsp;&ge;30, the ICER came back at &pound;28,697&ndash;29,810, and the committee moved the threshold to 35 &mdash; where the ICER fell to &pound;21,372 and became acceptable. <b>The restriction exists to buy the ICER down.</b></p>
+  </div>
+
+  <div class="find">
+    <h3>The one appraisal with a hard endpoint got the easiest ride</h3>
+    <p>Four of the five rest on <b>weight change</b>, a surrogate that then has to be extrapolated through risk equations to long-term outcomes &mdash; and every committee said that extrapolation was the main uncertainty.</p>
+    <p>TA1152 measured <b>major adverse cardiovascular events directly</b> (HR&nbsp;0.80, 95%&nbsp;CI&nbsp;0.72&ndash;0.90, in 17,604 people). It escaped the risk-equation argument entirely, and it returned the lowest ICER, the lowest BMI floor (27 rather than 30 or 35), the fewest restrictions, and the only recommendation with <em>no setting requirement at all</em>.</p>
+  </div>
+
+  <div class="find">
+    <h3>The rejected drug was weakest on three axes at once</h3>
+    <div class="ev">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>weight loss</b> &nbsp;&nbsp;&nbsp;<b>follow-up</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>ICER</b><br>
+      TA875 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&minus;14.8% &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;68 wk &nbsp;&nbsp;&nbsp;&pound;14,827<br>
+      TA1152 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&minus;9.39% &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;104 wk &nbsp;&nbsp;&nbsp;&nbsp;&pound;6,878<br>
+      TA664 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&mdash; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;156 wk &nbsp;&nbsp;&nbsp;&pound;11,293<br>
+      <b>TA494</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>&minus;6.1%</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>56 wk</b> &nbsp;&nbsp;&nbsp;<b>&pound;23,750</b>
+    </div>
+    <p style="margin-top:11px">Smallest effect, shortest trial, highest ICER. Its incremental QALY gain was <b>0.0434</b> &mdash; so small the committee noted that a further 0.009 QALYs would have brought it under &pound;20,000. Its innovation claim was <em>accepted</em>, and it was rejected anyway.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <h2>The full comparison</h2>
+    <p class="note">All 15 tier-1 parameters. <code>not reported</code> means the source documents were silent on it; <code>redacted</code> means the figure exists but was commercial-in-confidence.</p>
+  </div>
+  <div class="tw"><table>
+    <thead><tr>
+      <th style="width:150px">Parameter</th>
+      <th>TA664 Liraglutide</th><th>TA494 Naltrexone&ndash;bupropion</th>
+      <th>TA875 Semaglutide</th><th>TA1026 Tirzepatide</th><th>TA1152 Semaglutide CV</th>
+    </tr></thead>
+    <tbody>
+      <tr class="hdr"><td class="p">DECISION</td>
+        <td><span class="pill yes">recommended</span></td>
+        <td><span class="pill no">not recommended</span></td>
+        <td><span class="pill yes">recommended</span></td>
+        <td><span class="pill split">split by BMI</span></td>
+        <td><span class="pill yes">recommended</span></td></tr>
+      <tr><td class="p">restrictions</td><td>7</td><td>1</td><td>5</td><td>7</td><td>2</td></tr>
+
+      <tr><td class="p">development_phase</td><td>Phase 3a (SCALE, trial 1839)</td><td>Phase III (COR programme)</td><td>Phase III (STEP 1)</td><td>Phase 3 (SURMOUNT-1)</td><td>Phase 3 (SELECT)</td></tr>
+      <tr><td class="p">mechanism</td><td>GLP-1 analogue</td><td>naltrexone + bupropion, oral</td><td>GLP-1 receptor agonist</td><td>dual GIP + GLP-1 agonist</td><td>GLP-1 receptor agonist</td></tr>
+      <tr><td class="p">target_population</td><td>BMI&ge;35 + prediabetes + high CV risk</td><td>adults who are obese</td><td>BMI&ge;30 + &ge;1 comorbidity</td><td>BMI&ge;30 + &ge;1 comorbidity <em>(restricted to 35)</em></td><td>established CVD + BMI&ge;27</td></tr>
+      <tr><td class="p">bmi_threshold</td><td>&ge;30 (narrowed to 35)</td><td>&ge;30, or 27&ndash;30 + comorbidity</td><td>&ge;30, or 27&ndash;30 + comorbidity</td><td><b>&ge;35</b></td><td><b>&ge;27</b></td></tr>
+      <tr><td class="p">comorbidities</td><td>dysglycaemia, hypertension, dyslipidaemia, OSA</td><td>T2D, dyslipidaemia, controlled hypertension</td><td>hypertension, dyslipidaemia, OSA, CVD</td><td>BP, dyslipidaemia, OSA, CVD, T2D</td><td>previous MI / stroke / PAD</td></tr>
+      <tr><td class="p">comparator</td><td>diet &amp; exercise</td><td>standard management</td><td>standard management; liraglutide</td><td>diet &amp; exercise; semaglutide</td><td>placebo + standard care</td></tr>
+      <tr><td class="p">mean_weight_loss</td><td class="na">not reported</td><td>&minus;6.1% vs &minus;1.3% @56wk</td><td><b>&minus;14.8%</b> vs &minus;2.6% @68wk</td><td class="na">not reported</td><td>&minus;9.39% vs &minus;0.88% @104wk</td></tr>
+      <tr><td class="p">trial_follow_up</td><td><b>156 wk</b> (3 yr)</td><td><b>56 wk</b></td><td>68 wk</td><td>72 wk</td><td>104 wk</td></tr>
+      <tr><td class="p">safety_profile</td><td class="na">not reported</td><td class="na">not reported</td><td>GI &mdash; nausea 44%, diarrhoea 32%</td><td class="na">not reported</td><td>generally well tolerated</td></tr>
+      <tr><td class="p">treatment_duration</td><td>2 years (modelled)</td><td>continue while benefit</td><td>2-year course</td><td>no long-term stopping rule</td><td class="na">not reported</td></tr>
+      <tr><td class="p">weight_regain</td><td>return to baseline over 3 yr</td><td>to predicted BMI, not baseline</td><td>modelled; ICER sensitive</td><td>regained over 2 yr</td><td class="na">not applicable</td></tr>
+      <tr><td class="p">annual_price</td><td>&pound;2,289 / &pound;2,381 per yr</td><td>&pound;73 per 112 tablets</td><td class="na">redacted</td><td>&pound;133&ndash;&pound;330 per 4 wk</td><td>&pound;175.80 per pack</td></tr>
+      <tr><td class="p">icer</td><td>&pound;11,293 / &pound;13,569</td><td><b>&pound;23,750</b></td><td class="na">redacted <em>(&pound;14,827 in guidance)</em></td><td>&pound;21,372 &middot; &pound;28,697&ndash;29,810</td><td>&pound;6,878&ndash;&pound;14,594</td></tr>
+      <tr><td class="p">specialist_service</td><td>secondary-care tier 3</td><td>home setting</td><td>specialist WMS tier 3/4</td><td>primary care <em>or</em> specialist</td><td><b>none specified</b></td></tr>
+      <tr><td class="p">stopping_rule</td><td>&lt;5% at 12 wk</td><td>&lt;5% at 16 wk</td><td>&lt;5% at 6 mo</td><td>&lt;5% at 6 mo</td><td class="na">not applicable</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-h"><h2>What this does and does not support</h2></div>
+  <div class="caveat">
+    <h3>Five appraisals is a precedent set, not a training set</h3>
+    <p>The pattern above &mdash; decision tracks ICER, restrictions buy the ICER down, hard endpoints fare better &mdash; is <b>consistent across all five and grounded in verified quotes</b>. It is a defensible way to reason about a sixth appraisal by analogy.</p>
+    <p>It is not a validated model. Five appraisals (seven counting TA1026's two subgroup decisions) cannot establish which factors are causal, and every one of them is a GLP-1-era obesity drug appraised by the same NICE committee under the same threshold. Anything drawn from this needs testing against appraisals outside this corpus before it is trusted.</p>
+  </div>
+  <div class="caveat">
+    <h3>Ten of 75 cells are not reported</h3>
+    <p>Mostly <code>safety_profile</code> and <code>mean_weight_loss</code> for TA664, TA1026 and TA1152. The data exists in those submissions &mdash; each bundle has 80+ pages mentioning adverse events &mdash; but no quotable reporting sentence was located, so the cells are marked <code>not_reported</code> rather than filled by inference.</p>
+    <p>TA1152's <code>weight_regain</code> and <code>stopping_rule</code> read <code>not_applicable</code>, which is different: it is a cardiovascular-outcomes appraisal with no weight-based stopping condition. That absence is a finding, not a gap.</p>
+  </div>
+</section>
+
+<footer>
+  Extracted by Claude Opus 5 against schema/hta_extraction_schema.json v2.0.0, standing in for the Gemini calls &mdash; no API quota used.<br>
+  Every value carries a verbatim quote re-verified against its cited source page; 75/75 passed. Tier-1 parameters are sourced from<br>
+  pre-decision documents where possible; ICER and price come from published guidance and are flagged is_pre_decision:false.<br>
+  Records: data/records/&lt;ID&gt;_extraction.json &middot; table: data/comparison.csv, data/comparison_wide.csv
+</footer>
+</div>

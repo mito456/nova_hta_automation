@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nova-hackathon/hta_extraction_schema.json",
   "title": "NICE Obesity HTA Extraction Record",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Extraction target for the LLM ingestion pipeline. Derived empirically from NICE TA664, TA875, TA1026, TA1152, TA494, TA749, TA910 and HTG293. Every leaf value that carries a number, enum or claim is wrapped in a Traced envelope so provenance and redaction state survive extraction.\n\nVERSION 2 CHANGES: fields are now tiered. `core_parameters` (tier 1) is a fixed, mandatory schedule of 15 fields that MUST be present for every appraisal - carrying a value or an explicit not_reported status, never omitted. Tiers 2 and 3 remain opportunistic. Derived counts are marked readOnly and must be computed at build time rather than extracted. This tiering exists because free-form extraction produced 97 distinct field paths across 5 records with only 6 shared by all of them; a fixed tier-1 schedule makes cross-appraisal comparison possible by construction.",
   "type": "object",
   "required": ["appraisal", "core_parameters", "decision_population", "clinical_evidence", "economic_evidence", "uncertainty_and_reasoning", "ground_truth", "extraction_meta"],
@@ -322,6 +322,8 @@
         "outcomes_not_reported": {"$ref": "#/$defs/TracedArray"},
         "commercial_arrangement_present": {"$ref": "#/$defs/TracedBool"},
         "commercial_arrangement_type": {"$ref": "#/$defs/TracedEnum"},
+        "marketing_authorisation_stopping_rule": {"allOf": [{"$ref": "#/$defs/TracedString"}], "description": "A stopping rule imposed by the licence itself, e.g. TA494's 'stop at 16 weeks if less than 5% of initial body weight lost'. Distinct from core_parameters.stopping_rule, which records the one the committee required."},
+        "qualifying_comorbidities": {"allOf": [{"$ref": "#/$defs/TracedArray"}], "description": "Which weight-related conditions count towards an eligibility threshold, where a document lists them appraisal-wide rather than inside one BmiCriterion."},
         "list_price": {"type": "array", "items": {"$ref": "#/$defs/TracedNumber"}, "description": "Pack-level prices as published. The annualised figure lives in core_parameters.annual_price."},
         "unmet_need_asserted": {"$ref": "#/$defs/TracedBool"},
         "service_capacity_concern_raised": {"$ref": "#/$defs/TracedBool"}
@@ -346,7 +348,8 @@
               "blinded": {"type": ["boolean", "null"]},
               "sample_size_total": {"$ref": "#/$defs/TracedNumber"},
               "sample_size_analysed": {"$ref": "#/$defs/TracedNumber"},
-              "arm_sizes": {"type": "array", "items": {"type": "object", "properties": {"arm": {"type": "string"}, "n": {"type": ["integer", "null"]}}}},
+              "arm_sizes": {"type": "array", "items": {"type": "object", "properties": {"arm": {"type": "string"}, "n": {"type": ["integer", "null"]}, "provenance": {"$ref": "#/$defs/Provenance"}}}},
+              "subgroup_sizes": {"type": "array", "description": "Named subgroups of the trial with their own n. A trial often carries more than one - TA664's trial 1839 reported a pre-defined pre-diabetes subgroup (n=2,254) and the post-hoc subgroup the decision rested on (n=800) - so a single sample_size_analysed cannot hold them.", "items": {"type": "object", "properties": {"label": {"type": "string"}, "n": {"type": ["integer", "null"]}, "provenance": {"$ref": "#/$defs/Provenance"}}}},
               "analysis_population_label": {"type": "string", "description": "e.g. 'full trial population', 'company target population', 'post-hoc BMI>=35 + NDH + high CV risk subgroup'"},
               "evidence_is_posthoc_subgroup": {"$ref": "#/$defs/TracedBool"},
               "follow_up_weeks": {"$ref": "#/$defs/TracedNumber"},
@@ -382,6 +385,7 @@
             "intervention_value": {"$ref": "#/$defs/TracedNumber"},
             "comparator_value": {"$ref": "#/$defs/TracedNumber"},
             "difference": {"$ref": "#/$defs/TracedNumber"},
+            "difference_vs_active_comparator": {"allOf": [{"$ref": "#/$defs/TracedNumber"}], "description": "Difference against the active comparator where one exists, kept apart from `difference` (against placebo/standard care). TA875 reported both: -12.4% vs placebo and -9.38% vs liraglutide."},
             "timepoint_weeks": {"$ref": "#/$defs/TracedNumber"}
           }
         },
@@ -452,7 +456,9 @@
         },
         "generalisability_concerns": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
         "evidence_gaps": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
-        "longer_term_evidence_expected": {"$ref": "#/$defs/TracedBool"}
+        "longer_term_evidence_expected": {"$ref": "#/$defs/TracedBool"},
+        "mechanism_independent_of_weight_loss": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "The effect on hard outcomes appeared before any substantial weight loss, so it is not mediated by weight. True in TA1152, and the reason that appraisal escaped the weight-regain assumptions that drove the others."},
+        "trial_duration_criticised": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "Applies to the trial programme rather than one trial, which is why it sits here and not on a trial object."}
       }
     },
 
@@ -476,6 +482,7 @@
             "model_fit_for_purpose": {"type": "string", "enum": ["suitable_for_decision_making", "suitable_with_reservations", "not_suitable", "not_assessed"]},
             "model_implementation_criticised": {"$ref": "#/$defs/TracedBool"},
             "retreatment_modelled": {"$ref": "#/$defs/TracedBool"},
+            "stopping_rule_modelled": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "Whether the model applied a long-term stopping rule. False in TA1026, where treatment continued indefinitely in the model."},
             "nice_reference_case_compliance": {
               "type": "array",
               "description": "The EAG publishes this as an explicit checklist table. Extract row by row.",
@@ -556,7 +563,9 @@
             "deterministic_sensitivity_top_drivers": {"type": "array", "items": {"type": "string"}},
             "probabilistic_analysis_done": {"$ref": "#/$defs/TracedBool"},
             "probability_cost_effective_at_20k": {"$ref": "#/$defs/TracedNumber"},
-            "probability_cost_effective_at_30k": {"$ref": "#/$defs/TracedNumber"}
+            "probability_cost_effective_at_30k": {"$ref": "#/$defs/TracedNumber"},
+            "all_scenarios_below_threshold": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "Every published scenario, company and EAG alike, stayed under the acceptable ICER. TA664's route to an unrestricted-within-subgroup recommendation."},
+            "icer_sensitivity_to_qaly": {"allOf": [{"$ref": "#/$defs/TracedString"}], "description": "How little QALY movement would change the decision, where a committee said so explicitly - TA494 turned on 0.009 QALYs."}
           }
         },
         "assumption_contrasts": {
@@ -614,6 +623,9 @@
           }
         },
         "implementation_concerns": {"type": "array", "items": {"$ref": "#/$defs/TracedString"}},
+        "treatment_duration_concern": {"allOf": [{"$ref": "#/$defs/TracedString"}], "description": "Concern about the duration cap itself rather than its implementation, e.g. TA664's '2-year cap not ideal for a chronic condition'."},
+        "uncertainty_tolerated_because_icer_low": {"allOf": [{"$ref": "#/$defs/TracedBool"}], "description": "The committee accepted unresolved uncertainty because the ICER had headroom. The mechanism behind TA1152's unrestricted recommendation."},
+        "precedent_cited": {"allOf": [{"$ref": "#/$defs/TracedString"}], "description": "An earlier appraisal the committee referred to when setting its acceptable ICER."},
         "stakeholder_positions": {
           "type": "array",
           "items": {

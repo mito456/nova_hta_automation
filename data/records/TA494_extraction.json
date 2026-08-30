@@ -293,9 +293,529 @@
    }
   }
  },
- "decision_population": {},
- "clinical_evidence": {},
+ "decision_population": {
+  "marketing_authorisation_population": {
+   "units": "kg/m2",
+   "bmi_min": 27.0,
+   "min_comorbidity_count": 1,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Naltrexone–bupropion (Mysimba) is indicated for the management of weight in adult patients (aged 18 and over) with an initial BMI of • 30 kg/m 2 or more (obese) or • from 27 kg/m 2 to 30 kg/m 2 (overweight) in the presence of one or more weight-related co-morbidities (such as type 2 diabetes, dyslipidaemia, or controlled hypertension).",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "marketing_authorisation_stopping_rule": {
+   "value": "stop at 16 weeks if <5% initial body weight lost",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Treatment should be stopped after 16 weeks if the patient has not lost at least 5% of their initial body weight.",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_accepted_by_committee": {
+   "value": [
+    "standard management (lifestyle measures)"
+   ],
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee heard from the clinical experts, and from consultees after consultation on the appraisal consultation document that standard management (lifestyle measures) is the relevant comparator because orlistat is not often used in clinical practice.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_excluded_with_reason": [
+   {
+    "comparator": "orlistat",
+    "reason": "not widely used, poor tolerability",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 7,
+     "supporting_quote": "The committee concluded that orlistat is not widely used in clinical practice and that there is a need for new pharmacological treatment options to manage overweight and obesity.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "company_target_population": {
+   "units": "kg/m2",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "Therefore, the committee concluded that the appraisal should focus on people who are obese because there is very limited data to inform a decision on people who are overweight.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "list_price": [
+   {
+    "value": 73.0,
+    "unit": "GBP per pack",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 5,
+     "supporting_quote": "Acquisition cost (excluding VAT) £73.00 per pack of 112 tablets (source: company's submission).",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "commercial_arrangement_present": {
+   "value": false,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Costs may vary in different settings because of negotiated procurement discounts.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.85,
+    "is_pre_decision": false
+   }
+  },
+  "unmet_need_asserted": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee heard from the clinical experts that there is therefore a high unmet clinical need for novel pharmacological approaches to treatment.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "service_capacity_concern_raised": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "The committee heard from the clinical experts that the type and quality of care and access to these services varies greatly across England. In some parts of the country, the already patchy tier 3 services are being de-commissioned, with most people not having access to multi-disciplinary weight management services.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "treatment_setting_proposed": {
+   "value": "tier 3 services initially, likely primary care later",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The expert commented that naltrexone–bupropion should first be available in tier 3 services where comprehensive lifestyle management and monitoring would be available, but it is highly likely that it would become available in primary care in the future.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  }
+ },
+ "clinical_evidence": {
+  "primary_endpoint_type": {
+   "value": "surrogate_weight_change",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "The committee considered the key clinical evidence presented by the company, which came from 4 contrave obesity research (COR) trials done in the US. All were double-blind randomised trials with either placebo or naltrexone–bupropion given as an adjunct to standard care (lifestyle measures):",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "trial_duration_criticised": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 9,
+    "supporting_quote": "The committee considered that the trials were all good quality but were of short duration.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "longer_term_evidence_expected": {
+   "value": false,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "more effective than placebo in all the COR trials but that the long-term effectiveness of naltrexone–bupropion was unknown.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.93,
+    "is_pre_decision": false
+   }
+  },
+  "trial_population_matches_eligible_population": {
+   "value": "partially_matched",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "The committee noted that only a small percentage of patients in the trials were overweight.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  },
+  "generalisability_concerns": [
+   {
+    "value": "US trials",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 10,
+     "supporting_quote": "The clinical expert explained that the intensive regimen in COR-BMOD was unlikely to reflect standard practice in England, because of the variation in care in some regions (see section 3.1).",
+     "value_status": "reported",
+     "asserted_by": "clinical_expert",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": "COR-BMOD's intensive standard management not representative of England",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 10,
+     "supporting_quote": "The clinical expert explained that the intensive regimen in COR-BMOD was unlikely to reflect standard practice in England, because of the variation in care in some regions (see section 3.1).",
+     "value_status": "reported",
+     "asserted_by": "clinical_expert",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "trials": [
+   {
+    "trial_id": "COR-I",
+    "weight_change_pct": {
+     "value": 6.1,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-I included people who were obese or overweight. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 6.1% compared with 1.3% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "comparator_weight_change_pct": {
+     "value": 1.3,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-I included people who were obese or overweight. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 6.1% compared with 1.3% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "follow_up_weeks": {
+     "value": 56.0,
+     "unit": "weeks",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-I included people who were obese or overweight. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 6.1% compared with 1.3% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "analysis_set_contested": {
+     "value": true,
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 8,
+      "supporting_quote": "The ERG explained that a modified ITT analysis could bias results in favour of naltrexone–bupropion, because drop-out before the first assessment point could have been as a result of people stopping treatment because of intolerance or adverse events related to the study drug. The committee agreed that the full ITT analysis was more appropriate for decision-making.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   },
+   {
+    "trial_id": "COR-II",
+    "weight_change_pct": {
+     "value": 6.6,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-II included people who were obese or overweight. At week 28, the modified ITT results showed a mean percentage reduction in weight of 6.6% with naltrexone–bupropion compared with 2.1% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "comparator_weight_change_pct": {
+     "value": 2.1,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-II included people who were obese or overweight. At week 28, the modified ITT results showed a mean percentage reduction in weight of 6.6% with naltrexone–bupropion compared with 2.1% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "follow_up_weeks": {
+     "value": 28.0,
+     "unit": "weeks",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-II included people who were obese or overweight. At week 28, the modified ITT results showed a mean percentage reduction in weight of 6.6% with naltrexone–bupropion compared with 2.1% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "analysis_set_contested": {
+     "value": true,
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 8,
+      "supporting_quote": "The ERG explained that a modified ITT analysis could bias results in favour of naltrexone–bupropion, because drop-out before the first assessment point could have been as a result of people stopping treatment because of intolerance or adverse events related to the study drug. The committee agreed that the full ITT analysis was more appropriate for decision-making.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   },
+   {
+    "trial_id": "COR-BMOD",
+    "weight_change_pct": {
+     "value": 9.7,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-BMOD included people who were obese or overweight but everyone had an intensive standard management regimen. At week 56, the modified ITT results showed a mean percentage reduction in weight of 9.7% with naltrexone–bupropion compared with 5.5% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "comparator_weight_change_pct": {
+     "value": 5.5,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-BMOD included people who were obese or overweight but everyone had an intensive standard management regimen. At week 56, the modified ITT results showed a mean percentage reduction in weight of 9.7% with naltrexone–bupropion compared with 5.5% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "follow_up_weeks": {
+     "value": 56.0,
+     "unit": "weeks",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-BMOD included people who were obese or overweight but everyone had an intensive standard management regimen. At week 56, the modified ITT results showed a mean percentage reduction in weight of 9.7% with naltrexone–bupropion compared with 5.5% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "analysis_set_contested": {
+     "value": true,
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 8,
+      "supporting_quote": "The ERG explained that a modified ITT analysis could bias results in favour of naltrexone–bupropion, because drop-out before the first assessment point could have been as a result of people stopping treatment because of intolerance or adverse events related to the study drug. The committee agreed that the full ITT analysis was more appropriate for decision-making.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   },
+   {
+    "trial_id": "COR-DM",
+    "weight_change_pct": {
+     "value": 5.1,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-DM included people who were obese or overweight and who had type 2 diabetes. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 5.1% compared with 1.8% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "comparator_weight_change_pct": {
+     "value": 1.8,
+     "unit": "% body weight change",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-DM included people who were obese or overweight and who had type 2 diabetes. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 5.1% compared with 1.8% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "follow_up_weeks": {
+     "value": 56.0,
+     "unit": "weeks",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 9,
+      "supporting_quote": "COR-DM included people who were obese or overweight and who had type 2 diabetes. At week 56, the modified ITT results showed a mean percentage reduction in weight with naltrexone–bupropion of 5.1% compared with 1.8% with placebo.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "analysis_set_contested": {
+     "value": true,
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 8,
+      "supporting_quote": "The ERG explained that a modified ITT analysis could bias results in favour of naltrexone–bupropion, because drop-out before the first assessment point could have been as a result of people stopping treatment because of intolerance or adverse events related to the study drug. The committee agreed that the full ITT analysis was more appropriate for decision-making.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   }
+  ]
+ },
  "economic_evidence": {
+  "model": {
+   "model_type": "discrete_event_simulation",
+   "model_fit_for_purpose": "suitable_for_decision_making",
+   "model_implementation_criticised": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 11,
+     "supporting_quote": "The ERG had concerns about how the initial economic model was implemented using Discrete Integrated Condition Event (DICE) methodology in Excel, which caused extremely slow run times.",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   },
+   "retreatment_modelled": {
+    "value": false,
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 11,
+     "supporting_quote": "it was unable to capture episodes of retreatment which the committee had concluded is a likely scenario for many people (see section 3.5).",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  },
   "results": {
    "icers": [
     {
@@ -311,6 +831,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 90,
       "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
       "value_status": "reported",
@@ -331,6 +852,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 90,
       "table_or_figure_ref": "Table 3: Incremental cost-effectiveness results",
       "value_status": "reported",
@@ -351,6 +873,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 90,
       "table_or_figure_ref": "Table 4: Pairwise cost-effectiveness results: NB32 versus standard management",
       "value_status": "reported",
@@ -371,6 +894,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 90,
       "table_or_figure_ref": "Table 5: Pairwise cost-effectiveness results: NB32 versus orlistat",
       "value_status": "reported",
@@ -391,6 +915,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 294,
       "table_or_figure_ref": "Table 72: Base case results",
       "value_status": "reported",
@@ -411,6 +936,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 294,
       "table_or_figure_ref": "Table 72: Base case results",
       "value_status": "reported",
@@ -431,6 +957,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 294,
       "table_or_figure_ref": "Table 73: Pairwise cost-effectiveness results: NB32 versus standard",
       "value_status": "reported",
@@ -451,6 +978,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 294,
       "table_or_figure_ref": "Table 74: Pairwise cost-effectiveness results: NB32 versus orlistat",
       "value_status": "reported",
@@ -471,6 +999,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 299,
       "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
       "value_status": "reported",
@@ -491,6 +1020,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 299,
       "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
       "value_status": "reported",
@@ -511,6 +1041,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 299,
       "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
       "value_status": "reported",
@@ -531,6 +1062,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 299,
       "table_or_figure_ref": "Table 78: Comparison of base case results: deterministic versus probabilistic",
       "value_status": "reported",
@@ -551,6 +1083,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -571,6 +1104,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -591,6 +1125,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -611,6 +1146,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -631,6 +1167,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -651,6 +1188,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -671,6 +1209,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -691,6 +1230,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 307,
       "table_or_figure_ref": "Table 79: Scenario analysis results",
       "value_status": "reported",
@@ -711,6 +1251,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 309,
       "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
       "value_status": "reported",
@@ -731,6 +1272,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 309,
       "table_or_figure_ref": "Table 80: Base case results – T2DM patients at baseline only",
       "value_status": "reported",
@@ -751,6 +1293,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 309,
       "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
       "value_status": "reported",
@@ -771,6 +1314,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 309,
       "table_or_figure_ref": "Table 81: Base case results – non-T2DM patients at baseline only",
       "value_status": "reported",
@@ -791,6 +1335,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 374,
       "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
       "value_status": "reported",
@@ -811,6 +1356,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 374,
       "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
       "value_status": "reported",
@@ -831,6 +1377,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 374,
       "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
       "value_status": "reported",
@@ -851,6 +1398,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 374,
       "table_or_figure_ref": "Table 6: Scenario analysis – patients return to baseline BMI",
       "value_status": "reported",
@@ -871,6 +1419,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 389,
       "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
       "value_status": "reported",
@@ -891,6 +1440,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 389,
       "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
       "value_status": "reported",
@@ -911,6 +1461,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 389,
       "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
       "value_status": "reported",
@@ -931,6 +1482,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 389,
       "table_or_figure_ref": "Table 9: Scenario analysis – inclusion of AE-related utility decrements",
       "value_status": "reported",
@@ -951,6 +1503,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 390,
       "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
       "value_status": "reported",
@@ -971,6 +1524,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 390,
       "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
       "value_status": "reported",
@@ -991,6 +1545,7 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 390,
       "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
       "value_status": "reported",
@@ -1011,25 +1566,237 @@
       "source_document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 390,
       "table_or_figure_ref": "Table 10: Scenario analysis – drug wastage",
       "value_status": "reported",
       "asserted_by": "company",
       "extraction_confidence": 0.96
      }
+    },
+    {
+     "value": 23750,
+     "currency": "GBP",
+     "per": "QALY",
+     "base_case_owner": "committee_preferred",
+     "provenance": {
+      "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 14,
+      "supporting_quote": "The committee noted that the ICER for naltrexone–bupropion with standard management compared with standard management alone is £23,750 per quality- adjusted life year (QALY) gained.",
+      "value_status": "reported",
+      "asserted_by": "committee",
+      "extraction_confidence": 0.98,
+      "is_pre_decision": false
+     }
     }
-   ]
-  }
+   ],
+   "incremental_qaly": {
+    "value": 0.0434,
+    "unit": "QALYs",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "It also noted that the model showed a small incremental benefit for naltrexone–bupropion (a QALY gain of 0.0434).",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   },
+   "icer_sensitivity_to_qaly": {
+    "value": "additional 0.009 QALY would bring the ICER below £20,000",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "It noted the company estimated that an additional 0.009 incremental QALY benefit would reduce the ICER to below £20,000 per QALY gained, and it considered that this showed the sensitivity of the ICER to small changes in the QALYs.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "extrapolation": {
+   "weight_regain_endpoint": "return_to_age_adjusted_expected_weight"
+  },
+  "assumption_contrasts": [
+   {
+    "model_aspect": "weight regain endpoint",
+    "company_assumption": "return_to_age_adjusted_expected_weight",
+    "eag_assumption": "return_to_baseline_weight",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 13,
+     "supporting_quote": "The company assumed that after stopping all treatment, people regained weight to a predicted BMI (that is, the BMI predicted for the person if they had not lost weight after having naltrexone–bupropion in the trial) rather than returning to their baseline weight.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ]
  },
  "uncertainty_and_reasoning": {
   "key_issues": [],
-  "key_issue_count": 0
+  "key_issue_count": 0,
+  "acceptable_icer_threshold_stated": {
+   "value": 20000,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 14,
+    "supporting_quote": "This states that above a most plausible ICER of £20,000 per QALY gained, judgements about the acceptability of the technology as an effective use of NHS resources take into account a number of factors including the degree of certainty around the ICER.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "decision_risk_from_population_size_cited": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 15,
+    "supporting_quote": "The committee recalled the high prevalence of obesity (see section 3.1) and that, as a consequence, there was potential for the impact of introducing the treatment to be large.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "long_term_effect_uncertainty": {
+   "value": "high",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 8,
+    "supporting_quote": "The clinical expert also noted that long-term treatment with naltrexone–bupropion is likely to be necessary for many people, to maximise the likelihood of maintaining weight loss. The committee concluded that this would likely lead to long-term or recurrent treatment with naltrexone–bupropion for many people.",
+    "value_status": "reported",
+    "asserted_by": "clinical_expert",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "weight_regain_uncertainty": {
+   "value": "high",
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 14,
+    "supporting_quote": "It also recalled that there is uncertainty about how to model weight regain after treatment has stopped (see section 3.14) and that the effect of different approaches on the modelling results was unclear, but the company's approach was likely to favour naltrexone–bupropion (see section 3.14).",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "innovation_claim": {
+   "accepted": true,
+   "provenance": {
+    "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 15,
+    "supporting_quote": "The committee recalled that naltrexone–bupropion offers a different mechanism of action to current treatment (orlistat) and may be better tolerated than orlistat",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  },
+  "uncounted_benefits": [
+   {
+    "value": "model captured only MI, stroke and type 2 diabetes",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "the company believed that the cost effectiveness of naltrexone–bupropion was inherently underestimated because its model captured only 3 obesity-related diseases (myocardial infarction, stroke and type 2 diabetes), whereas weight is a known risk factor for many other diseases.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": "other obesity-related diseases and post-event mortality excluded",
+    "provenance": {
+     "source_document_id": "6b3c0d8cd6b56e088bf6a6fe68a63ebec33ca643ffc3c2967ba16e5845ec8bbc",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "the company believed that the cost effectiveness of naltrexone–bupropion was inherently underestimated because its model captured only 3 obesity-related diseases (myocardial infarction, stroke and type 2 diabetes), whereas weight is a known risk factor for many other diseases.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ]
  },
- "ground_truth": {},
+ "ground_truth": {
+  "recommendation_class": {
+   "value": "not_recommended",
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 4,
+    "supporting_quote": "Naltrexone–bupropion is not recommended within its marketing authorisation for managing overweight and obesity in adults alongside a reduced-calorie diet and increased physical activity.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.99,
+    "is_pre_decision": false
+   }
+  },
+  "recommendation_rationale": {
+   "value": "uncertain ICER, potentially very large population, long-term treatment",
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 16,
+    "supporting_quote": "Because of the uncertainty about the true ICER and the potentially high impact on NHS resources, the committee needed to be certain that naltrexone–bupropion will provide value to the NHS. Therefore it was unable to recommend naltrexone–bupropion as a cost-effective treatment for use in the NHS.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "appeal_lodged": {
+   "value": true,
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 1,
+    "supporting_quote": "An appeal panel was convened on 27 October 2017 to consider an appeal against NICE's final appraisal determination, to the NHS, on naltrexone-bupropion for managing overweight and obesity [ID757].",
+    "value_status": "reported",
+    "asserted_by": "appeal_panel",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "restriction_components": [
+   "grandfathering_clause"
+  ],
+  "restriction_count": 1
+ },
  "extraction_meta": {
-  "schema_version": "hta_extraction_schema/2.0.0",
+  "schema_version": "hta_extraction_schema/2.1.0",
   "extraction_model": "claude-opus-5 acting as the extraction model; tables via pymupdf.find_tables; every quote verified",
-  "extraction_timestamp": "2026-08-26T18:21:35.940153+00:00",
+  "extraction_timestamp": "2026-08-30T16:50:29.315558+00:00",
   "documents_ingested": [
    {
     "document_id": "2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c",
@@ -1046,25 +1813,56 @@
     "document_stage": "final_publication",
     "file_name": "document.pdf",
     "page_count": 18,
-    "pages_read": 8,
+    "pages_read": 42,
     "parser": "pymupdf"
    }
   ],
   "core_parameters_reported": 14,
-  "fields_populated_count": 50,
+  "fields_populated_count": 84,
   "fields_redacted_count": 0,
   "leakage_guard": {
    "feature_fields_sourced_only_from_pre_decision_documents": false,
-   "violation_count": 8,
+   "violation_count": 39,
    "violations": [
-    "core_parameters.target_population",
+    "clinical_evidence.generalisability_concerns",
+    "clinical_evidence.longer_term_evidence_expected",
+    "clinical_evidence.primary_endpoint_type",
+    "clinical_evidence.trial_duration_criticised",
+    "clinical_evidence.trial_population_matches_eligible_population",
+    "clinical_evidence.trials.analysis_set_contested",
+    "clinical_evidence.trials.comparator_weight_change_pct",
+    "clinical_evidence.trials.follow_up_weeks",
+    "clinical_evidence.trials.weight_change_pct",
     "core_parameters.bmi_threshold",
     "core_parameters.comorbidities",
     "core_parameters.comparator",
+    "core_parameters.icer",
     "core_parameters.mean_weight_loss",
+    "core_parameters.target_population",
     "core_parameters.trial_follow_up",
     "core_parameters.weight_regain_assumption",
-    "core_parameters.icer"
+    "decision_population.commercial_arrangement_present",
+    "decision_population.company_target_population",
+    "decision_population.comparators_accepted_by_committee",
+    "decision_population.comparators_excluded_with_reason",
+    "decision_population.list_price",
+    "decision_population.marketing_authorisation_population",
+    "decision_population.marketing_authorisation_stopping_rule",
+    "decision_population.service_capacity_concern_raised",
+    "decision_population.treatment_setting_proposed",
+    "decision_population.unmet_need_asserted",
+    "economic_evidence.assumption_contrasts",
+    "economic_evidence.model.model_implementation_criticised",
+    "economic_evidence.model.retreatment_modelled",
+    "economic_evidence.results.icer_sensitivity_to_qaly",
+    "economic_evidence.results.icers",
+    "economic_evidence.results.incremental_qaly",
+    "uncertainty_and_reasoning.acceptable_icer_threshold_stated",
+    "uncertainty_and_reasoning.decision_risk_from_population_size_cited",
+    "uncertainty_and_reasoning.innovation_claim",
+    "uncertainty_and_reasoning.long_term_effect_uncertainty",
+    "uncertainty_and_reasoning.uncounted_benefits",
+    "uncertainty_and_reasoning.weight_regain_uncertainty"
    ]
   }
  }
