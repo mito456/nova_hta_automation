@@ -1,0 +1,195 @@
+{
+  "request_id": "REQ-001",
+  "precedent_comparison": {
+    "closest_precedent_case_id": "TA875",
+    "closest_precedent_asset_name": "Semaglutide",
+    "similarity_score": 0.81,
+    "similarities": [
+      "Adult obesity population",
+      "High-risk comorbidities",
+      "Specialist-service delivery",
+      "Comparable weight-loss outcome"
+    ],
+    "differences": [
+      "Theoretical asset has less mature long-term evidence",
+      "Comparator evidence is less developed",
+      "Cardiovascular outcomes are unavailable"
+    ],
+    "historical_restrictions": [
+      "Specialist weight-management service",
+      "Defined treatment duration",
+      "Stopping or reassessment rule"
+    ],
+    "other_precedents_considered": [
+      "TA1026"
+    ]
+  },
+  "positive_drivers": [
+    {
+      "driver": "Strong reported weight-loss efficacy",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "The asset profile reports a mean weight loss of 20.5 percent at 68 weeks in adults with obesity and comorbidities.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: mean_weight_loss"
+        }
+      ]
+    },
+    {
+      "driver": "Plausible cost-effectiveness near standard threshold",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The company-provided ICER is estimated at 28,000 GBP per QALY, which is close to conventional NICE decision thresholds.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: icer"
+        }
+      ]
+    }
+  ],
+  "negative_drivers": [
+    {
+      "driver": "Lack of direct active-comparator evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Retrieval warnings highlight that no direct active-comparator evidence was supplied, which reduces confidence in relative effectiveness.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "driver": "Limited long-term durability and withdrawal evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Long-term weight maintenance and withdrawal evidence is limited, echoing historical concerns from precedent TA875 regarding long-term treatment benefit uncertainty.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages: TA875_P42_C03"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "driver": "Unvalidated company economic model and ICER",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The ICER was supplied by the company and has not been independently validated by an Evidence Review Group.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "gap": "Missing direct active-comparator data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Could reduce committee confidence in comparative efficacy against current standard of care.",
+      "recommended_action": "Conduct head-to-head trials or robust indirect treatment comparisons against active comparators.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "gap": "Limited long-term durability data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Creates uncertainty around sustained QALY gains and long-term economic model projections.",
+      "recommended_action": "Generate extended follow-up data on weight maintenance and withdrawal outcomes.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages: TA875_P42_C03"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "gap": "Missing cardiovascular-outcome evidence",
+      "status": "missing",
+      "importance": "medium",
+      "likely_impact": "Limits the ability to capture potential cardiovascular risk reductions in the economic model.",
+      "recommended_action": "Provide dedicated cardiovascular outcome trial data.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    }
+  ],
+  "suggested_restrictions": [
+    {
+      "restriction": "Restriction to specialist weight-management services",
+      "historical_basis": "Precedent TA875 and TA1026 both mandate specialist service delivery pathways.",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages: TA875_P15_C01"
+        }
+      ]
+    },
+    {
+      "restriction": "Defined treatment duration and stopping or reassessment rules",
+      "historical_basis": "Precedents TA875 and TA1026 include response-based continuation rules and treatment duration caps.",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA1026_P38_C02",
+          "case_id": "TA1026",
+          "note": "retrieved_evidence_passages: TA1026_P38_C02"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: stopping_rule"
+        }
+      ]
+    }
+  ],
+  "preliminary_recommendation": {
+    "category": "recommended_with_restrictions",
+    "rationale": "Project ABC-123 demonstrates substantial weight-loss efficacy and an ICER near acceptable thresholds, aligning closely with precedents like Semaglutide (TA875) and Tirzepatide (TA1026). However, significant uncertainties remain regarding long-term durability, missing active-comparator evidence, and an unvalidated economic model. Consequently, a recommendation with restrictions mirroring established obesity management pathways (specialist service delivery and stopping rules) is appropriate.",
+    "confidence": "low_to_moderate",
+    "severity_modifier": {
+      "weight": "not_assessed",
+      "rationale": "Insufficient data is provided in the packet to formally evaluate QALY shortfall or disease severity bands under PMG36 Chapter 6.",
+      "sources": []
+    },
+    "disclaimer": "Preliminary, unverified interpretation for hackathon prototype purposes only. Not a statistically validated probability and not an official NICE decision."
+  },
+  "reasoning_narrative": "Project ABC-123 exhibits strong short-term weight-loss outcomes and an estimated ICER of 28,000 GBP per QALY, positioning it competitively within the adult obesity therapeutic class. Comparison with historical precedents TA875 (Semaglutide) and TA1026 (Tirzepatide) reveals strong similarities in target population, high-risk comorbidities, and the requirement for specialist-service delivery. When more than one precedent is closely comparable, a committee may consider comparative cost when choosing between similar technologies, as outlined in PMG36 6.3. However, substantial evidence gaps exist, including a lack of direct active-comparator data, limited long-term durability evidence, and an unvalidated economic model. These gaps undermine confidence in long-term cost-effectiveness. Therefore, while a positive recommendation is plausible given the clinical profile, it must be accompanied by strict implementation restrictions such as specialist service delivery and stopping rules, mirroring historical precedent.",
+  "generated_by": "workstream3.ReasoningAgent",
+  "model_used": "gemini-flash-lite-latest"
+}

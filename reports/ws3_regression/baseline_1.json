@@ -1,0 +1,207 @@
+{
+  "request_id": "REQ-001",
+  "precedent_comparison": {
+    "closest_precedent_case_id": "TA875",
+    "closest_precedent_asset_name": "Semaglutide",
+    "similarity_score": 0.81,
+    "similarities": [
+      "Adult obesity population",
+      "High-risk comorbidities",
+      "Specialist-service delivery",
+      "Comparable weight-loss outcome"
+    ],
+    "differences": [
+      "Theoretical asset has less mature long-term evidence",
+      "Comparator evidence is less developed",
+      "Cardiovascular outcomes are unavailable"
+    ],
+    "historical_restrictions": [
+      "Specialist weight-management service",
+      "Defined treatment duration",
+      "Stopping or reassessment rule"
+    ],
+    "other_precedents_considered": [
+      "TA1026"
+    ]
+  },
+  "positive_drivers": [
+    {
+      "driver": "Strong reported weight-loss efficacy",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "Project ABC-123 shows a mean weight loss of 20.5% at 68 weeks, providing strong clinical trial evidence comparable to established precedents.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: mean_weight_loss"
+        }
+      ]
+    },
+    {
+      "driver": "Plausible cost-effectiveness profile",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The company-provided ICER is \u00a328,000 per QALY, which sits within the standard NICE cost-effectiveness acceptability threshold range, though unvalidated.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: icer"
+        }
+      ]
+    }
+  ],
+  "negative_drivers": [
+    {
+      "driver": "Unvalidated economic model and ICER",
+      "importance": "high",
+      "evidence_status": "estimated",
+      "rationale": "The ICER of \u00a328,000 per QALY is supplied directly by the company and has not been independently validated by an Evidence Review Group (ERG).",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: UNVALIDATED_ICER"
+        }
+      ]
+    },
+    {
+      "driver": "Absence of direct active-comparator evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "No direct active-comparator evidence was supplied, making relative efficacy difficult for the committee to assess robustly.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "driver": "Uncertain long-term durability and withdrawal outcomes",
+      "importance": "high",
+      "evidence_status": "estimated",
+      "rationale": "Long-term weight-maintenance and withdrawal evidence is limited, introducing uncertainty regarding sustained health benefits over time.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages chunk_id: TA875_P42_C03"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: LIMITED_DURABILITY"
+        }
+      ]
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "gap": "Missing active-comparator data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Reduces committee confidence in relative effectiveness claims compared to current standard care.",
+      "recommended_action": "Provide direct comparative trial data against active standard of care comparators.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "gap": "Limited long-term durability and withdrawal evidence",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Creates uncertainty regarding long-term QALY gains and cost-effectiveness durability.",
+      "recommended_action": "Generate extended follow-up data or registry evidence on weight maintenance after discontinuation.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages chunk_id: TA875_P42_C03"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "gap": "Missing cardiovascular outcome evidence",
+      "status": "missing",
+      "importance": "medium",
+      "likely_impact": "Limits the ability to capture total clinical benefits in high-risk comorbidities.",
+      "recommended_action": "Conduct and submit dedicated cardiovascular outcome trials or robust real-world analyses.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings code: MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    }
+  ],
+  "suggested_restrictions": [
+    {
+      "restriction": "Restriction to specialist weight-management services",
+      "historical_basis": "Semaglutide (TA875) and Tirzepatide (TA1026)",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "retrieved_evidence_passages chunk_id: TA875_P15_C01"
+        }
+      ]
+    },
+    {
+      "restriction": "Defined eligibility criteria based on BMI and weight-related comorbidities",
+      "historical_basis": "Semaglutide (TA875) and Tirzepatide (TA1026)",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": "Precedent matching features for TA875 and TA1026"
+        }
+      ]
+    },
+    {
+      "restriction": "Treatment response stopping or reassessment rule",
+      "historical_basis": "Tirzepatide (TA1026) and company proposed stopping rule",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA1026_P38_C02",
+          "case_id": "TA1026",
+          "note": "retrieved_evidence_passages chunk_id: TA1026_P38_C02"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: stopping_rule"
+        }
+      ]
+    }
+  ],
+  "preliminary_recommendation": {
+    "category": "recommended_with_restrictions",
+    "rationale": "Project ABC-123 demonstrates robust short-term weight-loss efficacy and a preliminary ICER within acceptable thresholds, aligning closely with historical precedents such as TA875 and TA1026. However, due to unvalidated economic assumptions, missing active-comparator evidence, and uncertain long-term durability, the asset warrants recommendation only with specialist service restrictions, eligibility criteria, and stopping rules.",
+    "confidence": "moderate",
+    "severity_modifier": {
+      "weight": "not_assessed",
+      "rationale": "Insufficient information is supplied in the evidence packet to quantitatively judge exact QALY shortfall bands or apply PMG36 severity weighting definitively, though the target population includes high-risk comorbidities.",
+      "sources": []
+    },
+    "disclaimer": "Preliminary, unverified interpretation for hackathon prototype purposes only. Not a statistically validated probability and not an official NICE decision."
+  },
+  "reasoning_narrative": "Project ABC-123 presents a clinical profile highly comparable to Semaglutide (TA875) and Tirzepatide (TA1026), exhibiting strong 68-week weight-loss efficacy in adults with obesity and comorbidities. The company-estimated ICER of \u00a328,000 per QALY suggests baseline cost-effectiveness potential. However, significant evidence gaps exist, including unvalidated economic models, lack of direct active-comparator data, and limited long-term durability evidence. In line with PMG36 guidance and historical precedents (TA875, TA1026), a committee would likely view the asset favorably while managing uncertainty through implementation restrictions such as specialist service delivery, stopping rules, and defined eligibility thresholds. Furthermore, because the profile suggests the asset is one of several similar options in the class, a committee may consider comparative cost and positioning when choosing between similar technologies.",
+  "generated_by": "workstream3.ReasoningAgent",
+  "model_used": "gemini-flash-lite-latest"
+}

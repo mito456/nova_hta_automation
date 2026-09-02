@@ -65,8 +65,7 @@ def test_mock_agent_produces_valid_reasoning_output():
 
 
 def test_agent_requires_api_key_when_not_mocked(monkeypatch):
-    monkeypatch.delenv("XAI_API_KEY", raising=False)
-    monkeypatch.delenv("GROK_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     try:
         ReasoningAgent(use_mock=False)
         assert False, "expected RuntimeError for missing API key"

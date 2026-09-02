@@ -2,15 +2,15 @@
 ReasoningAgent — the public entry point for Workstream 3.
 
     packet = EvidencePacket.model_validate(evidence_packet_json)
-    agent = ReasoningAgent()                 # reads XAI_API_KEY from env
+    agent = ReasoningAgent()                 # reads GEMINI_API_KEY from env
     output = agent.run(packet)               # -> ReasoningOutput
 
 Pipeline (per report section 7):
 
     EvidencePacket -> precedent_comparison (deterministic)
                    -> prompt construction
-                   -> Grok structured reasoning (tool-use)
-                   -> Pydantic validation
+                   -> Gemini JSON-mode reasoning
+                   -> json.loads + LLMReasoningPayload.model_validate(...)
                    -> ReasoningOutput
 """
 
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from .llm_agent import GrokReasoningClient, LLMReasoningPayload
+from .llm_agent import GeminiReasoningClient, LLMReasoningPayload
 from .mock import mock_reasoning_payload
 from .precedent import build_precedent_comparison
 from .prompts import SYSTEM_PROMPT, build_user_prompt
@@ -33,20 +33,23 @@ class ReasoningAgent:
         use_mock: bool = False,
     ):
         """
-        api_key / model: forwarded to GrokReasoningClient. Ignored if
+        api_key / model: forwarded to GeminiReasoningClient. Ignored if
             use_mock=True.
         use_mock: skip the network call and generate a deterministic,
             rule-based LLMReasoningPayload instead — for local testing
-            or environments without an XAI_API_KEY.
+            or environments without a GEMINI_API_KEY.
         """
         self.use_mock = use_mock
-        self._client: Optional[GrokReasoningClient] = None
+        self._client: Optional[GeminiReasoningClient] = None
         self._model_name = model
         if not use_mock:
-            self._client = GrokReasoningClient(api_key=api_key, model=model)
+            self._client = GeminiReasoningClient(api_key=api_key, model=model)
             self._model_name = self._client.model
 
     def run(self, packet: EvidencePacket) -> ReasoningOutput:
+        # Deterministic layer: pick + summarise the closest precedent in code.
+        # This is authoritative and is never sent back through / overwritten by
+        # the LLM (it is not part of LLMReasoningPayload).
         precedent_comparison = build_precedent_comparison(packet)
 
         if self.use_mock:
@@ -57,6 +60,13 @@ class ReasoningAgent:
             llm_payload = self._client.generate(SYSTEM_PROMPT, user_prompt)
             model_used = self._model_name
 
+        # Assemble the two layers side by side. `precedent_comparison` is the
+        # deterministic decision context; the remaining fields are the LLM's
+        # independent preliminary review. The LLM's
+        # `preliminary_recommendation.category` may legitimately differ from the
+        # closest precedent's historical recommendation class — that divergence
+        # is preserved here, not reconciled, and `preliminary_recommendation`
+        # carries a disclaimer that it is not an official decision.
         return ReasoningOutput(
             request_id=packet.request_id,
             precedent_comparison=precedent_comparison,

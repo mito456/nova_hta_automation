@@ -14,12 +14,15 @@ from hta_predictor.pipeline import run_pipeline as run_ingestion_pipeline
 from hta_predictor.processing.materialization import materialize_rows
 from hta_predictor.reasoning import EvidencePacket as ReasoningEvidencePacket
 from hta_predictor.reasoning import ReasoningAgent, ReasoningOutput
+from hta_predictor.reasoning_verification import ReasoningVerifier, VerificationOutput
 from hta_predictor.retrieval.contracts import AssetInput, EvidencePacket
 from hta_predictor.retrieval.lancedb_setup import build_lancedb_index
 from hta_predictor.retrieval.lancedb_store import LanceRetrievalStore
 from hta_predictor.retrieval.orchestrator import retrieve
 
-PipelineMode = Literal["ingest_and_run", "retrieve_and_run", "reasoning_only", "full", "retrieve", "reasoning"]
+PipelineMode = Literal[
+    "ingest_and_run", "retrieve_and_run", "reasoning_only", "full", "retrieve", "reasoning", "verify"
+]
 
 
 @dataclass(frozen=True)
@@ -27,8 +30,10 @@ class PipelineResult:
     mode: str
     evidence_packet: EvidencePacket | None = None
     reasoning_output: ReasoningOutput | None = None
+    verification_output: VerificationOutput | None = None
     evidence_packet_path: Path | None = None
     reasoning_output_path: Path | None = None
+    verification_output_path: Path | None = None
     index_path: Path | None = None
 
 
@@ -93,9 +98,39 @@ def reason_over_packet(packet_input: dict[str, Any] | EvidencePacket, *, use_moc
         payload = packet_input
     packet = ReasoningEvidencePacket.model_validate(payload)
     if use_mock is None:
-        use_mock = not (os.environ.get("XAI_API_KEY") or os.environ.get("GROK_API_KEY"))
+        use_mock = not os.environ.get("GEMINI_API_KEY")
     output = ReasoningAgent(model=model, use_mock=use_mock).run(packet)
     return ReasoningOutput.model_validate(output.model_dump(mode="json"))
+
+
+def verify_reasoning(
+    packet_input: dict[str, Any] | EvidencePacket | ReasoningEvidencePacket,
+    reasoning_input: dict[str, Any] | ReasoningOutput,
+    *,
+    use_mock: bool | None = None,
+    model: str | None = None,
+) -> VerificationOutput:
+    """WS4: verify a WS3 ReasoningOutput against its EvidencePacket.
+
+    Independent critic only — never regenerates an assessment and never mutates
+    either input. ``use_mock`` defaults to the deterministic mock critic unless a
+    ``GEMINI_API_KEY`` is present, mirroring ``reason_over_packet``.
+    """
+    if isinstance(packet_input, (EvidencePacket, ReasoningEvidencePacket)):
+        packet_payload = packet_input.model_dump(mode="json")
+    else:
+        packet_payload = packet_input
+    packet = ReasoningEvidencePacket.model_validate(packet_payload)
+
+    if isinstance(reasoning_input, ReasoningOutput):
+        reasoning = reasoning_input
+    else:
+        reasoning = ReasoningOutput.model_validate(reasoning_input)
+
+    if use_mock is None:
+        use_mock = not os.environ.get("GEMINI_API_KEY")
+    output = ReasoningVerifier(model=model, use_mock=use_mock).verify(packet, reasoning)
+    return VerificationOutput.model_validate(output.model_dump(mode="json"))
 
 
 def run_pipeline(
@@ -103,6 +138,7 @@ def run_pipeline(
     *,
     asset_path: Path | str | None = None,
     packet_path: Path | str | None = None,
+    reasoning_path: Path | str | None = None,
     mode: PipelineMode = "retrieve_and_run",
     index_path: Path | str | None = None,
     output_dir: Path | str = PROJECT_ROOT / "outputs",
@@ -110,6 +146,7 @@ def run_pipeline(
     force_ingest: bool = False,
     rebuild_index: bool = False,
     use_mock_reasoning: bool | None = None,
+    verify: bool = False,
     model: str | None = None,
     root: Path | None = None,
 ) -> PipelineResult:
@@ -120,6 +157,11 @@ def run_pipeline(
     - retrieve_and_run: build/reuse the index, retrieve, reason.
     - retrieve: build/reuse the index and return/write an EvidencePacket.
     - reasoning_only/reasoning: load a saved EvidencePacket and reason over it.
+    - verify: load a saved EvidencePacket + ReasoningOutput and run WS4 verification only.
+
+    ``verify=True`` additionally runs WS4 verification after any reasoning step and
+    writes a VerificationOutput. It is off by default; existing modes are unchanged
+    when it is not set.
     """
     root = (root or PROJECT_ROOT).resolve()
     output_root = Path(output_dir)
@@ -142,6 +184,32 @@ def run_pipeline(
     packet_out: Path | None = None
     reasoning: ReasoningOutput | None = None
     reasoning_out: Path | None = None
+    verification: VerificationOutput | None = None
+    verification_out: Path | None = None
+
+    def _write_verification(request_id: str, result: VerificationOutput) -> Path:
+        return _write_json(
+            output_root / "verification_outputs" / f"{request_id}-{_timestamp()}.json",
+            result.model_dump(mode="json"),
+        )
+
+    if mode == "verify":
+        if packet_path is None or reasoning_path is None:
+            raise ValueError("packet_path and reasoning_path are required for verify mode")
+        packet = EvidencePacket.model_validate(_read_json(Path(packet_path)))
+        reasoning = ReasoningOutput.model_validate(_read_json(Path(reasoning_path)))
+        verification = verify_reasoning(
+            packet, reasoning, use_mock=use_mock_reasoning, model=model
+        )
+        verification_out = _write_verification(packet.request_id, verification)
+        return PipelineResult(
+            mode=mode,
+            evidence_packet=packet,
+            reasoning_output=reasoning,
+            verification_output=verification,
+            verification_output_path=verification_out,
+            index_path=index,
+        )
 
     if mode in {"retrieve_and_run", "ingest_and_run", "retrieve"}:
         if asset_input is None:
@@ -167,11 +235,20 @@ def run_pipeline(
         output_root / "reasoning_outputs" / f"{packet.request_id}-{_timestamp()}.json",
         reasoning.model_dump(mode="json"),
     )
+
+    if verify:
+        verification = verify_reasoning(
+            packet, reasoning, use_mock=use_mock_reasoning, model=model
+        )
+        verification_out = _write_verification(packet.request_id, verification)
+
     return PipelineResult(
         mode=mode,
         evidence_packet=packet,
         reasoning_output=reasoning,
+        verification_output=verification,
         evidence_packet_path=packet_out,
         reasoning_output_path=reasoning_out,
+        verification_output_path=verification_out,
         index_path=index,
     )

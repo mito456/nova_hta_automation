@@ -94,7 +94,7 @@ ID_JOINER = ":"
 
 # LLM Configuration
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 GEMINI_TEMPERATURE = float(os.getenv("GEMINI_TEMPERATURE", "0.1"))
 GEMINI_MAX_TOKENS = int(os.getenv("GEMINI_MAX_TOKENS", "8192"))
 GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "300"))
@@ -395,7 +395,7 @@ def validate_verification_config() -> tuple[bool, str | None]:
     if not GEMINI_PRIMARY_MODEL:
         return False, (
             "GEMINI_PRIMARY_MODEL not set. Add it to .env "
-            "(e.g. GEMINI_PRIMARY_MODEL=gemini-2.5-flash)"
+            "(e.g. GEMINI_PRIMARY_MODEL=gemini-flash-latest)"
         )
     return True, None
 

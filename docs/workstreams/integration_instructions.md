@@ -431,7 +431,7 @@ deterministic precedent comparison
 LLM reasoning
 mock reasoning
 structured output
-Grok/xAI integration if already implemented
+Groq integration if already implemented
 inference status
 preliminary recommendation
 uncertainty
@@ -532,8 +532,8 @@ Support:
 LANCEDB_PATH
 EMBEDDING_MODEL
 KNOWLEDGE_BASE_VERSION
-GROK_MODEL
-XAI_API_KEY
+GROQ_MODEL
+GROQ_API_KEY
 
 and any existing project variables.
 
@@ -779,7 +779,7 @@ leakage controls
 EvidencePacket
 Workstream 3 reasoning
 mock reasoning
-Grok integration
+Groq integration
 Pydantic validation
 
 Reorganization must not reduce functionality.

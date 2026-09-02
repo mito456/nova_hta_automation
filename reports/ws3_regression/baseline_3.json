@@ -1,0 +1,215 @@
+{
+  "request_id": "REQ-001",
+  "precedent_comparison": {
+    "closest_precedent_case_id": "TA875",
+    "closest_precedent_asset_name": "Semaglutide",
+    "similarity_score": 0.81,
+    "similarities": [
+      "Adult obesity population",
+      "High-risk comorbidities",
+      "Specialist-service delivery",
+      "Comparable weight-loss outcome"
+    ],
+    "differences": [
+      "Theoretical asset has less mature long-term evidence",
+      "Comparator evidence is less developed",
+      "Cardiovascular outcomes are unavailable"
+    ],
+    "historical_restrictions": [
+      "Specialist weight-management service",
+      "Defined treatment duration",
+      "Stopping or reassessment rule"
+    ],
+    "other_precedents_considered": [
+      "TA1026"
+    ]
+  },
+  "positive_drivers": [
+    {
+      "driver": "Strong reported weight-loss efficacy",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "The asset profile reports a mean weight loss of 20.5 percent at 68 weeks.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: mean_weight_loss"
+        }
+      ]
+    },
+    {
+      "driver": "Plausible cost-effectiveness threshold",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The company-provided ICER is 28,000 GBP per QALY, falling within the standard NICE cost-effectiveness range, though unvalidated.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: icer"
+        }
+      ]
+    },
+    {
+      "driver": "Alignment with established obesity treatment pathways",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "The asset matches historical precedents such as Semaglutide (TA875) and Tirzepatide (TA1026) in treating adult obesity with high-risk comorbidities within specialist-service delivery.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": "precedent_comparison_already_computed"
+        },
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "Specialist-service delivery alignment"
+        }
+      ]
+    }
+  ],
+  "negative_drivers": [
+    {
+      "driver": "Absence of direct active-comparator evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Retrieval warnings indicate that no direct active-comparator evidence was supplied, which reduces confidence in relative effectiveness.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "driver": "Limited long-term durability and withdrawal evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Long-term weight-maintenance and withdrawal evidence is limited, echoing concerns raised in historical precedent TA875 regarding uncertain long-term treatment benefits.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: LIMITED_DURABILITY"
+        },
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "Uncertain long-term treatment benefit"
+        }
+      ]
+    },
+    {
+      "driver": "Unvalidated economic model and ICER",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The ICER was supplied by the company and has not been independently validated by an Evidence Review Group (ERG).",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "gap": "Lack of direct active-comparator trial data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Reduces the committee's confidence in comparative effectiveness against current standard of care.",
+      "recommended_action": "Provide head-to-head trial data or validated indirect treatment comparisons against active comparators.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "gap": "Limited long-term durability and cardiovascular outcome data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Creates uncertainty regarding long-term QALY gains and cost-effectiveness durability, potentially weakening the economic case.",
+      "recommended_action": "Generate long-term follow-up data and cardiovascular outcome studies.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: LIMITED_DURABILITY and MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    },
+    {
+      "gap": "Unvalidated economic model (ICER)",
+      "status": "weak",
+      "importance": "medium",
+      "likely_impact": "Prevents confirmation that the estimated 28,000 GBP ICER withstands independent critique.",
+      "recommended_action": "Submit the economic model for independent EAG validation and sensitivity analyses.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "suggested_restrictions": [
+    {
+      "restriction": "Restriction to specialist weight-management services",
+      "historical_basis": "Semaglutide (TA875) and Tirzepatide (TA1026)",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "Specialist service delivery requirement"
+        }
+      ]
+    },
+    {
+      "restriction": "Defined eligibility criteria based on BMI thresholds and weight-related comorbidities",
+      "historical_basis": "Semaglutide (TA875) and Tirzepatide (TA1026)",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": "Precedent matching features"
+        }
+      ]
+    },
+    {
+      "restriction": "Stopping or reassessment rule based on treatment response (e.g. 5% weight loss at 6 months)",
+      "historical_basis": "Tirzepatide (TA1026) and Semaglutide (TA875)",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA1026_P38_C02",
+          "case_id": "TA1026",
+          "note": "Response-based continuation considerations"
+        }
+      ]
+    }
+  ],
+  "preliminary_recommendation": {
+    "category": "recommended_with_restrictions",
+    "rationale": "The asset demonstrates strong short-term weight-loss efficacy and a preliminary ICER within acceptable decision thresholds, aligning closely with precedents like Semaglutide (TA875) and Tirzepatide (TA1026). However, due to uncertainties regarding long-term durability, missing active-comparator data, and an unvalidated economic model, the recommendation must be restricted to specialist weight-management services and incorporate stopping rules.",
+    "confidence": "moderate",
+    "severity_modifier": {
+      "weight": "not_assessed",
+      "rationale": "The provided evidence packet lacks sufficient clinical detail on baseline health-related quality of life and absolute QALY shortfall to formally assess eligibility for the PMG36 severity modifier (1.2x or 1.7x), though the target population suffers from severe obesity and comorbidities.",
+      "sources": []
+    },
+    "disclaimer": "Preliminary, unverified interpretation for hackathon prototype purposes only. Not a statistically validated probability and not an official NICE decision."
+  },
+  "reasoning_narrative": "Project ABC-123 is a GLP-1/GIP dual receptor agonist positioned for adults with obesity and high-risk comorbidities. Its reported mean weight loss of 20.5% at 68 weeks is substantial and mirrors the clinical profile of established precedents such as Semaglutide (TA875) and Tirzepatide (TA1026). The company-estimated ICER of 28,000 GBP per QALY suggests baseline plausibility within standard cost-effectiveness thresholds. However, significant evidence gaps exist, including missing direct active-comparator trials, limited long-term durability data, missing cardiovascular outcomes, and an unvalidated economic model. Following PMG36 guidance, where evidence is uncertain but points toward manageable cost-effectiveness within an established therapeutic class, a committee is likely to recommend the technology with specific restrictions\u2014namely, delivery through specialist weight-management services, strict eligibility criteria, and a formal treatment response stopping rule. Furthermore, because the asset is one of several similar options in the obesity class, a committee may consider comparative costs when choosing between similar technologies.",
+  "generated_by": "workstream3.ReasoningAgent",
+  "model_used": "gemini-flash-lite-latest"
+}

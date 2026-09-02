@@ -1,0 +1,219 @@
+{
+  "request_id": "REQ-001",
+  "precedent_comparison": {
+    "closest_precedent_case_id": "TA875",
+    "closest_precedent_asset_name": "Semaglutide",
+    "similarity_score": 0.81,
+    "similarities": [
+      "Adult obesity population",
+      "High-risk comorbidities",
+      "Specialist-service delivery",
+      "Comparable weight-loss outcome"
+    ],
+    "differences": [
+      "Theoretical asset has less mature long-term evidence",
+      "Comparator evidence is less developed",
+      "Cardiovascular outcomes are unavailable"
+    ],
+    "historical_restrictions": [
+      "Specialist weight-management service",
+      "Defined treatment duration",
+      "Stopping or reassessment rule"
+    ],
+    "other_precedents_considered": [
+      "TA1026"
+    ]
+  },
+  "positive_drivers": [
+    {
+      "driver": "Reported weight-loss efficacy",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "Company-reported mean weight loss of 20.5percent at 68 weeks.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: mean_weight_loss"
+        }
+      ]
+    },
+    {
+      "driver": "Plausible specialist-service pathway proposed",
+      "importance": "medium",
+      "evidence_status": "assumed",
+      "rationale": "Company has proposed delivery via a specialist weight-management service, mirroring accepted precedent pathways.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: specialist_service_requirement"
+        }
+      ]
+    }
+  ],
+  "negative_drivers": [
+    {
+      "driver": "No direct active-comparator evidence was supplied.",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Retrieval layer flagged this gap (MISSING_ACTIVE_COMPARATOR) as a warning of severity 'high'.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "driver": "Long-term weight-maintenance and withdrawal evidence is limited.",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "Retrieval layer flagged this gap (LIMITED_DURABILITY) as a warning of severity 'high'.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "driver": "Cardiovascular-outcome evidence is not available.",
+      "importance": "medium",
+      "evidence_status": "missing",
+      "rationale": "Retrieval layer flagged this gap (MISSING_CARDIOVASCULAR_DATA) as a warning of severity 'medium'.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    },
+    {
+      "driver": "The ICER was supplied by the company and has not been independently validated.",
+      "importance": "medium",
+      "evidence_status": "missing",
+      "rationale": "Retrieval layer flagged this gap (UNVALIDATED_ICER) as a warning of severity 'medium'.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "gap": "No direct active-comparator evidence was supplied.",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "May increase uncertainty in the committee's cost-effectiveness judgement, as seen in comparable precedents.",
+      "recommended_action": "Commission or supply the missing evidence before submission.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "gap": "Long-term weight-maintenance and withdrawal evidence is limited.",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "May increase uncertainty in the committee's cost-effectiveness judgement, as seen in comparable precedents.",
+      "recommended_action": "Commission or supply the missing evidence before submission.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "gap": "Cardiovascular-outcome evidence is not available.",
+      "status": "weak",
+      "importance": "medium",
+      "likely_impact": "May increase uncertainty in the committee's cost-effectiveness judgement, as seen in comparable precedents.",
+      "recommended_action": "Commission or supply the missing evidence before submission.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    },
+    {
+      "gap": "The ICER was supplied by the company and has not been independently validated.",
+      "status": "weak",
+      "importance": "medium",
+      "likely_impact": "May increase uncertainty in the committee's cost-effectiveness judgement, as seen in comparable precedents.",
+      "recommended_action": "Commission or supply the missing evidence before submission.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warning: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "suggested_restrictions": [
+    {
+      "restriction": "Specialist weight-management service",
+      "historical_basis": "Applied in TA875",
+      "inference_status": "pattern_inferred",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": null
+        }
+      ]
+    },
+    {
+      "restriction": "Defined treatment duration",
+      "historical_basis": "Applied in TA875",
+      "inference_status": "pattern_inferred",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": null
+        }
+      ]
+    },
+    {
+      "restriction": "Stopping or reassessment rule",
+      "historical_basis": "Applied in TA875",
+      "inference_status": "pattern_inferred",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": "TA875",
+          "note": null
+        }
+      ]
+    }
+  ],
+  "preliminary_recommendation": {
+    "category": "recommended_with_restrictions",
+    "rationale": "Closest precedent TA875 was 'recommended_with_restrictions'. Positive drivers (2) are offset by open evidence gaps (4), so restrictions mirroring precedent are suggested pending verification.",
+    "confidence": "low_to_moderate",
+    "severity_modifier": {
+      "weight": "not_assessed",
+      "rationale": "Mock reasoning path has no condition-severity or QALY-shortfall signal in the packet to judge a severity modifier; a real LLM run should assess this qualitatively per PMG36 Chapter 6.",
+      "sources": []
+    },
+    "disclaimer": "Preliminary, unverified interpretation for hackathon prototype purposes only. Not a statistically validated probability and not an official NICE decision."
+  },
+  "reasoning_narrative": "The asset shows 2 positive driver(s) against 4 negative driver(s)/gap(s), most closely resembling TA875 (similarity 0.81). Suggested restrictions mirror that precedent's historical restrictions. This is a mock, rule-based interpretation for offline testing, not an LLM output.",
+  "generated_by": "workstream3.ReasoningAgent",
+  "model_used": "mock"
+}

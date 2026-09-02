@@ -1,0 +1,233 @@
+{
+  "request_id": "REQ-001",
+  "precedent_comparison": {
+    "closest_precedent_case_id": "TA875",
+    "closest_precedent_asset_name": "Semaglutide",
+    "similarity_score": 0.81,
+    "similarities": [
+      "Adult obesity population",
+      "High-risk comorbidities",
+      "Specialist-service delivery",
+      "Comparable weight-loss outcome"
+    ],
+    "differences": [
+      "Theoretical asset has less mature long-term evidence",
+      "Comparator evidence is less developed",
+      "Cardiovascular outcomes are unavailable"
+    ],
+    "historical_restrictions": [
+      "Specialist weight-management service",
+      "Defined treatment duration",
+      "Stopping or reassessment rule"
+    ],
+    "other_precedents_considered": [
+      "TA1026"
+    ]
+  },
+  "positive_drivers": [
+    {
+      "driver": "Strong reported weight-loss efficacy",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "The asset profile reports a mean weight loss of 20.5 percent at 68 weeks for Project ABC-123.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: mean_weight_loss"
+        }
+      ]
+    },
+    {
+      "driver": "Plausible base-case cost-effectiveness",
+      "importance": "medium",
+      "evidence_status": "estimated",
+      "rationale": "The company estimates an ICER of 28,000 GBP per QALY within an annual price range of 4,000 to 6,000 GBP, which is within plausible decision-making thresholds before validation.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: icer and annual_price"
+        }
+      ]
+    },
+    {
+      "driver": "Precedent alignment for specialist delivery and stopping rules",
+      "importance": "high",
+      "evidence_status": "reported",
+      "rationale": "Historical precedents such as TA875 (Semaglutide) and TA1026 (Tirzepatide) support the use of specialist delivery pathways and stopping rules in obesity.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "Treatment in specialist weight-management service"
+        },
+        {
+          "chunk_id": "TA1026_P38_C02",
+          "case_id": "TA1026",
+          "note": "Response-based continuation rules"
+        }
+      ]
+    }
+  ],
+  "negative_drivers": [
+    {
+      "driver": "Missing active-comparator evidence",
+      "importance": "high",
+      "evidence_status": "missing",
+      "rationale": "No direct active-comparator evidence was supplied, limiting the ability to assess relative efficacy against standard of care.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "driver": "Limited long-term durability and withdrawal data",
+      "importance": "high",
+      "evidence_status": "estimated",
+      "rationale": "Long-term weight-maintenance and withdrawal evidence is limited, echoing uncertainties noted in precedent TA875.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "Committee considered long-term treatment benefit uncertain"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: LIMITED_DURABILITY"
+        }
+      ]
+    },
+    {
+      "driver": "Unvalidated economic model and ICER",
+      "importance": "medium",
+      "evidence_status": "confidential",
+      "rationale": "The supplied ICER of 28,000 GBP per QALY was provided by the company and remains unvalidated.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: UNVALIDATED_ICER"
+        }
+      ]
+    },
+    {
+      "driver": "Unavailable cardiovascular-outcome data",
+      "importance": "medium",
+      "evidence_status": "not_available",
+      "rationale": "Cardiovascular-outcome evidence is not currently available for Project ABC-123.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_CARDIOVASCULAR_DATA"
+        }
+      ]
+    }
+  ],
+  "evidence_gaps": [
+    {
+      "gap": "Lack of direct active comparator trials and comparative effectiveness data",
+      "status": "missing",
+      "importance": "high",
+      "likely_impact": "Reduces committee confidence in relative cost-effectiveness and net health benefit compared to existing alternatives.",
+      "recommended_action": "Generate head-to-head trial data or robust indirect treatment comparisons against active standard of care.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: MISSING_ACTIVE_COMPARATOR"
+        }
+      ]
+    },
+    {
+      "gap": "Uncertainty regarding long-term durability and post-discontinuation weight regain",
+      "status": "weak",
+      "importance": "high",
+      "likely_impact": "Could undermine long-term QALY gains projected in the economic model if benefits attenuate rapidly.",
+      "recommended_action": "Provide extended follow-up data or registry evidence tracking long-term maintenance and withdrawal outcomes.",
+      "sources": [
+        {
+          "chunk_id": "TA875_P42_C03",
+          "case_id": "TA875",
+          "note": "Uncertain long-term benefit"
+        }
+      ]
+    },
+    {
+      "gap": "Unvalidated company economic model (ICER)",
+      "status": "missing",
+      "importance": "medium",
+      "likely_impact": "Leaves the true cost-effectiveness threshold compliance unverified by an independent Evidence Review Group.",
+      "recommended_action": "Submit full economic model for independent external validation.",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "retrieval_warnings: UNVALIDATED_ICER"
+        }
+      ]
+    }
+  ],
+  "suggested_restrictions": [
+    {
+      "restriction": "Restriction to specialist weight-management services",
+      "historical_basis": "TA875 and TA1026",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA875_P15_C01",
+          "case_id": "TA875",
+          "note": "Specialist weight-management service requirement"
+        }
+      ]
+    },
+    {
+      "restriction": "Treatment stopping rule based on early weight-loss response (e.g. below 5% at 6 months)",
+      "historical_basis": "TA1026 and TA875",
+      "inference_status": "directly_precedented",
+      "sources": [
+        {
+          "chunk_id": "TA1026_P38_C02",
+          "case_id": "TA1026",
+          "note": "Response-based continuation rules"
+        },
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: stopping_rule"
+        }
+      ]
+    },
+    {
+      "restriction": "Defined patient eligibility criteria aligned with BMI thresholds and weight-related comorbidities",
+      "historical_basis": "TA875 and TA1026 clinical eligibility patterns",
+      "inference_status": "pattern_inferred",
+      "sources": [
+        {
+          "chunk_id": null,
+          "case_id": null,
+          "note": "asset profile field: target_population and bmi_threshold"
+        }
+      ]
+    }
+  ],
+  "preliminary_recommendation": {
+    "category": "managed_access",
+    "rationale": "Project ABC-123 demonstrates promising weight-loss efficacy and an estimated ICER near standard cost-effectiveness thresholds, but significant evidence gaps remain regarding long-term durability, active comparators, and unvalidated economic models. A managed access arrangement would permit patient access while generating required long-term data to resolve durability and comparative uncertainty.",
+    "confidence": "moderate",
+    "severity_modifier": {
+      "weight": "not_assessed",
+      "rationale": "The evidence packet does not contain specific data regarding severe QALY shortfall or life expectancy reduction for the obesity population under evaluation, making a definitive PMG36 Chapter 6 severity weighting unassessable at this stage.",
+      "sources": []
+    },
+    "disclaimer": "This is a preliminary, unverified reasoning output produced by Workstream 3 and does not represent an official NICE committee decision."
+  },
+  "reasoning_narrative": "Project ABC-123 exhibits strong short-term clinical efficacy with a mean weight loss of 20.5 percent at 68 weeks and an estimated ICER of 28,000 GBP per QALY, aligning reasonably with precedents such as Semaglutide (TA875) and Tirzepatide (TA1026). However, the evidence base carries notable weaknesses highlighted by retrieval warnings, including missing active comparators, limited long-term durability data, and an unvalidated economic model. Furthermore, because multiple close precedents (TA875 and TA1026) exist in the obesity space, a NICE committee would likely weigh comparative costs and service delivery implications between these similar options rather than relying solely on the closest single precedent. Given that cost-effectiveness appears plausible at the proposed price but long-term uncertainty is high, a managed_access recommendation is preferred to allow targeted data generation on durability and comparative effectiveness while maintaining appropriate specialist service restrictions and stopping rules.",
+  "generated_by": "workstream3.ReasoningAgent",
+  "model_used": "gemini-flash-lite-latest"
+}

@@ -5,9 +5,9 @@ Usage:
     # Offline, no API key needed — deterministic mock reasoning:
     python run_example.py --mock
 
-    # Real Grok call (requires XAI_API_KEY or GROK_API_KEY in env):
+    # Real Gemini call (requires GEMINI_API_KEY in env):
     python run_example.py
-    python run_example.py --model grok-4-fast
+    python run_example.py --model gemini-flash-latest
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def main() -> None:
         help="Path to an EvidencePacket JSON file.",
     )
     parser.add_argument("--mock", action="store_true", help="Use deterministic mock reasoning (no API call).")
-    parser.add_argument("--model", default=None, help="Grok model name (default: env GROK_MODEL or grok-4-fast).")
+    parser.add_argument("--model", default=None, help="Gemini model name (default: env GEMINI_MODEL or gemini-flash-latest).")
     parser.add_argument("--out", default=None, help="Optional path to write the ReasoningOutput JSON.")
     args = parser.parse_args()
 

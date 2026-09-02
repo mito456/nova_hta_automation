@@ -32,14 +32,32 @@ class LLMClient(Protocol):
 
 @dataclass
 class GeminiClient:
-    """Gemini LLM client wrapping google.generativeai."""
+    """Gemini LLM client wrapping the google-genai SDK (``google.genai``).
+
+    Migrated off the deprecated/EOL ``google.generativeai`` package, whose
+    gRPC path was hanging on ``:generateContent`` in this environment while
+    every other endpoint (models.list / models.get / countTokens) and a raw
+    HTTP/1.1 ``:generateContent`` all succeeded. The public surface is
+    unchanged: same ``provider`` / ``model_id`` attributes, same
+    ``generate_json(messages, timeout)`` semantics (one call, JSON mode,
+    ``json.loads`` of the response text), same config keys
+    (``GEMINI_API_KEY`` / ``GEMINI_MODEL`` / ``GEMINI_TEMPERATURE``).
+
+    ``response_schema`` is optional. When set (a google-genai-compatible schema
+    dict / ``types.Schema`` / pydantic model), it is passed to Gemini native
+    structured output so the contract does not have to be spelled out in the
+    prompt. Callers that leave it ``None`` (the M3 extractor, ``create_client``)
+    are unaffected.
+    """
 
     provider: str = "gemini"
     model_id: str = ""
-    _model: Any = None
+    response_schema: Any = None
+    _client: Any = None
+    _temperature: float = 0.1
 
     def __post_init__(self):
-        import google.generativeai as genai
+        from google import genai
         from .config import GEMINI_API_KEY, GEMINI_TEMPERATURE, validate_gemini_config
 
         valid, error = validate_gemini_config()
@@ -50,29 +68,39 @@ class GeminiClient:
             from .config import GEMINI_MODEL
             self.model_id = GEMINI_MODEL
 
-        genai.configure(api_key=GEMINI_API_KEY)
-        self._model = genai.GenerativeModel(
-            self.model_id,
-            generation_config=genai.GenerationConfig(
-                temperature=GEMINI_TEMPERATURE,
-                response_mime_type="application/json",
-            ),
-        )
+        self._temperature = GEMINI_TEMPERATURE
+        self._client = genai.Client(api_key=GEMINI_API_KEY)
 
     def generate_json(self, messages: list[dict[str, str]], timeout: int = 300) -> list | dict:
         """Call Gemini and return parsed JSON."""
+        from google.genai import types
+
         # Convert messages to Gemini format: [system_prompt, user_prompt]
         contents = [m["content"] for m in messages]
 
-        response = self._model.generate_content(
-            contents,
-            request_options={"timeout": timeout},
+        config_kwargs: dict[str, Any] = dict(
+            temperature=self._temperature,
+            response_mime_type="application/json",
+            # No tools are ever passed here; disabling AFC avoids a per-call
+            # advisory log line from google-genai.
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+            # google-genai expresses the request timeout in milliseconds.
+            http_options=types.HttpOptions(timeout=int(timeout * 1000)),
+        )
+        if self.response_schema is not None:
+            config_kwargs["response_schema"] = self.response_schema
+
+        response = self._client.models.generate_content(
+            model=self.model_id,
+            contents=contents,
+            config=types.GenerateContentConfig(**config_kwargs),
         )
 
-        if not response.text:
+        text = response.text
+        if not text:
             raise ValueError("Empty response from Gemini")
 
-        return json.loads(response.text)
+        return json.loads(text)
 
 
 # ---------------------------------------------------------------------------

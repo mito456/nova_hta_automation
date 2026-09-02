@@ -23,7 +23,6 @@ Recommended prompt rules (must follow exactly):
 - Do not invent unavailable values.
 - Use "not available" / evidence_status "not_available" or "missing" where evidence is missing.
 - Describe restrictions as suggestions, not confirmed requirements (use inference_status honestly).
-- Return only the required JSON structure via the tool call — no prose outside the tool call.
 """
 
 # PMG36 ("NICE health technology evaluations: the manual", Chapter 6 —
@@ -57,6 +56,25 @@ PMG36 (NICE manual, Chapter 6) alignment rules:
   (PMG36 6.3) — do not assume the closest precedent alone decides the outcome.
 """
 
+# Compact semantic guidance for two enum fields whose intended meaning is not
+# obvious from the value strings alone. The native response_schema remains the
+# authoritative structural/enum validator; this only conveys intent.
+CATEGORY_AND_INFERENCE_GUIDANCE = """\
+preliminary_recommendation.category is one of: "recommended",
+"recommended_with_restrictions",
+"recommended_only_in_research_or_with_special_arrangements", "managed_access",
+"not_recommended", "uncertain_insufficient_evidence". Use
+"recommended_with_restrictions" when the evidence is sufficient to recommend now,
+subject to eligibility / stopping / service conditions; use "managed_access" when
+cost-effectiveness is plausible but the evidence is not yet strong enough to be
+confident and a time-limited data-collection period could resolve the uncertainty.
+
+suggested_restrictions[].inference_status is one of: "directly_precedented" (a precedent
+applied this same restriction), "pattern_inferred" (drawn from a pattern across
+precedents / the asset profile, not stated verbatim), or "speculative" (reasonable but
+not grounded in precedent) — classify each restriction honestly by its actual basis.
+"""
+
 SYSTEM_PROMPT = f"""\
 You are the Workstream 3 HTA Reasoning Agent in a NICE-style Health \
 Technology Assessment (HTA) prototype pipeline.
@@ -76,6 +94,8 @@ preliminary and will be checked afterward.
 
 {PMG36_ALIGNMENT_RULES}
 
+{CATEGORY_AND_INFERENCE_GUIDANCE}
+
 Distinguish source roles when weighing evidence: company claims are the \
 company's own assertions (assign lower evidentiary weight when \
 uncorroborated), NICE committee judgements and EAG critiques carry more \
@@ -83,36 +103,36 @@ weight for how NICE is likely to reason, and final NICE recommendation \
 passages describe outcomes for OTHER appraisals (precedent), not this \
 theoretical asset.
 
-Call the `submit_reasoning_output` tool exactly once with your complete \
-answer. Do not include any explanation outside the tool call.
+Respond with exactly one JSON object containing your complete answer. Do \
+not include any explanation, markdown or code fences outside the JSON \
+object.
 """
 
 
 def build_user_prompt(packet: EvidencePacket, precedent_comparison: PrecedentComparison) -> str:
-    """Assemble the grounding context handed to the LLM: the asset
-    profile, the retrieved evidence passages (with citation metadata),
-    retrieval warnings, and the deterministically-computed precedent
-    comparison (for context only — do not ask the model to recompute it)."""
+    """Assemble the grounding context handed to the LLM: the asset profile,
+    the retrieved evidence passages (citation ids + source role), retrieval
+    warnings, every precedent in the packet, and the deterministically-computed
+    precedent comparison (for context only — do not ask the model to recompute
+    it)."""
 
     asset_json = packet.asset.model_dump(exclude_none=True)
 
-    evidence_items = []
-    for item in packet.retrieved_evidence:
-        evidence_items.append(
-            {
-                "chunk_id": item.chunk_id,
-                "case_id": item.case_id,
-                "text": item.text,
-                "source_role": item.source.source_role,
-                "document_type": item.source.document_type,
-                "section": item.source.section,
-                "page_start": item.source.page_start,
-                "page_end": item.source.page_end,
-                "driver_tags": item.driver_tags,
-            }
-        )
+    evidence_items = [
+        {
+            "chunk_id": item.chunk_id,
+            "case_id": item.case_id,
+            "text": item.text,
+            "source_role": item.source.source_role,
+            "driver_tags": item.driver_tags,
+        }
+        for item in packet.retrieved_evidence
+    ]
 
-    warnings = [w.model_dump() for w in packet.retrieval_warnings]
+    warnings = [
+        {"code": w.code, "severity": w.severity, "message": w.message}
+        for w in packet.retrieval_warnings
+    ]
 
     precedents_summary = [
         {
@@ -128,7 +148,6 @@ def build_user_prompt(packet: EvidencePacket, precedent_comparison: PrecedentCom
     ]
 
     payload = {
-        "request_id": packet.request_id,
         "asset_profile": asset_json,
         "precedent_comparison_already_computed": precedent_comparison.model_dump(),
         "all_precedents_in_packet": precedents_summary,
@@ -143,5 +162,5 @@ def build_user_prompt(packet: EvidencePacket, precedent_comparison: PrecedentCom
         + json.dumps(payload, indent=2, default=str)
         + "\n\nProduce positive_drivers, negative_drivers, evidence_gaps, "
         "suggested_restrictions, preliminary_recommendation and "
-        "reasoning_narrative via the submit_reasoning_output tool."
+        "reasoning_narrative as a single JSON object matching the supplied schema."
     )

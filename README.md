@@ -36,7 +36,7 @@ hta_predictor/
   ingestion/       Compatibility boundary for scanning, extraction, classification, verification
   processing/      Canonical materialization into AppraisalCase and EvidenceChunk rows
   retrieval/       Workstream 2 contracts, ranking, LanceDB adapter/setup, fusion, packet building
-  reasoning/       Workstream 3 agent, mock reasoning, Grok/xAI client, prompts, output schema
+  reasoning/       Workstream 3 agent, mock reasoning, Gemini JSON-mode client, prompts, output schema
   schemas/         Stable imports for AssetInput, EvidencePacket, ReasoningOutput, canonical rows
   *.py             Original ingestion/processing modules retained for backward compatibility
 pipeline/
@@ -67,26 +67,26 @@ examples/
 python -m pip install -e ".[dev,retrieval]"
 ```
 
-Optional Grok/xAI reasoning also needs the OpenAI-compatible SDK if it is not already installed:
-
-```bash
-python -m pip install openai
-```
+Workstream 3 reasoning runs on Google Gemini via `google-generativeai`, which is
+already pulled in by the base install.
 
 ## Environment
 
-`.env.example` documents all supported variables. The main `.env` has integrated placeholders for Workstream 3 Grok reasoning:
+`.env.example` documents all supported variables. The main `.env` drives
+Workstream 3 reasoning through the shared Gemini configuration:
 
 ```bash
 LANCEDB_PATH=data/lancedb
 EMBEDDING_MODEL=hashing-v1
 KNOWLEDGE_BASE_VERSION=local-v1
-GROK_MODEL=grok-4-fast
-XAI_API_KEY=
-GROK_API_KEY=
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-flash-latest
 ```
 
-Existing Gemini and OpenRouter variables are still used by ingestion, extraction, classification verification, and benchmarking. Secrets stay in `.env`; do not commit them.
+The same `GEMINI_*` variables are used by ingestion, extraction, classification
+verification, and benchmarking. OpenRouter remains a backup provider for those
+components only and is not used by Workstream 3. Secrets stay in `.env`; do not
+commit them.
 
 ## Data Flow
 
@@ -159,7 +159,7 @@ Run the complete default pipeline:
 python scripts/run_pipeline.py --asset examples/asset_input.json
 ```
 
-By default, if no `XAI_API_KEY` or `GROK_API_KEY` is present, Workstream 3 uses the deterministic mock reasoning path so local CI and demos still run end to end. Use `--real-llm` to require Grok/xAI.
+By default, if no `GEMINI_API_KEY` is present, Workstream 3 uses the deterministic mock reasoning path so local CI and demos still run end to end. Use `--real-llm` to require Gemini.
 
 ## Outputs
 

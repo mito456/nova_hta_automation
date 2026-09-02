@@ -244,8 +244,17 @@ class SourceRef(BaseModel):
 
 
 class PrecedentComparison(BaseModel):
-    """Deterministic — computed in code from EvidencePacket.precedents,
-    not by the LLM (see precedent.py)."""
+    """The deterministic layer of Workstream 3, computed in code from
+    EvidencePacket.precedents (see precedent.py) — never produced or altered
+    by the LLM.
+
+    This is the authoritative part of the reasoning output: which historical
+    NICE precedent is closest, how close, and what restrictions that precedent
+    actually carried. `ReasoningOutput.preliminary_recommendation` is the LLM's
+    separate, independent review and does not override or replace this object;
+    the two are kept as distinct fields precisely so a divergence between the
+    closest precedent's historical outcome and the LLM's preliminary call is
+    visible rather than silently reconciled."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -332,12 +341,30 @@ class PreliminaryRecommendation(BaseModel):
 
 class ReasoningOutput(BaseModel):
     """Structured output of Workstream 3, passed to Workstream 4 for
-    verification. Mirrors report section 4."""
+    verification. Mirrors report section 4.
+
+    Two layers, deliberately kept separate:
+
+    * ``precedent_comparison`` — DETERMINISTIC. Computed in code
+      (precedent.py) from the retrieved precedents. Authoritative; the LLM
+      never writes or edits it.
+    * ``positive_drivers`` / ``negative_drivers`` / ``evidence_gaps`` /
+      ``suggested_restrictions`` / ``preliminary_recommendation`` /
+      ``reasoning_narrative`` — the LLM's INDEPENDENT PRELIMINARY REVIEW of
+      that material. ``preliminary_recommendation`` is a preliminary,
+      unverified interpretation (see its ``disclaimer``); it is allowed to
+      diverge from the closest precedent's historical recommendation class
+      and should explain any divergence in its ``rationale``. It does not
+      replace or override ``precedent_comparison`` or constitute an official
+      NICE decision. Consumers should present both layers, not collapse the
+      LLM's category into "the answer"."""
 
     model_config = ConfigDict(extra="forbid")
 
     request_id: str = Field(description="Copied from the source EvidencePacket for traceability.")
+    # Deterministic layer (code-owned).
     precedent_comparison: PrecedentComparison
+    # LLM independent-review layer (from LLMReasoningPayload).
     positive_drivers: list[Driver] = Field(default_factory=list)
     negative_drivers: list[Driver] = Field(default_factory=list)
     evidence_gaps: list[EvidenceGap] = Field(default_factory=list)

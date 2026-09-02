@@ -4,7 +4,7 @@ Deterministic, rule-based stand-in for the LLM reasoning step.
 Used only when ReasoningAgent(use_mock=True). It is intentionally
 simple and non-LLM: it derives drivers/gaps/restrictions from
 retrieval_warnings and the closest precedent so the example script and
-tests can run end-to-end without a Grok API key, while still producing
+tests can run end-to-end without a Gemini API key, while still producing
 output shaped like a real LLM run for downstream (Workstream 4) testing.
 """
 
