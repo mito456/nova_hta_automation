@@ -69,14 +69,21 @@ class GeminiCriticClient:
                 "No Gemini API key found. Set GEMINI_API_KEY in the environment, "
                 "or pass api_key= explicitly."
             )
-        self.model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+        # Ordered fallback chain (shares WS3's config). ``model`` pins one model;
+        # ``None`` uses the configured GEMINI_MODELS chain.
+        from hta_predictor.config import resolve_gemini_models
+
+        self.models = resolve_gemini_models(model)
+        self.model = self.models[0]
+        self.last_model_used: Optional[str] = None
 
         # Lazy import so the package (and the mock path) load without google-genai.
         from hta_predictor.llm_client import GeminiClient
 
         self._client = GeminiClient(
-            model_id=self.model,
+            models=tuple(self.models),
             response_schema=GEMINI_VERIFICATION_RESPONSE_SCHEMA,
+            log_tag="WS4",
         )
 
     def generate(self, system_prompt: str, user_prompt: str) -> LLMVerificationPayload:
@@ -85,6 +92,9 @@ class GeminiCriticClient:
             GEMINI_RETRY_DELAY_SECONDS,
             GEMINI_TIMEOUT_SECONDS,
         )
+        from hta_predictor.diagnostics import get_logger
+
+        log = get_logger()
 
         messages = [
             {"role": "system", "content": system_prompt},
@@ -93,22 +103,45 @@ class GeminiCriticClient:
 
         last_error: Optional[Exception] = None
         attempts = max(1, GEMINI_MAX_RETRIES)
+        log.info(
+            "[WS4] Gemini request START (models=%s, max_attempts=%s)",
+            ",".join(self.models),
+            attempts,
+        )
         for attempt in range(attempts):
+            log.info("[WS4] attempt=%s", attempt + 1)
+            t0 = time.monotonic()
             try:
+                # generate_json applies the model fallback chain + per-model
+                # transient retries internally.
                 data = self._client.generate_json(messages, timeout=GEMINI_TIMEOUT_SECONDS)
             except json.JSONDecodeError as e:
                 last_error = e
-            except Exception as e:  # transport / API / empty-response
+                log.info("[WS4] attempt=%s FAILED: invalid JSON (%s)", attempt + 1, e)
+            except Exception as e:  # every model exhausted (fallback done downstream)
                 last_error = e
+                log.info("[WS4] attempt=%s FAILED: %s", attempt + 1, type(e).__name__)
+                break
             else:
                 try:
-                    return LLMVerificationPayload.model_validate(data)
+                    payload = LLMVerificationPayload.model_validate(data)
+                    self.last_model_used = getattr(self._client, "last_model_used", "") or self.model
+                    log.info(
+                        "[WS4] attempt=%s OK (model=%s, elapsed=%.2fs)",
+                        attempt + 1,
+                        self.last_model_used,
+                        time.monotonic() - t0,
+                    )
+                    log.info("[WS4] Gemini request SUCCESS")
+                    return payload
                 except ValidationError as e:
                     last_error = e
+                    log.info("[WS4] attempt=%s FAILED: schema validation", attempt + 1)
 
             if attempt < attempts - 1:
-                time.sleep(GEMINI_RETRY_DELAY_SECONDS * (attempt + 1))
+                delay = GEMINI_RETRY_DELAY_SECONDS * (attempt + 1)
+                log.info("[WS4] RETRY attempt=%s (sleep=%.1fs)", attempt + 2, delay)
+                time.sleep(delay)
 
-        raise RuntimeError(
-            f"Gemini verification failed after {attempts} attempt(s): {last_error}"
-        )
+        log.info("[WS4] FINAL FAILURE: %s", last_error)
+        raise RuntimeError(f"Gemini verification failed: {last_error}")

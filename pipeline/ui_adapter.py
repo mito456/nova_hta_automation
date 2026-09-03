@@ -17,11 +17,23 @@ from pathlib import Path
 from typing import Any, Callable, Literal
 
 from hta_predictor.config import PROJECT_ROOT
+from hta_predictor.diagnostics import (
+    get_logger,
+    log_gemini_config,
+    log_run_header,
+    new_run_id,
+)
 from hta_predictor.pipeline import run_pipeline as run_ingestion_pipeline
 from hta_predictor.retrieval.contracts import AssetInput, EvidencePacket
 from hta_predictor.retrieval.normalisation import normalize_asset
 from hta_predictor.reasoning import ReasoningOutput
-from pipeline.orchestrator import ensure_lancedb_index, reason_over_packet, retrieve_evidence
+from hta_predictor.reasoning_verification import VerificationOutput
+from pipeline.orchestrator import (
+    ensure_lancedb_index,
+    reason_over_packet,
+    retrieve_evidence,
+    verify_reasoning,
+)
 
 UploadStage = Literal[
     "Uploading",
@@ -30,6 +42,7 @@ UploadStage = Literal[
     "Building/searching LanceDB",
     "Retrieving evidence",
     "Running reasoning",
+    "Verifying reasoning",
     "Complete",
 ]
 
@@ -50,6 +63,7 @@ class UIAnalysisResult:
     prepared: PreparedUpload
     evidence_packet: EvidencePacket
     reasoning_output: ReasoningOutput
+    verification_output: VerificationOutput
     index_metadata: dict[str, Any]
     warnings: tuple[str, ...] = field(default_factory=tuple)
 
@@ -111,26 +125,87 @@ def run_uploaded_analysis(
     model: str | None = None,
     on_stage: Callable[[UploadStage], None] | None = None,
 ) -> UIAnalysisResult:
-    """Run upload preparation, retrieval, and WS3 reasoning with stage callbacks."""
+    """Run upload preparation, retrieval, and WS3 reasoning with stage callbacks.
+
+    Emits a terminal-only diagnostic trace (stderr, via ``logging``) for the
+    whole execution — run id, resolved Gemini config, and per-stage WS2/WS3/WS4
+    markers. Nothing is written to the Streamlit UI.
+    """
+    log = get_logger()
+    run_id = new_run_id()
+    log_run_header(log, run_id)
+    log.info(
+        "[RUN %s] upload=%s mock_reasoning=%s model=%s",
+        run_id,
+        Path(path).name,
+        use_mock_reasoning,
+        model or "(config default)",
+    )
+    log_gemini_config(log)
+
     _stage(on_stage, "Uploading")
     _stage(on_stage, "Ingesting")
+    log.info("[RUN %s] prepare/ingest START", run_id)
     prepared = prepare_upload(path, workspace=workspace)
+    log.info("[RUN %s] prepare/ingest OK (type=%s)", run_id, prepared.file_type)
 
     _stage(on_stage, "Processing")
     asset = normalize_asset(prepared.asset)
 
     _stage(on_stage, "Building/searching LanceDB")
     index_metadata = ensure_lancedb_index(index_path)
+    log.info("[RUN %s] lancedb index ready (rebuilt=%s)", run_id, index_metadata.get("rebuilt"))
 
     _stage(on_stage, "Retrieving evidence")
+    log.info("[WS2] retrieval START")
     packet = retrieve_evidence(asset, index_path=index_path)
+    log.info(
+        "[WS2] retrieval SUCCESS cases=%s passages=%s",
+        packet.retrieval_quality.cases_returned,
+        packet.retrieval_quality.passages_returned,
+    )
 
     _stage(on_stage, "Running reasoning")
-    reasoning = reason_over_packet(packet, use_mock=use_mock_reasoning, model=model)
+    log.info("[WS3] reasoning START (mock=%s)", use_mock_reasoning)
+    try:
+        reasoning = reason_over_packet(packet, use_mock=use_mock_reasoning, model=model)
+    except Exception as exc:  # noqa: BLE001 - trace, then let the caller handle it
+        log.info("[WS3] reasoning FAILED: %s: %s", type(exc).__name__, exc)
+        raise
+    log.info(
+        "[WS3] reasoning COMPLETE model=%s recommendation=%s",
+        reasoning.model_used,
+        _unwrap(reasoning.preliminary_recommendation.category),
+    )
+
+    _stage(on_stage, "Verifying reasoning")
+    log.info("[WS4] verification START (mock=%s)", use_mock_reasoning)
+    try:
+        verification = verify_reasoning(
+            packet, reasoning, use_mock=use_mock_reasoning, model=model
+        )
+    except Exception as exc:  # noqa: BLE001 - trace, then let the caller handle it
+        log.info("[WS4] verification FAILED: %s: %s", type(exc).__name__, exc)
+        raise
+    log.info(
+        "[WS4] verification COMPLETE status=%s critical_issues=%s",
+        _unwrap(verification.overall_status),
+        len(verification.critical_issues),
+    )
 
     _stage(on_stage, "Complete")
+    log.info(
+        "[RUN %s] COMPLETE final_status=%s", run_id, _unwrap(verification.overall_status)
+    )
     warnings = tuple(prepared.extraction_notes)
-    return UIAnalysisResult(prepared, packet, reasoning, index_metadata, warnings)
+    return UIAnalysisResult(
+        prepared, packet, reasoning, verification, index_metadata, warnings
+    )
+
+
+def _unwrap(value: Any) -> Any:
+    """Enum -> its ``.value``; anything else unchanged (for log formatting)."""
+    return getattr(value, "value", value)
 
 
 def _stage(callback: Callable[[UploadStage], None] | None, stage: UploadStage) -> None:

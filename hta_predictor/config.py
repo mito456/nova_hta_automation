@@ -96,6 +96,57 @@ ID_JOINER = ":"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 GEMINI_TEMPERATURE = float(os.getenv("GEMINI_TEMPERATURE", "0.1"))
+
+# ---------------------------------------------------------------------------
+# Ordered Gemini model fallback chain (WS3 reasoning / WS4 verification /
+# M3 extraction all share it).
+#
+# The first entry is always preferred. A request advances to the next entry on
+#   * 429 RESOURCE_EXHAUSTED  (quota is per-project-per-model, so another model
+#     frequently still has capacity)   -> immediate move, no per-model retry
+#   * 404 model unavailable            -> immediate move
+#   * 503 / timeout / network          -> normal per-model retries first, then
+#                                         move once those are exhausted
+# A successful response stops the chain immediately.
+#
+# Set GEMINI_MODELS (comma-separated) to override. When unset, the chain is
+# GEMINI_MODEL followed by the verified fallbacks below. Every model in the
+# default chain has been checked for: generateContent support, JSON mode,
+# native response_schema, and a 1,048,576-token input window (>> WS3/WS4/M3
+# prompts; output cap 65,536 >> GEMINI_MAX_TOKENS).
+# ---------------------------------------------------------------------------
+_DEFAULT_GEMINI_FALLBACKS = ("gemini-3.5-flash", "gemini-flash-lite-latest")
+
+
+def _resolve_gemini_model_chain() -> list[str]:
+    raw = os.getenv("GEMINI_MODELS")
+    if raw and raw.strip():
+        items = [m.strip() for m in raw.split(",") if m.strip()]
+    else:
+        items = [GEMINI_MODEL, *_DEFAULT_GEMINI_FALLBACKS]
+    # De-duplicate while preserving order.
+    return list(dict.fromkeys(items)) or [GEMINI_MODEL]
+
+
+GEMINI_MODELS = _resolve_gemini_model_chain()
+
+
+def resolve_gemini_models(
+    explicit: "str | list[str] | tuple[str, ...] | None" = None,
+) -> list[str]:
+    """Return the ordered Gemini fallback chain for a caller.
+
+    * ``explicit=None``  -> the configured :data:`GEMINI_MODELS` chain.
+    * ``explicit=str``   -> ``[explicit]`` only (caller pinned one model; no
+      surprise fallback to models it did not choose).
+    * ``explicit=list``  -> that list, de-duplicated, order preserved.
+    """
+    if explicit is None:
+        return list(GEMINI_MODELS)
+    if isinstance(explicit, (list, tuple)):
+        items = [str(m).strip() for m in explicit if m and str(m).strip()]
+        return list(dict.fromkeys(items)) or list(GEMINI_MODELS)
+    return [str(explicit).strip()]
 GEMINI_MAX_TOKENS = int(os.getenv("GEMINI_MAX_TOKENS", "8192"))
 GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "300"))
 GEMINI_MAX_RETRIES = int(os.getenv("GEMINI_MAX_RETRIES", "3"))

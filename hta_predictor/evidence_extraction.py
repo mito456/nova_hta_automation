@@ -27,7 +27,13 @@ from .config import (
     validate_gemini_config,
 )
 from .evidence_utils import is_meaningful_quote, truncate_quote, verify_quote_detailed
-from .llm_client import LLMClient, GeminiClient, OpenRouterClient, create_client
+from .llm_client import (
+    GeminiClient,
+    GeminiModelsExhausted,
+    LLMClient,
+    OpenRouterClient,
+    create_client,
+)
 from .models import EvidenceItem, EvidenceStatus, ExtractionMethod, PageRecord
 
 
@@ -203,6 +209,7 @@ class GeminiExtractor:
     """
 
     def __init__(self, model_name: str | None = None, provider: str | None = None):
+        explicit_model = model_name is not None
         self.model_name = model_name or GEMINI_MODEL
 
         # Auto-detect provider from model name if not specified
@@ -213,7 +220,15 @@ class GeminiExtractor:
                 provider = "openrouter"
 
         self.provider = provider
-        self._client = create_client(provider, self.model_name)
+        if provider == "gemini" and not explicit_model:
+            # Default M3 path: use the shared ordered Gemini fallback chain
+            # (429/404 -> next model; 503/timeout -> retry then next model).
+            from .config import GEMINI_MODELS
+
+            self._client = GeminiClient(models=tuple(GEMINI_MODELS), log_tag="M3")
+            self.model_name = self._client.model_id
+        else:
+            self._client = create_client(provider, self.model_name)
 
     def extract(self, prompt: str) -> list[dict[str, Any]]:
         """Call LLM with retry logic and return parsed JSON list."""
@@ -231,6 +246,10 @@ class GeminiExtractor:
                 return data
             except json.JSONDecodeError as e:
                 last_error = f"JSON decode error: {e}"
+            except GeminiModelsExhausted as e:
+                # Fallback chain already tried every model; no point re-looping.
+                last_error = f"{type(e).__name__}: {e}"
+                break
             except Exception as e:
                 last_error = f"{type(e).__name__}: {e}"
 
@@ -260,6 +279,10 @@ class GeminiExtractor:
                 return data
             except json.JSONDecodeError as e:
                 last_error = f"JSON decode error: {e}"
+            except GeminiModelsExhausted as e:
+                # Fallback chain already tried every model; no point re-looping.
+                last_error = f"{type(e).__name__}: {e}"
+                break
             except Exception as e:
                 last_error = f"{type(e).__name__}: {e}"
 

@@ -82,6 +82,10 @@ class ReasoningVerifier:
                 payload = self._client.generate(
                     SYSTEM_PROMPT, build_user_prompt(packet, reasoning, findings)
                 )
+                # Report the model that actually answered — may be a fallback.
+                self._model_name = (
+                    getattr(self._client, "last_model_used", None) or self._model_name
+                )
             except RuntimeError as exc:
                 llm_failed = True
                 llm_error = str(exc)

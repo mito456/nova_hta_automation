@@ -58,7 +58,9 @@ class ReasoningAgent:
         else:
             user_prompt = build_user_prompt(packet, precedent_comparison)
             llm_payload = self._client.generate(SYSTEM_PROMPT, user_prompt)
-            model_used = self._model_name
+            # Report the model that actually produced the output — may be a
+            # fallback further down the chain than the primary.
+            model_used = getattr(self._client, "last_model_used", None) or self._model_name
 
         # Assemble the two layers side by side. `precedent_comparison` is the
         # deterministic decision context; the remaining fields are the LLM's

@@ -110,17 +110,22 @@ class GeminiReasoningClient:
                 "No Gemini API key found. Set GEMINI_API_KEY in the "
                 "environment, or pass api_key= explicitly."
             )
-        # Explicit model resolution so a stale config-level GEMINI_MODEL
-        # default cannot silently override the WS3 reasoning model.
-        self.model = model or os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+        # Ordered fallback chain. ``model`` pins a single model (no fallback);
+        # ``None`` uses the configured GEMINI_MODELS chain.
+        from ..config import resolve_gemini_models
+
+        self.models = resolve_gemini_models(model)
+        self.model = self.models[0]
+        self.last_model_used: Optional[str] = None
 
         # Imported lazily so the package imports (and the mock path runs)
         # without google-generativeai being installed.
         from ..llm_client import GeminiClient
 
         self._client = GeminiClient(
-            model_id=self.model,
+            models=tuple(self.models),
             response_schema=GEMINI_RESPONSE_SCHEMA,
+            log_tag="WS3",
         )
 
     def generate(self, system_prompt: str, user_prompt: str) -> LLMReasoningPayload:
@@ -129,6 +134,9 @@ class GeminiReasoningClient:
             GEMINI_RETRY_DELAY_SECONDS,
             GEMINI_TIMEOUT_SECONDS,
         )
+        from ..diagnostics import get_logger
+
+        log = get_logger()
 
         # The output contract is enforced by GEMINI_RESPONSE_SCHEMA (native
         # structured output) + LLMReasoningPayload.model_validate below, so it
@@ -140,25 +148,48 @@ class GeminiReasoningClient:
 
         last_error: Optional[Exception] = None
         attempts = max(1, GEMINI_MAX_RETRIES)
+        log.info(
+            "[WS3] Gemini request START (models=%s, max_attempts=%s)",
+            ",".join(self.models),
+            attempts,
+        )
         for attempt in range(attempts):
+            log.info("[WS3] attempt=%s", attempt + 1)
+            t0 = time.monotonic()
             try:
+                # generate_json applies the model fallback chain + per-model
+                # transient retries internally.
                 data = self._client.generate_json(messages, timeout=GEMINI_TIMEOUT_SECONDS)
             except json.JSONDecodeError as e:
                 last_error = e
-            except Exception as e:  # transport / API / empty-response errors
+                log.info("[WS3] attempt=%s FAILED: invalid JSON (%s)", attempt + 1, e)
+            except Exception as e:  # every model exhausted (fallback done downstream)
                 last_error = e
+                log.info("[WS3] attempt=%s FAILED: %s", attempt + 1, type(e).__name__)
+                break
             else:
                 try:
-                    return LLMReasoningPayload.model_validate(data)
+                    payload = LLMReasoningPayload.model_validate(data)
+                    self.last_model_used = getattr(self._client, "last_model_used", "") or self.model
+                    log.info(
+                        "[WS3] attempt=%s OK (model=%s, elapsed=%.2fs)",
+                        attempt + 1,
+                        self.last_model_used,
+                        time.monotonic() - t0,
+                    )
+                    log.info("[WS3] Gemini request SUCCESS")
+                    return payload
                 except ValidationError as e:
                     last_error = e
+                    log.info("[WS3] attempt=%s FAILED: schema validation", attempt + 1)
 
             if attempt < attempts - 1:
-                time.sleep(GEMINI_RETRY_DELAY_SECONDS * (attempt + 1))
+                delay = GEMINI_RETRY_DELAY_SECONDS * (attempt + 1)
+                log.info("[WS3] RETRY attempt=%s (sleep=%.1fs)", attempt + 2, delay)
+                time.sleep(delay)
 
-        raise RuntimeError(
-            f"Gemini reasoning failed after {attempts} attempt(s): {last_error}"
-        )
+        log.info("[WS3] FINAL FAILURE: %s", last_error)
+        raise RuntimeError(f"Gemini reasoning failed: {last_error}")
 
 
 # ---------------------------------------------------------------------------
