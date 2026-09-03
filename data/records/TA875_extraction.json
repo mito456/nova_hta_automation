@@ -293,9 +293,478 @@
    }
   }
  },
- "decision_population": {},
- "clinical_evidence": {},
+ "decision_population": {
+  "marketing_authorisation_population": {
+   "units": "kg/m2",
+   "bmi_min": 27.0,
+   "min_comorbidity_count": 1,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "Semaglutide (Wegovy, Novo Nordisk) is 'indicated as an adjunct to a reduced- calorie diet and increased physical activity for weight management, including weight loss and weight maintenance, in adults with an initial Body Mass Index (BMI) of ≥30 kg/m 2 (obesity), or ≥27 kg/m 2 to <30 kg/m 2 (overweight) in the presence of at least one weight-related comorbidity'.",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "scope_population": {
+   "units": "kg/m2",
+   "provenance": {
+    "source_document_id": "1a176817ec616c97605c150b2b85bb97d9243472fb6eebb45d1bc0493e206c08",
+    "source_document_type": "final_scope",
+    "source_document_stage": "scoping",
+    "page_number": 1,
+    "supporting_quote": "To appraise the clinical and cost effectiveness of semaglutide, within its marketing authorisation, in addition to a reduced calorie diet and increased physical activity, for the management of people with obesity or overweight with risk factors.",
+    "value_status": "reported",
+    "asserted_by": "scope",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": true
+   }
+  },
+  "company_target_population": {
+   "units": "kg/m2",
+   "bmi_min": 30.0,
+   "min_comorbidity_count": 1,
+   "requires_comorbidity": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 11,
+    "supporting_quote": "people with a BMI of 30 kg/m 2 or more with at least 1 weight-related comorbidity. It suggested that these people may benefit most from pharmacological treatment and that they would be able to have treatment in specialist weight management services.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "population_narrowed_vs_scope": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "The company presented evidence in its submission for its target population, which was a more restricted population than the full marketing authorisation.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_accepted_by_committee": {
+   "value": [
+    "weight management support/diet and exercise",
+    "liraglutide for BMI>=35 with non-diabetic hyperglycaemia and high CV risk"
+   ],
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 12,
+    "supporting_quote": "The committee concluded that the appropriate comparators for semaglutide were: • weight management support, diet and exercise for people with a BMI of 30 kg/m 2 or more and at least 1 weight-related comorbidity • liraglutide plus weight management support, diet and exercise for people with a BMI of 35 kg/m 2 or more, non-diabetic hyperglycaemia and a high risk of cardiovascular disease.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_excluded_with_reason": [
+   {
+    "comparator": "orlistat",
+    "reason": "not often used in practice",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 12,
+     "supporting_quote": "The company proposed that orlistat should not be considered a comparator for semaglutide because it is not often used in practice.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "commercial_arrangement_present": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "The company has a commercial arrangement. This makes semaglutide available to the NHS with a discount. The size of the discount is commercial in confidence.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "treatment_setting_proposed": {
+   "value": "specialist weight management service (tier 3 or 4)",
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 10,
+    "supporting_quote": "Therefore, the committee agreed that semaglutide should only be available within a specialist weight management service.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "service_capacity_concern_raised": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 26,
+    "supporting_quote": "There would therefore be big implications for NHS service delivery if the population were to be significantly expanded as in the company's original target population.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.92,
+    "is_pre_decision": false
+   }
+  },
+  "unmet_need_asserted": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The committee concluded that there is a large unmet need for many people living with obesity, and that semaglutide would be a welcome new treatment option.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  }
+ },
+ "clinical_evidence": {
+  "primary_endpoint_type": {
+   "value": "surrogate_weight_change",
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 13,
+    "supporting_quote": "STEP 1 was a randomised double-blind trial that compared a semaglutide once- weekly injection with placebo. Both groups also had lifestyle interventions including counselling, a reduced-calorie diet and increased physical activity with 68‑week treatment and follow up.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "weight_outcome": {
+   "metric": "pct_body_weight_change",
+   "difference": {
+    "value": -12.4,
+    "unit": "% body weight change",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "Weight-related outcomes favoured semaglutide compared with placebo in the full trial population. The difference in mean percentage change in body weight at 68 weeks was -12.4%.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   },
+   "timepoint_weeks": {
+    "value": 68.0,
+    "unit": "weeks",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "Weight-related outcomes favoured semaglutide compared with placebo in the full trial population. The difference in mean percentage change in body weight at 68 weeks was -12.4%.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    }
+   },
+   "difference_vs_active_comparator": {
+    "value": -9.38,
+    "unit": "% body weight change",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 16,
+     "supporting_quote": "Results for the full trial population supported the results from the indirect treatment comparison. The difference in mean percentage change in body weight at 68 weeks was -9.38%.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "secondary_outcomes": [
+   {
+    "outcome": "glycaemic status reversal, full trial population",
+    "measure": "percentage_point_difference",
+    "estimate": {
+     "value": 40.7,
+     "provenance": {
+      "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 15,
+      "supporting_quote": "The proportion who shifted from non-diabetic hyperglycaemia to normoglycaemia in the full trial population was 79.8% with semaglutide compared with 39.1% with placebo (40.7% treatment difference).",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   }
+  ],
+  "indirect_comparison": {
+   "used": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 15,
+     "supporting_quote": "The company presented an indirect treatment comparison using individual patient data from",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.9,
+     "is_pre_decision": false
+    }
+   },
+   "head_to_head_available": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 16,
+     "supporting_quote": "At technical engagement, the company submitted direct head-to-head data for semaglutide compared with liraglutide (both alongside a lifestyle intervention) from the STEP 8 trial.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "trial_population_matches_eligible_population": {
+   "value": "materially_mismatched",
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 14,
+    "supporting_quote": "The committee concluded that the population in STEP 1 had a larger proportion of a high-risk population. This meant it did not reflect the population distribution of overweight and obesity in the general population.",
+    "value_status": "reported",
+    "asserted_by": "eag_erg",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "generalisability_concerns": [
+   {
+    "value": "STEP 1 excluded people with type 2 diabetes who could receive semaglutide in practice",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 14,
+     "supporting_quote": "The committee concluded that STEP 1 did not include people with type 2 diabetes, so did not cover the whole population who would potentially be offered semaglutide in the NHS.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "longer_term_evidence_expected": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 22,
+    "supporting_quote": "The company explained that there would be further evidence on the long-term cardiovascular outcomes with semaglutide from the SELECT trial.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.94,
+    "is_pre_decision": false
+   }
+  },
+  "evidence_gaps": [
+   {
+    "value": "no evidence for longer-term or maintenance use",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 19,
+     "supporting_quote": "There is no evidence for longer-term use of semaglutide available, including evidence for maintenance treatment.",
+     "value_status": "reported",
+     "asserted_by": "eag_erg",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "trials": [
+   {
+    "trial_id": "STEP 1",
+    "design": "rct_double_blind",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 13,
+     "supporting_quote": "STEP 1 was a randomised double-blind trial that compared a semaglutide once- weekly injection with placebo.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.97,
+     "is_pre_decision": false
+    },
+    "sample_size_total": {
+     "value": 1961,
+     "provenance": {
+      "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 15,
+      "supporting_quote": "The full trial population (n=1,961) included adults living with obesity (BMI of 30 kg/m 2 or more) or overweight (BMI of 27 kg/m 2 to 29.9 kg/m 2) with at least 1 weight-related comorbidity.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    "subgroup_sizes": [
+     {
+      "label": "posthoc subgroup",
+      "n": 1470,
+      "provenance": {
+       "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+       "source_document_type": "published_guidance",
+       "source_document_stage": "final_publication",
+       "page_number": 15,
+       "supporting_quote": "The post-hoc subgroup analysis (n=1,470) included adults with a BMI of 30 kg/m 2 or more with at least 1 weight-related comorbidity.",
+       "value_status": "reported",
+       "asserted_by": "company",
+       "extraction_confidence": 0.96,
+       "is_pre_decision": false
+      }
+     }
+    ],
+    "evidence_is_posthoc_subgroup": {
+     "value": true,
+     "provenance": {
+      "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 15,
+      "supporting_quote": "The company presented the full trial analysis and a post-hoc subgroup analysis of STEP 1.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    },
+    "mean_baseline_bmi": {
+     "value": 37.9,
+     "unit": "kg/m2",
+     "provenance": {
+      "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 13,
+      "supporting_quote": "The average BMI in the trial was 37.9 kg/m 2.",
+      "value_status": "reported",
+      "asserted_by": "company",
+      "extraction_confidence": 0.95,
+      "is_pre_decision": false
+     }
+    },
+    "exclusion_criteria": [
+     "people with type 2 diabetes excluded"
+    ]
+   },
+   {
+    "trial_id": "STEP 8",
+    "design": "rct_open_label",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 16,
+     "supporting_quote": "STEP 8 was a randomised controlled trial including 388 adults living with obesity (BMI of 30 kg/m 2 or more) or overweight (BMI of 27 kg/m 2 to 29.9 kg/m 2) with at least 1 weight-related comorbidity (hypertension, dyslipidaemia, obstructive sleep apnoea or cardiovascular disease) and without type 2 diabetes.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ]
+ },
  "economic_evidence": {
+  "model": {
+   "model_type": "cohort_state_transition",
+   "health_states_count": {
+    "value": 11,
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 16,
+     "supporting_quote": "The company submitted a cohort-transition model with 11 health states to estimate the cost effectiveness of semaglutide in 2 subgroups:",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "extrapolation": {
+   "uses_risk_equations": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 21,
+     "supporting_quote": "The company's model used risk equations to estimate the risk of long-term cardiovascular events such as an acute coronary event or stroke, and the risk of developing type 2 diabetes.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.96,
+     "is_pre_decision": false
+    }
+   },
+   "risk_equations_validated_for_indication": "not_validated_committee_noted",
+   "time_to_weight_regain_years": {
+    "value": 3,
+    "unit": "years",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 19,
+     "supporting_quote": "The company included an assumption that 3 years after stopping semaglutide (with a 2‑year treatment period), the weight advantage with semaglutide would be lost.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  },
   "results": {
    "icers": [
     {
@@ -310,11 +779,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 15,
       "value_status": "reported",
       "asserted_by": "committee",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -329,11 +798,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 17,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -348,11 +817,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 17,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -367,11 +836,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 20,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -386,11 +855,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -405,11 +874,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -424,11 +893,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -443,11 +912,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -462,11 +931,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -481,11 +950,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -500,11 +969,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 27,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -519,11 +988,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -538,11 +1007,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -557,11 +1026,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -576,11 +1045,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -595,11 +1064,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -614,11 +1083,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -633,11 +1102,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -652,11 +1121,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -671,11 +1140,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -690,11 +1159,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 28,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -709,11 +1178,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -728,11 +1197,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -747,11 +1216,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -766,11 +1235,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -785,11 +1254,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -804,11 +1273,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -823,11 +1292,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -842,11 +1311,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -861,11 +1330,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -880,11 +1349,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 29,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -899,11 +1368,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -918,11 +1387,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -937,11 +1406,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -956,11 +1425,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -975,11 +1444,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -994,11 +1463,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1013,11 +1482,11 @@
       "source_document_id": "a52820466610733f401f53543a8a55f4a76244d69e6759b93ec6c6219deb8083",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 35,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1033,6 +1502,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 83,
       "table_or_figure_ref": "Table 15: Summary list of published cost-effectiveness studies",
       "value_status": "reported",
@@ -1052,6 +1522,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 85,
       "value_status": "reported",
       "asserted_by": "company",
@@ -1071,6 +1542,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 148,
       "table_or_figure_ref": "Table 52: Base-case results for semaglutide 2.4 mg versus diet and exercise",
       "value_status": "redacted_commercial_in_confidence",
@@ -1091,6 +1563,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 149,
       "table_or_figure_ref": "Table 53: Base-case results (probabilistic) for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1111,6 +1584,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1131,6 +1605,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1151,6 +1626,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1171,6 +1647,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1191,6 +1668,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1211,6 +1689,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1231,6 +1710,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1251,6 +1731,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1271,6 +1752,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1291,6 +1773,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 152,
       "table_or_figure_ref": "Table 54: Deterministic sensitivity analysis for semaglutide 2.4 mg versus diet",
       "value_status": "redacted_commercial_in_confidence",
@@ -1311,6 +1794,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1331,6 +1815,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1351,6 +1836,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1371,6 +1857,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1391,6 +1878,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1411,6 +1899,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1431,6 +1920,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1451,6 +1941,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1471,6 +1962,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1491,6 +1983,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1511,6 +2004,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1531,6 +2025,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1551,6 +2046,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1571,6 +2067,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1591,6 +2088,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1611,6 +2109,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 156,
       "table_or_figure_ref": "Table 56: Summary scenario results for semaglutide 2.4 mg versus diet and",
       "value_status": "redacted_commercial_in_confidence",
@@ -1631,6 +2130,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 159,
       "table_or_figure_ref": "Table 57: Base case results (deterministic) for semaglutide 2.4 mg versus",
       "value_status": "redacted_commercial_in_confidence",
@@ -1651,6 +2151,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 159,
       "table_or_figure_ref": "Table 58: Base-case results (probabilistic) for semaglutide 2.4 mg versus",
       "value_status": "redacted_commercial_in_confidence",
@@ -1671,6 +2172,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
       "value_status": "redacted_commercial_in_confidence",
@@ -1691,6 +2193,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
       "value_status": "redacted_commercial_in_confidence",
@@ -1711,6 +2214,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
       "value_status": "redacted_commercial_in_confidence",
@@ -1731,6 +2235,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 163,
       "table_or_figure_ref": "Table 60: Summary scenario results for semaglutide 2.4 mg versus liraglutide",
       "value_status": "redacted_commercial_in_confidence",
@@ -1751,6 +2256,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 242,
       "table_or_figure_ref": "Table 2 Company base-case results for semaglutide 2.4 mg versus diet and physical",
       "value_status": "redacted_commercial_in_confidence",
@@ -1770,6 +2276,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 243,
       "table_or_figure_ref": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -1789,6 +2296,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 243,
       "table_or_figure_ref": "Table 3 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -1809,6 +2317,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 336,
       "table_or_figure_ref": "Table 40 Company base case results for semaglutide 2.4 mg versus diet and physical",
       "value_status": "redacted_commercial_in_confidence",
@@ -1829,6 +2338,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 336,
       "table_or_figure_ref": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -1849,6 +2359,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 336,
       "table_or_figure_ref": "Table 41 Subgroup results for semaglutide 2.4 mg versus liraglutide 3.0mg (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -1869,6 +2380,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1889,6 +2401,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1909,6 +2422,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1929,6 +2443,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1949,6 +2464,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1969,6 +2485,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -1989,6 +2506,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -2009,6 +2527,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -2029,6 +2548,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -2049,6 +2569,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 345,
       "table_or_figure_ref": "Table 51 Scenarios conducted on the ERG base case",
       "value_status": "redacted_commercial_in_confidence",
@@ -2069,6 +2590,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
+      "is_pre_decision": true,
       "page_number": 388,
       "table_or_figure_ref": "Table 1: ICERs for BMI ≥ 30 plus comorbidity using data from STEP 2, Company Model (PAS price)",
       "value_status": "reported",
@@ -2088,6 +2610,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
+      "is_pre_decision": true,
       "page_number": 391,
       "table_or_figure_ref": "Table 3: Illustrative ICERs for BMI ≥ 30 using data from STEP 2, Diabetes Model (PAS price)",
       "value_status": "reported",
@@ -2108,6 +2631,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
+      "is_pre_decision": true,
       "page_number": 405,
       "table_or_figure_ref": "Table 5: ICERs using data from STEP 2, Company Model (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -2128,6 +2652,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "technical_engagement_response",
       "source_document_stage": "technical_engagement",
+      "is_pre_decision": true,
       "page_number": 405,
       "table_or_figure_ref": "Table 6: Illustrative ICERs using data from STEP 2, Diabetes Model (list price)",
       "value_status": "redacted_commercial_in_confidence",
@@ -2148,6 +2673,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 523,
       "table_or_figure_ref": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
       "value_status": "reported",
@@ -2168,6 +2694,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 523,
       "table_or_figure_ref": "Table 2 Results from the company’s additional analyses for patients with BMI ≥ 30",
       "value_status": "reported",
@@ -2188,6 +2715,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2208,6 +2736,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2228,6 +2757,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2248,6 +2778,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2268,6 +2799,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2288,6 +2820,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2308,6 +2841,7 @@
       "source_document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 533,
       "table_or_figure_ref": "Table 6 Scenarios conducted on the ERG liraglutide-eligible subgroup (with list price",
       "value_status": "redacted_commercial_in_confidence",
@@ -2582,13 +3116,120 @@
     }
    }
   ],
-  "key_issue_count": 12
+  "key_issue_count": 12,
+  "acceptable_icer_threshold_stated": {
+   "value": 20000,
+   "provenance": {
+    "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 23,
+    "supporting_quote": "Based on these uncertainties, the committee agreed that it needed a high level of confidence that the ICER was at the lower end of the range for acceptable cost effectiveness (£20,000 to £30,000 per QALY gained).",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "uncounted_benefits": [
+   {
+    "value": "reduced liver disease risk",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 26,
+     "supporting_quote": "It discussed that, while the long-term benefits of weight loss were modelled, some long-term benefits such as reduced risk of liver disease may not have been captured in the model.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.92,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": "reduced COVID-19 adverse events",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 26,
+     "supporting_quote": "It discussed that, while the long-term benefits of weight loss were modelled, some long-term benefits such as reduced risk of liver disease may not have been captured in the model.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.92,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": "reduced social isolation and stigma",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 26,
+     "supporting_quote": "It discussed that, while the long-term benefits of weight loss were modelled, some long-term benefits such as reduced risk of liver disease may not have been captured in the model.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.92,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": "improved fertility/IVF success",
+    "provenance": {
+     "source_document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 26,
+     "supporting_quote": "It discussed that, while the long-term benefits of weight loss were modelled, some long-term benefits such as reduced risk of liver disease may not have been captured in the model.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.92,
+     "is_pre_decision": false
+    }
+   }
+  ]
  },
- "ground_truth": {},
+ "ground_truth": {
+  "recommendation_class": {
+   "value": "recommended_with_restrictions",
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 4,
+    "supporting_quote": "Semaglutide is recommended as an option for weight management, including weight loss and weight maintenance, alongside a reduced-calorie diet and increased physical activity in adults, only if:",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.98,
+    "is_pre_decision": false
+   }
+  },
+  "population_restricted_vs_scope": {
+   "value": true,
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 12,
+    "supporting_quote": "The committee concluded that the appropriate population for semaglutide comprises people at the highest risk for the adverse effects of obesity. This is the population eligible for specialist weight management services.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.93,
+    "is_pre_decision": false
+   }
+  },
+  "restriction_components": [
+   "maximum_treatment_duration",
+   "stopping_rule_non_response",
+   "ethnicity_adjusted_bmi_threshold",
+   "commercial_arrangement_condition",
+   "grandfathering_clause"
+  ],
+  "restriction_count": 5
+ },
  "extraction_meta": {
-  "schema_version": "hta_extraction_schema/2.0.0",
+  "schema_version": "hta_extraction_schema/2.1.0",
   "extraction_model": "claude-opus-5 acting as the extraction model; tables via pymupdf.find_tables; every quote verified",
-  "extraction_timestamp": "2026-08-26T18:21:35.929214+00:00",
+  "extraction_timestamp": "2026-08-30T16:50:29.266157+00:00",
   "documents_ingested": [
    {
     "document_id": "de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7",
@@ -2605,17 +3246,58 @@
     "document_stage": "scoping",
     "file_name": "final-scope.pdf",
     "page_count": 5,
-    "pages_read": 1,
+    "pages_read": 2,
+    "parser": "pymupdf"
+   },
+   {
+    "document_id": "ebe51ec96c7da50e06ebdb22484e0c8d1f4a80f1e751a189ff780a570d10cfaf",
+    "document_type": "published_guidance",
+    "document_stage": "final_publication",
+    "file_name": "semaglutide-for-managing-overweight-and-obesity-pdf-82613674831813.pdf",
+    "page_count": 32,
+    "pages_read": 33,
     "parser": "pymupdf"
    }
   ],
   "core_parameters_reported": 13,
-  "fields_populated_count": 118,
+  "fields_populated_count": 152,
   "fields_redacted_count": 61,
   "leakage_guard": {
-   "feature_fields_sourced_only_from_pre_decision_documents": true,
-   "violation_count": 0,
-   "violations": []
+   "feature_fields_sourced_only_from_pre_decision_documents": false,
+   "violation_count": 31,
+   "violations": [
+    "clinical_evidence.evidence_gaps",
+    "clinical_evidence.generalisability_concerns",
+    "clinical_evidence.indirect_comparison.head_to_head_available",
+    "clinical_evidence.indirect_comparison.used",
+    "clinical_evidence.longer_term_evidence_expected",
+    "clinical_evidence.primary_endpoint_type",
+    "clinical_evidence.secondary_outcomes.estimate",
+    "clinical_evidence.trial_population_matches_eligible_population",
+    "clinical_evidence.trials",
+    "clinical_evidence.trials.evidence_is_posthoc_subgroup",
+    "clinical_evidence.trials.mean_baseline_bmi",
+    "clinical_evidence.trials.sample_size_total",
+    "clinical_evidence.trials.subgroup_sizes",
+    "clinical_evidence.weight_outcome.difference",
+    "clinical_evidence.weight_outcome.difference_vs_active_comparator",
+    "clinical_evidence.weight_outcome.timepoint_weeks",
+    "decision_population.commercial_arrangement_present",
+    "decision_population.company_target_population",
+    "decision_population.comparators_accepted_by_committee",
+    "decision_population.comparators_excluded_with_reason",
+    "decision_population.marketing_authorisation_population",
+    "decision_population.population_narrowed_vs_scope",
+    "decision_population.service_capacity_concern_raised",
+    "decision_population.treatment_setting_proposed",
+    "decision_population.unmet_need_asserted",
+    "economic_evidence.extrapolation.time_to_weight_regain_years",
+    "economic_evidence.extrapolation.uses_risk_equations",
+    "economic_evidence.model.health_states_count",
+    "economic_evidence.results.icers",
+    "uncertainty_and_reasoning.acceptable_icer_threshold_stated",
+    "uncertainty_and_reasoning.uncounted_benefits"
+   ]
   }
  }
 }

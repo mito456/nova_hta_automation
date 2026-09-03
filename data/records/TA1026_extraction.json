@@ -293,7 +293,138 @@
    }
   }
  },
- "decision_population": {},
+ "decision_population": {
+  "marketing_authorisation_population": {
+   "units": "kg/m2",
+   "bmi_min": 27.0,
+   "min_comorbidity_count": 1,
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 8,
+    "supporting_quote": "Tirzepatide (Mounjaro, Eli Lilly) is indicated for 'weight management, including weight loss and weight maintenance, as an adjunct to a reduced-calorie diet and increased physical activity in adults with an initial Body Mass Index (BMI) of: • ≥30 kg/m 2 (obesity) or • ≥27 kg/m 2 to <30 kg/m 2 (overweight) in the presence of at least one weight- related comorbid condition",
+    "value_status": "reported",
+    "asserted_by": "marketing_authorisation",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "company_target_population": {
+   "units": "kg/m2",
+   "bmi_min": 30.0,
+   "min_comorbidity_count": 1,
+   "requires_comorbidity": true,
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The company proposed that tirzepatide could be used for adults with a BMI of at least 30 kg/m 2 and at least 1 weight-related comorbidity.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "comparators_accepted_by_committee": {
+   "value": [
+    "diet and exercise support",
+    "semaglutide in specialist weight management services"
+   ],
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "Clinical trial evidence suggests that tirzepatide with diet and exercise support is more effective compared with diet and exercise support alone. Indirect comparisons suggest it is more effective compared with semaglutide alongside diet and exercise support.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "active_comparator_present": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "Indirect comparisons suggest it is more effective compared with semaglutide alongside diet and exercise support.",
+    "value_status": "reported",
+    "asserted_by": "company",
+    "extraction_confidence": 0.95,
+    "is_pre_decision": false
+   }
+  },
+  "treatment_setting_proposed": {
+   "value": "primary care or specialist weight management services",
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "Tirzepatide can be used in primary care or specialist weight management services.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "list_price": [
+   {
+    "value": 133.0,
+    "unit": "GBP per 4-week supply",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 8,
+     "supporting_quote": "The list prices of tirzepatide (excluding VAT; company communication) for a 4-week supply of pre-filled pen devices for subcutaneous injection are: • £133.00 for 2.5 mg • £180.00 for 5 mg • £255.00 for 7.5 mg and 10 mg • £330.00 for 12.5 mg and 15 mg.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.98,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "value": 330.0,
+    "unit": "GBP per 4-week supply",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 8,
+     "supporting_quote": "The list prices of tirzepatide (excluding VAT; company communication) for a 4-week supply of pre-filled pen devices for subcutaneous injection are: • £133.00 for 2.5 mg • £180.00 for 5 mg • £255.00 for 7.5 mg and 10 mg • £330.00 for 12.5 mg and 15 mg.",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.98,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "qualifying_comorbidities": {
+   "value": [
+    "high blood pressure",
+    "dyslipidaemia",
+    "obstructive sleep apnoea",
+    "cardiovascular disease",
+    "type 2 diabetes"
+   ],
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "It says that your eligibility for tirzepatide will depend on your BMI and how many of the following weight-related health conditions you have: • high blood pressure • dyslipidaemia (abnormal blood fats) • obstructive sleep apnoea • cardiovascular disease (for example, heart disease) • type 2 diabetes.",
+    "value_status": "reported",
+    "asserted_by": "nhs_england",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  }
+ },
  "clinical_evidence": {},
  "economic_evidence": {
   "results": {
@@ -310,11 +441,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 42,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -329,11 +460,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 42,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -348,11 +479,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 42,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -367,11 +498,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 42,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -386,11 +517,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 42,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -405,11 +536,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 43,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -424,11 +555,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 43,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -443,11 +574,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 43,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -462,11 +593,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -481,11 +612,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -500,11 +631,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -519,11 +650,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -538,11 +669,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -557,11 +688,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -576,11 +707,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -595,11 +726,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -614,11 +745,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -633,11 +764,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 44,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -652,11 +783,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -671,11 +802,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -690,11 +821,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -709,11 +840,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -728,11 +859,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -747,11 +878,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -766,11 +897,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -785,11 +916,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -804,11 +935,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -823,11 +954,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 45,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -842,11 +973,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 46,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -861,11 +992,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 46,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -880,11 +1011,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 46,
       "value_status": "reported",
       "asserted_by": "company",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -899,11 +1030,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 47,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -918,11 +1049,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 47,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -937,11 +1068,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 47,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -956,11 +1087,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 47,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -975,11 +1106,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 47,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -994,11 +1125,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1013,11 +1144,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1032,11 +1163,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1051,11 +1182,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1070,11 +1201,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1089,11 +1220,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1108,11 +1239,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1127,11 +1258,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1146,11 +1277,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1165,11 +1296,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1184,11 +1315,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 48,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1203,11 +1334,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1222,11 +1353,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1241,11 +1372,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1260,11 +1391,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1279,11 +1410,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1298,11 +1429,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1317,11 +1448,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1336,11 +1467,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1355,11 +1486,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1374,11 +1505,11 @@
       "source_document_id": "ef377a3210279bc40293adbcd809c59c143bf439b35cd6938685e38e4a33b5d9",
       "source_document_type": "final_draft_guidance",
       "source_document_stage": "fad_fdg",
+      "is_pre_decision": false,
       "page_number": 49,
       "value_status": "reported",
       "asserted_by": "eag_erg",
-      "extraction_confidence": 0.96,
-      "is_pre_decision": false
+      "extraction_confidence": 0.96
      }
     },
     {
@@ -1394,6 +1525,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 103: Base-case results for tirzepatide 5 mg (probabilistic)",
       "value_status": "reported",
@@ -1414,6 +1546,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 103: Base-case results for tirzepatide 5 mg (probabilistic)",
       "value_status": "reported",
@@ -1434,6 +1567,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 104: Base-case results for tirzepatide 10 mg (probabilistic)",
       "value_status": "reported",
@@ -1454,6 +1588,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 104: Base-case results for tirzepatide 10 mg (probabilistic)",
       "value_status": "reported",
@@ -1474,6 +1609,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 105: Base-case results for tirzepatide 15 mg (probabilistic)",
       "value_status": "reported",
@@ -1494,6 +1630,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 214,
       "table_or_figure_ref": "Table 105: Base-case results for tirzepatide 15 mg (probabilistic)",
       "value_status": "reported",
@@ -1514,6 +1651,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 109: Base-case results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -1534,6 +1672,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 109: Base-case results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -1554,6 +1693,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 110: Base-case results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -1574,6 +1714,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 110: Base-case results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -1594,6 +1735,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 111: Base-case results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -1614,6 +1756,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 216,
       "table_or_figure_ref": "Table 111: Base-case results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -1634,6 +1777,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1654,6 +1798,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1674,6 +1819,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1694,6 +1840,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1714,6 +1861,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1734,6 +1882,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1754,6 +1903,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1774,6 +1924,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1794,6 +1945,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1814,6 +1966,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1834,6 +1987,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 225,
       "table_or_figure_ref": "Table 112. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -1854,6 +2008,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1874,6 +2029,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1894,6 +2050,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1914,6 +2071,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1934,6 +2092,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1954,6 +2113,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1974,6 +2134,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -1994,6 +2155,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -2014,6 +2176,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -2034,6 +2197,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -2054,6 +2218,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 226,
       "table_or_figure_ref": "Table 113. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 5 mg vs semaglutide 2.4 mg, cohort size 1000)",
       "value_status": "reported",
@@ -2074,6 +2239,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2094,6 +2260,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2114,6 +2281,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2134,6 +2302,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2154,6 +2323,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2174,6 +2344,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2194,6 +2365,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2214,6 +2386,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2234,6 +2407,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2254,6 +2428,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2274,6 +2449,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 227,
       "table_or_figure_ref": "Table 114. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2294,6 +2470,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2314,6 +2491,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2334,6 +2512,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2354,6 +2533,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2374,6 +2554,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2394,6 +2575,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2414,6 +2596,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2434,6 +2617,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2454,6 +2638,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2474,6 +2659,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2494,6 +2680,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 228,
       "table_or_figure_ref": "Table 115. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 10 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2514,6 +2701,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2534,6 +2722,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2554,6 +2743,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2574,6 +2764,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2594,6 +2785,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2614,6 +2806,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2634,6 +2827,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2654,6 +2848,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2674,6 +2869,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2694,6 +2890,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2714,6 +2911,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 229,
       "table_or_figure_ref": "Table 116. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs diet and exercise, cohort size 1000)",
       "value_status": "reported",
@@ -2734,6 +2932,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2754,6 +2953,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2774,6 +2974,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2794,6 +2995,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2814,6 +3016,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2834,6 +3037,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2854,6 +3058,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2874,6 +3079,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2894,6 +3100,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2914,6 +3121,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2934,6 +3142,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 230,
       "table_or_figure_ref": "Table 117. ICER table from deterministic sensitivity analyses – top 10 parameters (tirzepatide 15 mg vs semaglutide 2.4 mg, cohort size",
       "value_status": "reported",
@@ -2954,6 +3163,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 243,
       "table_or_figure_ref": "Table 122: Pairwise BMI ≥35 kg/m2, prediabetes and high risk for CVD subgroup results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -2974,6 +3184,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 243,
       "table_or_figure_ref": "Table 123: Pairwise BMI ≥35 kg/m2, prediabetes and high risk for CVD subgroup results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -2994,6 +3205,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 243,
       "table_or_figure_ref": "Table 124: Pairwise BMI ≥35 kg/m2, prediabetes and high risk for CVD subgroup results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3014,6 +3226,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 244,
       "table_or_figure_ref": "Table 125: Pairwise BMI ≥35 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -3034,6 +3247,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 244,
       "table_or_figure_ref": "Table 126: Pairwise BMI ≥35 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -3054,6 +3268,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 244,
       "table_or_figure_ref": "Table 127: Pairwise BMI ≥35 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3074,6 +3289,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 245,
       "table_or_figure_ref": "Table 128: Pairwise BMI ≥30 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -3094,6 +3310,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 245,
       "table_or_figure_ref": "Table 129: Pairwise BMI ≥30 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -3114,6 +3331,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 245,
       "table_or_figure_ref": "Table 130: Pairwise BMI ≥30 kg/m2, irrespective of comorbidities subgroup results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3134,6 +3352,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 246,
       "table_or_figure_ref": "Table 131: Pairwise SURMOUNT-1 whole trial population results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -3154,6 +3373,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 246,
       "table_or_figure_ref": "Table 132: Pairwise SURMOUNT-1 whole trial population results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -3174,6 +3394,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "company_submission_document_b",
       "source_document_stage": "submission",
+      "is_pre_decision": true,
       "page_number": 246,
       "table_or_figure_ref": "Table 133: Pairwise SURMOUNT-1 whole trial population results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3193,6 +3414,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 76 Corrected base-case results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -3212,6 +3434,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 76 Corrected base-case results for tirzepatide 5 mg (deterministic)",
       "value_status": "reported",
@@ -3231,6 +3454,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 77: Corrected base-case results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -3250,6 +3474,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 77: Corrected base-case results for tirzepatide 10 mg (deterministic)",
       "value_status": "reported",
@@ -3269,6 +3494,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 78: Corrected base-case results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3288,6 +3514,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "clarification_questions_and_responses",
       "source_document_stage": "clarification",
+      "is_pre_decision": true,
       "page_number": 354,
       "table_or_figure_ref": "Table 78: Corrected base-case results for tirzepatide 15 mg (deterministic)",
       "value_status": "reported",
@@ -3308,6 +3535,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 463,
       "table_or_figure_ref": "Table 3: EAG changes: pairwise cost effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3328,6 +3556,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 463,
       "table_or_figure_ref": "Table 3: EAG changes: pairwise cost effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3348,6 +3577,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 463,
       "table_or_figure_ref": "Table 3: EAG changes: pairwise cost effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3368,6 +3598,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 463,
       "table_or_figure_ref": "Table 3: EAG changes: pairwise cost effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3388,6 +3619,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 464,
       "table_or_figure_ref": "Table 4: EAG changes: pairwise cost effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3408,6 +3640,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 464,
       "table_or_figure_ref": "Table 4: EAG changes: pairwise cost effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3428,6 +3661,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "stakeholder_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 464,
       "table_or_figure_ref": "Table 4: EAG changes: pairwise cost effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3448,6 +3682,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 68: EAG changes: pairwise cost-effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3468,6 +3703,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 68: EAG changes: pairwise cost-effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3488,6 +3724,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 68: EAG changes: pairwise cost-effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3508,6 +3745,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 68: EAG changes: pairwise cost-effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3528,6 +3766,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 68: EAG changes: pairwise cost-effectiveness estimates vs placebo",
       "value_status": "reported",
@@ -3548,6 +3787,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 69: EAG changes: pairwise cost-effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3568,6 +3808,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 69: EAG changes: pairwise cost-effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3588,6 +3829,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 603,
       "table_or_figure_ref": "Table 69: EAG changes: pairwise cost-effectiveness estimates vs semaglutide",
       "value_status": "reported",
@@ -3608,6 +3850,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 606,
       "table_or_figure_ref": "Table 72: EAG BC01: 2-year stopping rule throughout: Scenarios: vs PLAC",
       "value_status": "reported",
@@ -3628,6 +3871,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 608,
       "table_or_figure_ref": "Table 74: EAG BC02: No 2-year stopping rule throughout: Scenarios: vs PLAC",
       "value_status": "reported",
@@ -3648,6 +3892,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 686,
       "table_or_figure_ref": "Table 1. ICER for tirzepatide maximum tolerated dose regimen, based on proportions of",
       "value_status": "reported",
@@ -3668,6 +3913,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 686,
       "table_or_figure_ref": "Table 1. ICER for tirzepatide maximum tolerated dose regimen, based on proportions of",
       "value_status": "reported",
@@ -3688,6 +3934,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3708,6 +3955,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3728,6 +3976,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3748,6 +3997,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3768,6 +4018,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3788,6 +4039,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3808,6 +4060,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3828,6 +4081,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3848,6 +4102,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 734,
       "table_or_figure_ref": "Table 1. Scenario Analyses for Semaglutide Primary Treatment Failure",
       "value_status": "reported",
@@ -3868,6 +4123,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3888,6 +4144,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3908,6 +4165,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3928,6 +4186,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3948,6 +4207,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3968,6 +4228,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -3988,6 +4249,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 735,
       "table_or_figure_ref": "Table 2. Scenario Analyses for Cost of T2DM",
       "value_status": "reported",
@@ -4008,6 +4270,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4028,6 +4291,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4048,6 +4312,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4068,6 +4333,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4088,6 +4354,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4108,6 +4375,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4128,6 +4396,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4148,6 +4417,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4168,6 +4438,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4188,6 +4459,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4208,6 +4480,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 736,
       "table_or_figure_ref": "Table 3. Scenario Analyses for Maintenance of Weight Loss",
       "value_status": "reported",
@@ -4228,6 +4501,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4248,6 +4522,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4268,6 +4543,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4288,6 +4564,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4308,6 +4585,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4328,6 +4606,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4348,6 +4627,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4368,6 +4648,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4388,6 +4669,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 737,
       "table_or_figure_ref": "Table 4. Scenario Analyses for Maintained Treatment Benefit",
       "value_status": "reported",
@@ -4408,6 +4690,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4428,6 +4711,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4448,6 +4732,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4468,6 +4753,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4488,6 +4774,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4508,6 +4795,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 738,
       "table_or_figure_ref": "Table 5. Scenario Analyses for Reversal of Prediabetes in Diet and Exercise",
       "value_status": "reported",
@@ -4528,6 +4816,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4548,6 +4837,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4568,6 +4858,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4588,6 +4879,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4608,6 +4900,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4628,6 +4921,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 739,
       "table_or_figure_ref": "Table 6. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4648,6 +4942,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4668,6 +4963,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4688,6 +4984,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4708,6 +5005,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4728,6 +5026,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4748,6 +5047,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4768,6 +5068,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4788,6 +5089,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 740,
       "table_or_figure_ref": "Table 7. Scenario Analyses for Arbitrary Stopping Rules",
       "value_status": "reported",
@@ -4808,6 +5110,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 741,
       "table_or_figure_ref": "Table 8. Scenario Analyses for Primary Care MDT Costs",
       "value_status": "reported",
@@ -4828,6 +5131,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 741,
       "table_or_figure_ref": "Table 8. Scenario Analyses for Primary Care MDT Costs",
       "value_status": "reported",
@@ -4848,6 +5152,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 741,
       "table_or_figure_ref": "Table 8. Scenario Analyses for Primary Care MDT Costs",
       "value_status": "reported",
@@ -4868,6 +5173,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4888,6 +5194,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4908,6 +5215,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4928,6 +5236,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4948,6 +5257,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4968,6 +5278,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -4988,6 +5299,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -5008,6 +5320,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -5028,6 +5341,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 816,
       "table_or_figure_ref": "Table 38. Scenario Analyses for Multi-Year Risk for Events",
       "value_status": "reported",
@@ -5048,6 +5362,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 838,
       "table_or_figure_ref": "Table 2: Company base case with scenarios",
       "value_status": "reported",
@@ -5068,6 +5383,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 838,
       "table_or_figure_ref": "Table 2: Company base case with scenarios",
       "value_status": "reported",
@@ -5088,6 +5404,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 838,
       "table_or_figure_ref": "Table 2: Company base case with scenarios",
       "value_status": "reported",
@@ -5108,6 +5425,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 838,
       "table_or_figure_ref": "Table 2: Company base case with scenarios",
       "value_status": "reported",
@@ -5128,6 +5446,7 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "nhs_england_submission",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 838,
       "table_or_figure_ref": "Table 2: Company base case with scenarios",
       "value_status": "reported",
@@ -5148,14 +5467,256 @@
       "source_document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
       "source_document_type": "eag_erg_report",
       "source_document_stage": "eag_assessment",
+      "is_pre_decision": true,
       "page_number": 851,
       "table_or_figure_ref": "Table 3: Company base case with scenarios",
       "value_status": "reported",
       "asserted_by": "company",
       "extraction_confidence": 0.96
      }
+    },
+    {
+     "value": 17171.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "BMI>=35",
+     "scenario_description": "no OMS costs",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "The EAG's base-case ICERs for the same population with no costs for obesity management services included in either arm were £17,171 and £17,735 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    {
+     "value": 17735.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "BMI>=35",
+     "scenario_description": "no OMS costs",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "The EAG's base-case ICERs for the same population with no costs for obesity management services included in either arm were £17,171 and £17,735 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    {
+     "value": 19129.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "BMI>=35",
+     "scenario_description": "no OMS costs for diet arm",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "When no costs of obesity management services or effects for the diet and exercise arm were included in the model, the EAG's base-case ICERs for this population were £19,129 and £19,904 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    {
+     "value": 19904.0,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "BMI>=35",
+     "scenario_description": "no OMS costs for diet arm",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "When no costs of obesity management services or effects for the diet and exercise arm were included in the model, the EAG's base-case ICERs for this population were £19,129 and £19,904 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    {
+     "value": 22076,
+     "currency": "GBP",
+     "per": "QALY",
+     "subgroup_label": "BMI>=35",
+     "scenario_description": "Ara weight gain",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "When including the Ara et al. (2012) weight gain parameter for people with diabetes, this ICER increased to £22,076 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.97,
+      "is_pre_decision": false
+     }
+    },
+    {
+     "value": null,
+     "currency": "GBP",
+     "per": "QALY",
+     "comparator": "semaglutide",
+     "price_basis": "confidential_comparator_discount",
+     "provenance": {
+      "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "The ICERs for the comparison with semaglutide include a confidential comparator discount and so cannot be reported here.",
+      "value_status": "redacted_commercial_in_confidence",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.96,
+      "is_pre_decision": false
+     }
+    }
+   ],
+   "scenario_analyses": [
+    {
+     "scenario_description": "no natural weight gain",
+     "assumption_varied": "no natural weight gain",
+     "icer": {
+      "value": 35325,
+      "currency": "GBP",
+      "per": "QALY",
+      "provenance": {
+       "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+       "source_document_type": "published_guidance",
+       "source_document_stage": "final_publication",
+       "page_number": 40,
+       "supporting_quote": "When the EAG applied the second requested scenario of no natural history weight gain, the ICER increased to £35,325 per QALY gained.",
+       "value_status": "reported",
+       "asserted_by": "eag_erg",
+       "extraction_confidence": 0.97,
+       "is_pre_decision": false
+      }
+     },
+     "requested_by": "eag_erg"
+    },
+    {
+     "scenario_description": "company no natural weight gain both arms",
+     "assumption_varied": "company no natural weight gain both arms",
+     "icer": {
+      "value": 29151,
+      "currency": "GBP",
+      "per": "QALY",
+      "provenance": {
+       "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+       "source_document_type": "published_guidance",
+       "source_document_stage": "final_publication",
+       "page_number": 41,
+       "supporting_quote": "The ICER for the company's scenario of no natural weight gain in both arms was £29,151.",
+       "value_status": "reported",
+       "asserted_by": "company",
+       "extraction_confidence": 0.97,
+       "is_pre_decision": false
+      }
+     },
+     "requested_by": "company"
+    },
+    {
+     "scenario_description": "OMS cost scenarios",
+     "assumption_varied": "OMS cost scenarios",
+     "icer": {
+      "value": 22247.0,
+      "currency": "GBP",
+      "per": "QALY",
+      "provenance": {
+       "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+       "source_document_type": "published_guidance",
+       "source_document_stage": "final_publication",
+       "page_number": 41,
+       "supporting_quote": "The ICERs for the EAG's second base case with these scenarios included were all above £20,000 per QALY gained (ranging from £22,247 to £26,230 per QALY gained).",
+       "value_status": "reported",
+       "asserted_by": "eag_erg",
+       "extraction_confidence": 0.96,
+       "is_pre_decision": false
+      }
+     },
+     "requested_by": "eag_erg"
+    },
+    {
+     "scenario_description": "OMS cost scenarios",
+     "assumption_varied": "OMS cost scenarios",
+     "icer": {
+      "value": 26230.0,
+      "currency": "GBP",
+      "per": "QALY",
+      "provenance": {
+       "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+       "source_document_type": "published_guidance",
+       "source_document_stage": "final_publication",
+       "page_number": 41,
+       "supporting_quote": "The ICERs for the EAG's second base case with these scenarios included were all above £20,000 per QALY gained (ranging from £22,247 to £26,230 per QALY gained).",
+       "value_status": "reported",
+       "asserted_by": "eag_erg",
+       "extraction_confidence": 0.96,
+       "is_pre_decision": false
+      }
+     },
+     "requested_by": "eag_erg"
     }
    ]
+  },
+  "extrapolation": {
+   "uses_risk_equations": {
+    "value": true,
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 37,
+     "supporting_quote": "event risks estimated by risk equations, estimating the annual rate of events from multi-year event risks (see section 3.22)",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   },
+   "time_to_weight_regain_years": {
+    "value": 2,
+    "unit": "years",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 37,
+     "supporting_quote": "weight regained during the 2 years after stopping treatment (see section 3.17)",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  },
+  "model": {
+   "stopping_rule_modelled": {
+    "value": false,
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 37,
+     "supporting_quote": "no long-term stopping rule for tirzepatide (see section 3.21)",
+     "value_status": "reported",
+     "asserted_by": "company",
+     "extraction_confidence": 0.9,
+     "is_pre_decision": false
+    }
+   }
   }
  },
  "uncertainty_and_reasoning": {
@@ -5206,13 +5767,241 @@
     }
    }
   ],
-  "key_issue_count": 2
+  "key_issue_count": 2,
+  "acceptable_icer_threshold_stated": {
+   "value": 20000,
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 37,
+    "supporting_quote": "Because of the uncertainties the committee agreed that an acceptable ICER would not be greater that £20,000 per QALY gained.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "decision_risk_from_population_size_cited": {
+   "value": true,
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 36,
+    "supporting_quote": "The committee discussed that, as well as the high levels of parameter uncertainty, there is also high decision risk given the potential population size eligible for tirzepatide if it is recommended.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.97,
+    "is_pre_decision": false
+   }
+  },
+  "long_term_effect_uncertainty": {
+   "value": "high",
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 36,
+    "supporting_quote": "The committee noted the high level of uncertainty, specifically around: • the long-term treatment effects of tirzepatide (see section 3.16), and • the impact of a previously higher BMI on long-term outcomes (see section 3.19).",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "precedent_cited": {
+   "value": "£20,000 threshold used in the semaglutide appraisal and other similar previous appraisals",
+   "provenance": {
+    "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 36,
+    "supporting_quote": "The committee noted that the acceptable ICER was £20,000 per QALY gained in the appraisal of semaglutide and other similar previous appraisals.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "equality_issues": [
+   {
+    "issue": "SURMOUNT-1 excluded severe psychiatric disorders; committee declined to exclude them from the recommendation",
+    "protected_characteristic": "severe mental illness",
+    "raised_by": "committee",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 43,
+     "supporting_quote": "The committee was also aware that SURMOUNT‑1 did not include people with a history of significant active or unstable major depressive disorder or other severe psychiatric disorders within the last 2 years.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "issue": "obesity disproportionately affects socioeconomically disadvantaged communities",
+    "protected_characteristic": "socioeconomic",
+    "raised_by": "committee",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 43,
+     "supporting_quote": "The committee was also aware that overweight and obesity disproportionately affects socioeconomically disadvantaged communities and that this is likely to contribute to health inequalities.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "implementation_concerns": [
+   {
+    "value": "new setting of care (primary care) adds decision risk",
+    "provenance": {
+     "source_document_id": "fae22e077699c50ed4daacb61b21bc9fc7d1bddfc33b5211eaa537c575939d65",
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 37,
+     "supporting_quote": "The committee also acknowledged the added decision risk of a new setting of care for tirzepatide.",
+     "value_status": "reported",
+     "asserted_by": "committee",
+     "extraction_confidence": 0.94,
+     "is_pre_decision": false
+    }
+   }
+  ]
  },
- "ground_truth": {},
+ "ground_truth": {
+  "recommendation_class": {
+   "value": "recommended_with_restrictions",
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 5,
+    "supporting_quote": "Tirzepatide is recommended as an option for managing overweight and obesity, alongside a reduced-calorie diet and increased physical activity in adults, only if they have:",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.98,
+    "is_pre_decision": false
+   }
+  },
+  "funding_variation_granted": {
+   "value": true,
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 6,
+    "supporting_quote": "Tirzepatide must be funded in the NHS in England to manage overweight and obesity in adults, if it is considered the most suitable treatment option. There is a funding variation for tirzepatide that means it will be introduced in phases.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.96,
+    "is_pre_decision": false
+   }
+  },
+  "phased_rollout_cohorts": [
+   {
+    "phase": "phase1",
+    "start": "now",
+    "criteria": ">=4 weight-related conditions and BMI >=40",
+    "provenance": {
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 6,
+     "supporting_quote": "You may be eligible now if you have: • 4 or more of the listed weight-related health conditions and • a BMI of 40 kg/m 2 or more.",
+     "value_status": "reported",
+     "asserted_by": "nhs_england",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   },
+   {
+    "phase": "phase2",
+    "start": "from ~June 2026",
+    "criteria": ">=4 conditions and BMI 35-39.9",
+    "provenance": {
+     "source_document_type": "published_guidance",
+     "source_document_stage": "final_publication",
+     "page_number": 6,
+     "supporting_quote": "From around June 2026 you may be eligible if you have: • 4 or more of the listed weight-related health conditions and • a BMI between 35 kg/m 2 and 39.9 kg/m 2.",
+     "value_status": "reported",
+     "asserted_by": "nhs_england",
+     "extraction_confidence": 0.95,
+     "is_pre_decision": false
+    }
+   }
+  ],
+  "population_restricted_vs_scope": {
+   "value": true,
+   "provenance": {
+    "source_document_type": "published_guidance",
+    "source_document_stage": "final_publication",
+    "page_number": 7,
+    "supporting_quote": "The company proposed that tirzepatide could be used for adults with a BMI of at least 30 kg/m 2 and at least 1 weight-related comorbidity. But, the most likely cost-effectiveness estimates for this group are above the range that NICE considers an acceptable use of NHS resources. So, tirzepatide cannot be recommended for this group.",
+    "value_status": "reported",
+    "asserted_by": "committee",
+    "extraction_confidence": 0.98,
+    "is_pre_decision": false
+   }
+  },
+  "restriction_components": [
+   "bmi_floor",
+   "comorbidity_requirement",
+   "commercial_arrangement_condition",
+   "ethnicity_adjusted_bmi_threshold",
+   "stopping_rule_non_response",
+   "grandfathering_clause",
+   "phased_implementation_cohorts"
+  ],
+  "restriction_count": 7,
+  "subgroup_level_decisions": [
+   {
+    "subgroup_label": "BMI>=30 with >=1 comorbidity",
+    "decision": "not_cost_effective",
+    "icer_cited": {
+     "value": null,
+     "currency": "GBP",
+     "per": "QALY",
+     "provenance": {
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 40,
+      "supporting_quote": "For the company's target population (adults with a BMI of at least 30 kg/m 2 and at least 1 weight-related comorbidity), the EAG's base-case ICERs were £28,697 and £29,810 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.98,
+      "is_pre_decision": false
+     }
+    }
+   },
+   {
+    "subgroup_label": "BMI>=35 with >=1 comorbidity",
+    "decision": "recommended",
+    "icer_cited": {
+     "value": 21372,
+     "currency": "GBP",
+     "per": "QALY",
+     "provenance": {
+      "source_document_type": "published_guidance",
+      "source_document_stage": "final_publication",
+      "page_number": 42,
+      "supporting_quote": "The EAG's ICER for the subgroup of adults with a BMI of at least 35 kg/m 2 and at least 1 weight-related comorbidity was £21,372 per QALY gained.",
+      "value_status": "reported",
+      "asserted_by": "eag_erg",
+      "extraction_confidence": 0.98,
+      "is_pre_decision": false
+     }
+    }
+   }
+  ]
+ },
  "extraction_meta": {
-  "schema_version": "hta_extraction_schema/2.0.0",
+  "schema_version": "hta_extraction_schema/2.1.0",
   "extraction_model": "claude-opus-5 acting as the extraction model; tables via pymupdf.find_tables; every quote verified",
-  "extraction_timestamp": "2026-08-26T18:21:36.001752+00:00",
+  "extraction_timestamp": "2026-08-30T16:50:29.382472+00:00",
   "documents_ingested": [
    {
     "document_id": "cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c",
@@ -5229,27 +6018,45 @@
     "document_stage": "final_publication",
     "file_name": "tirzepatide-for-managing-overweight-and-obesity-pdf-2973528337587397.pdf",
     "page_count": 58,
-    "pages_read": 10,
+    "pages_read": 34,
     "parser": "pymupdf"
    }
   ],
   "core_parameters_reported": 13,
-  "fields_populated_count": 259,
-  "fields_redacted_count": 0,
+  "fields_populated_count": 283,
+  "fields_redacted_count": 1,
   "leakage_guard": {
    "feature_fields_sourced_only_from_pre_decision_documents": false,
-   "violation_count": 10,
+   "violation_count": 28,
    "violations": [
-    "core_parameters.target_population",
+    "core_parameters.annual_price",
     "core_parameters.bmi_threshold",
     "core_parameters.comorbidities",
     "core_parameters.comparator",
-    "core_parameters.treatment_duration",
-    "core_parameters.weight_regain_assumption",
-    "core_parameters.annual_price",
     "core_parameters.icer",
     "core_parameters.specialist_service_requirement",
-    "core_parameters.stopping_rule"
+    "core_parameters.stopping_rule",
+    "core_parameters.target_population",
+    "core_parameters.treatment_duration",
+    "core_parameters.weight_regain_assumption",
+    "decision_population.active_comparator_present",
+    "decision_population.company_target_population",
+    "decision_population.comparators_accepted_by_committee",
+    "decision_population.list_price",
+    "decision_population.marketing_authorisation_population",
+    "decision_population.qualifying_comorbidities",
+    "decision_population.treatment_setting_proposed",
+    "economic_evidence.extrapolation.time_to_weight_regain_years",
+    "economic_evidence.extrapolation.uses_risk_equations",
+    "economic_evidence.model.stopping_rule_modelled",
+    "economic_evidence.results.icers",
+    "economic_evidence.results.scenario_analyses.icer",
+    "uncertainty_and_reasoning.acceptable_icer_threshold_stated",
+    "uncertainty_and_reasoning.decision_risk_from_population_size_cited",
+    "uncertainty_and_reasoning.equality_issues",
+    "uncertainty_and_reasoning.implementation_concerns",
+    "uncertainty_and_reasoning.long_term_effect_uncertainty",
+    "uncertainty_and_reasoning.precedent_cited"
    ]
   }
  }
