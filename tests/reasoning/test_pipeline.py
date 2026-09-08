@@ -54,8 +54,22 @@ def test_mock_agent_produces_valid_reasoning_output():
     assert isinstance(output, ReasoningOutput)
     assert output.request_id == "REQ-001"
     assert output.precedent_comparison.closest_precedent_case_id == "TA875"
-    assert len(output.negative_drivers) == len(packet.retrieval_warnings)
-    assert len(output.evidence_gaps) == len(packet.retrieval_warnings)
+    # NOVA hardening FIX 2.1/2.2: a retrieval warning is no longer mechanically
+    # turned into BOTH a negative driver AND an evidence gap. Each non-diagnostic
+    # warning yields at least a gap; some also yield a driver, per issue
+    # semantics. So gaps track the (non-diagnostic) warning count, drivers are a
+    # subset, and neither is fabricated beyond the warnings + asset signals.
+    from hta_predictor.retrieval.warning_kinds import is_diagnostic_warning
+
+    real_warnings = [
+        w for w in packet.retrieval_warnings
+        if not is_diagnostic_warning(w.code or w.category, w.message)
+    ]
+    assert len(output.evidence_gaps) == len(real_warnings)
+    assert 0 < len(output.negative_drivers) <= len(real_warnings)
+    # FIX 2.4: every recommended action is issue-specific and distinct
+    actions = [g.recommended_action for g in output.evidence_gaps]
+    assert len(actions) == len(set(actions))
     assert output.preliminary_recommendation is not None
     assert output.model_used == "mock"
 

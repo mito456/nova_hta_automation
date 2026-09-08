@@ -13,6 +13,7 @@ class AppraisalCase:
     therapy_area: str | None = None
     appraisal_type: str | None = None
     recommendation_class: str | None = None
+    recommendation_rationale: str | None = None
     mechanism: str | None = None
     population_age_group: str | None = None
     population_text: str | None = None
@@ -28,6 +29,7 @@ class AppraisalCase:
     icer: float | None = None
     evidence_maturity: str | None = None
     restriction_labels: tuple[str, ...] = ()
+    restriction_components: tuple[str, ...] = ()
     source_references: tuple[Any, ...] = ()
     source_quality: float = 0.0
     raw_record: dict[str, Any] = field(default_factory=dict)
@@ -35,7 +37,7 @@ class AppraisalCase:
     @classmethod
     def from_mapping(cls, value: dict[str, Any]) -> "AppraisalCase":
         data = dict(value)
-        for name in ("comorbidities", "comparator", "restriction_labels"):
+        for name in ("comorbidities", "comparator", "restriction_labels", "restriction_components"):
             if data.get(name) is None:
                 data[name] = ()
             elif isinstance(data[name], str):

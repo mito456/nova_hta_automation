@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 
+from hta_predictor.retrieval.warning_kinds import is_diagnostic_warning
+
 from .schema import EvidencePacket, PrecedentComparison
 
 # Report section 8: Recommended Prompt Rules — reproduced verbatim as
@@ -23,6 +25,12 @@ Recommended prompt rules (must follow exactly):
 - Do not invent unavailable values.
 - Use "not available" / evidence_status "not_available" or "missing" where evidence is missing.
 - Describe restrictions as suggestions, not confirmed requirements (use inference_status honestly).
+- For each distinct issue, give an issue-specific recommended_action. Do not repeat
+  the same generic action (e.g. "provide more evidence", "conduct more research")
+  across unrelated issues.
+- The retrieval_warnings supplied are genuine gaps in the asset's evidence base.
+  Do not treat an issue as both a negative driver and an evidence gap unless it
+  genuinely functions as both; when it does, keep the two statements consistent.
 """
 
 # PMG36 ("NICE health technology evaluations: the manual", Chapter 6 —
@@ -32,16 +40,17 @@ Recommended prompt rules (must follow exactly):
 PMG36_ALIGNMENT_RULES = """\
 PMG36 (NICE manual, Chapter 6) alignment rules:
 - Evidence sufficiency test: before treating a driver as strong, judge whether the
-  underlying evidence has sufficient quality, quantity and consistency (PMG36 6.1-6.2).
+  underlying evidence has sufficient quality, quantity and consistency (PMG36 Chapter 6).
   Where it does not, this is an evidence_gap or a lower `evidence_status`, not a
   confidently-stated driver.
 - Severity modifier: consider whether the asset profile plausibly falls in a QALY
-  shortfall band that could justify a NICE severity weight of 1.2x or 1.7x
-  (PMG36 Ch.6, replacing the old end-of-life criteria). Set
-  `preliminary_recommendation.severity_modifier.weight` to "1.2x", "1.7x", "none", or
-  "not_assessed" if the packet has no basis to judge condition severity/QALY shortfall,
-  and always give a rationale. Never assert a specific QALY shortfall number — you do
-  not have the model to calculate one; only reason qualitatively from what is supplied.
+  shortfall band that could justify a NICE severity weight (PMG36 Chapter 6, replacing
+  the old end-of-life criteria). Set
+  `preliminary_recommendation.severity_modifier.weight` to one of the allowed enum
+  values, or "not_assessed" if the packet has no basis to judge condition severity /
+  QALY shortfall, and always give a rationale. Never assert a specific QALY-shortfall
+  number and never quote manual section numbers or multiplier values as figures in the
+  rationale — you do not have the model to calculate one; reason qualitatively only.
 - Managed access: if the profile looks plausibly cost-effective at the likely price but
   the evidence is currently too uncertain to be confident (rather than clearly
   insufficient or clearly unfavourable), prefer `preliminary_recommendation.category =
@@ -53,7 +62,81 @@ PMG36 (NICE manual, Chapter 6) alignment rules:
 - When more than one precedent is closely comparable, and the profile suggests the
   asset is one of several similar options, note in `reasoning_narrative` that a
   committee may consider comparative cost when choosing between similar technologies
-  (PMG36 6.3) — do not assume the closest precedent alone decides the outcome.
+  (PMG36 Chapter 6) — refer to the manual by name, not by section number, and do not
+  assume the closest precedent alone decides the outcome.
+"""
+
+# Outcome calibration (NOVA WS3 PART 2 / PART 3). Evidence *incompleteness* is
+# not the same thing as *insufficient evidence to assess*.
+OUTCOME_CALIBRATION_RULES = """\
+Outcome calibration rules (follow exactly):
+
+1. `domain_assessment` — you MUST rate the evidence that is ACTUALLY AVAILABLE in
+   each domain, using only these values:
+   - clinical_effectiveness: "positive" | "mixed" | "negative" | "insufficient"
+   - safety:                 "acceptable" | "uncertain" | "concerning" | "insufficient"
+   - economic:               "supportive" | "uncertain" | "unfavourable" | "missing"
+   - durability:             "supportive" | "uncertain" | "insufficient"
+   - implementation:         "feasible" | "uncertain" | "problematic"
+   Plus a one/two-sentence `rationale`. "insufficient" / "missing" means the domain
+   genuinely cannot be judged — not merely that some desirable detail is absent.
+
+2. `preliminary_recommendation.category` must be consistent with `domain_assessment`:
+   A. Favourable evidence with manageable uncertainty -> "recommended" or
+      "recommended_with_restrictions" (or another existing favourable/conditional class).
+   B. Enough evidence to assess, but major uncertainty remains -> "managed_access".
+   C. Genuinely un-assessable evidence -> "uncertain_insufficient_evidence".
+
+3. Do NOT choose "uncertain_insufficient_evidence" merely because:
+   - the ICER or annual price is missing,
+   - long-term / durability data is incomplete,
+   - a stopping / continuation rule is not defined,
+   - some implementation or service detail is unknown,
+   - the closest precedent is only partially similar.
+   Those are resolvable evidence gaps. Record them as `evidence_gaps`, keep the
+   category at A or B, and use `managed_access` when cost-effectiveness is plausible
+   but not yet demonstrable.
+
+4. Choose "uncertain_insufficient_evidence" ONLY when you can name a decision-critical
+   blocker from the available evidence, for example: clinical effectiveness cannot be
+   meaningfully assessed; core safety evidence is absent or materially unresolved;
+   benefit-risk cannot be determined; essential population/comparator evidence is
+   unavailable; or two or more core domains are "insufficient" simultaneously. State
+   the blocker explicitly in the rationale and in `decision_rationale.why_not_other_outcomes`.
+
+5. `decision_rationale` — you MUST provide three concise answers (not chain-of-thought):
+   - why_this_outcome: the strongest positive / supportive evidence.
+   - what_prevents_stronger: the actual limiting evidence.
+   - why_not_other_outcomes: why not "recommended", "recommended_with_restrictions",
+     "managed_access" or "uncertain_insufficient_evidence", as relevant.
+"""
+
+# Fact vs inference vs proposal vs gap (NOVA WS3 PART 4 / PART 5). Inference is
+# allowed and expected — NOVA exists because retrieval may not capture every
+# explicit conclusion — but it must never be dressed up as a sourced fact.
+EVIDENCE_TAXONOMY_RULES = """\
+Fact / inference / proposal / gap:
+- FACT — directly supported by a cited packet source. Only then may `sources` carry
+  a chunk_id/case_id and the statement be phrased as established.
+- HTA INFERENCE — your reasoned interpretation of available evidence. Allowed. Phrase
+  it as an interpretation ("the evidence suggests…", evidence_status "assumed"/"estimated"),
+  and cite the material you reasoned FROM, not a source that "proves" it.
+- PROPOSAL — a suggested action or restriction. Never presented as historical fact.
+- EVIDENCE GAP — information not available; record it as an `evidence_gap`.
+
+Restriction grounding (applies to every `suggested_restrictions` entry):
+- inference_status "directly_precedented" ONLY when a cited precedent applied THIS
+  restriction, including any specific threshold, wording or timepoint. If you add a
+  specific operative threshold (e.g. "<5% weight loss at 16 weeks", "BMI >= 30") that
+  is not carried verbatim by a retrieved passage or precedent record, you MUST use
+  "pattern_inferred" or "speculative" and phrase it as an asset-specific proposal.
+- If no specific restriction can be responsibly proposed, do not invent one — state in
+  the restriction / historical_basis what information would be required to define it
+  (e.g. "Stopping criteria require definition from observed treatment response; no
+  specific threshold is supported by current evidence.").
+- Do not repeat one underlying issue as an unrelated negative driver, evidence gap and
+  action as if they were separate discoveries — keep the wording consistent so they
+  read as one issue.
 """
 
 # Compact semantic guidance for two enum fields whose intended meaning is not
@@ -94,6 +177,10 @@ preliminary and will be checked afterward.
 
 {PMG36_ALIGNMENT_RULES}
 
+{OUTCOME_CALIBRATION_RULES}
+
+{EVIDENCE_TAXONOMY_RULES}
+
 {CATEGORY_AND_INFERENCE_GUIDANCE}
 
 Distinguish source roles when weighing evidence: company claims are the \
@@ -129,9 +216,12 @@ def build_user_prompt(packet: EvidencePacket, precedent_comparison: PrecedentCom
         for item in packet.retrieved_evidence
     ]
 
+    # Only genuine asset-evidence gaps reach the model. Pipeline diagnostics
+    # must never become drivers/gaps (NOVA hardening FIX 1.1).
     warnings = [
         {"code": w.code, "severity": w.severity, "message": w.message}
         for w in packet.retrieval_warnings
+        if not is_diagnostic_warning(w.code or w.category, w.message)
     ]
 
     precedents_summary = [
@@ -161,6 +251,9 @@ def build_user_prompt(packet: EvidencePacket, precedent_comparison: PrecedentCom
         "context but do not restate or alter it.\n\n"
         + json.dumps(payload, indent=2, default=str)
         + "\n\nProduce positive_drivers, negative_drivers, evidence_gaps, "
-        "suggested_restrictions, preliminary_recommendation and "
-        "reasoning_narrative as a single JSON object matching the supplied schema."
+        "suggested_restrictions, preliminary_recommendation, reasoning_narrative, "
+        "domain_assessment and decision_rationale as a single JSON object matching "
+        "the supplied schema. Apply the outcome calibration rules: do not fall back "
+        "to 'uncertain_insufficient_evidence' unless you can name a decision-critical "
+        "blocker in decision_rationale.why_not_other_outcomes."
     )

@@ -40,6 +40,29 @@ _WARNING_NOTE_RE = re.compile(r"retrieval[_ ]warning\s*:\s*([A-Za-z0-9_\-]+)", r
 # those are identifiers, not numeric claims.
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_])[£$€]?\s?-?\d[\d,]*(?:\.\d+)?\s?%?")
 
+# Regulatory / framework / process references are NOT evidence-dependent factual
+# claims (NOVA WS4 PART 7 / PART 8). "PMG36 Chapter 6", "section 6.3", a severity
+# multiplier like "1.7x", a "TA875" identifier — stripping these before the
+# number scan stops them becoming false "unsupported numeric claim" findings.
+_FRAMEWORK_REF_RE = re.compile(
+    r"""
+      \bPMG\s?\d+                                  # "PMG36"
+        (?:\s+(?:chapter|ch\.?|section|sec\.?|clause|para(?:graph)?)?  # optional keyword
+           \s*\d+(?:\.\d+)*)?                      # ... optionally followed by a section number
+    | \b(?:chapter|section|clause|para(?:graph)?)\s*\d+(?:\.\d+)*
+    | \bTA\s?\d+
+    | \b\d+(?:\.\d+)?\s?x\b                        # 1.2x / 1.7x severity multipliers
+    | \bend[-\s]?of[-\s]?life\b
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def _strip_framework_refs(text: str) -> str:
+    """Remove regulatory/framework/process references so the number scanner only
+    sees numbers that are meant as evidence-dependent factual claims."""
+    return _FRAMEWORK_REF_RE.sub(" ", text or "")
+
 
 # --------------------------------------------------------------------------
 # Findings passed to the LLM prompt and the mock critic
@@ -125,7 +148,8 @@ def _is_material(raw: str, value: float) -> bool:
 
 def _extract_numbers(text: str) -> list[tuple[str, float]]:
     out: list[tuple[str, float]] = []
-    for match in _NUMBER_RE.finditer(text or ""):
+    text = _strip_framework_refs(text or "")
+    for match in _NUMBER_RE.finditer(text):
         raw = match.group(0)
         cleaned = _clean_number(raw)
         if cleaned is None:
@@ -168,9 +192,13 @@ def _number_traceable(digits: str, value: float, pool_floats: set[float], pool_r
     for p in pool_floats:
         if abs(p - value) <= tol:
             return True
+    # Token-boundary (not raw substring) match for the digit string. A bare
+    # substring test spuriously "traced" numbers like 1.2 to unrelated digits
+    # inside other values (NOVA WS4 PART 8).
     if len(digits) >= 3:
+        pat = re.compile(rf"(?<![\d.]){re.escape(digits)}(?![\d.])")
         for s in pool_raw:
-            if digits in s.replace(",", ""):
+            if pat.search(s.replace(",", "")):
                 return True
     return False
 
@@ -362,7 +390,207 @@ def run_deterministic_checks(
         offending_items=missing,
     )
 
-    return [src_check, num_check, prec_check, fields_check], findings
+    content_checks = _content_quality_checks(packet, reasoning, findings)
+
+    return [src_check, num_check, prec_check, fields_check, *content_checks], findings
+
+
+# --------------------------------------------------------------------------
+# Content-quality checks (NOVA hardening FIX 4.1 / 4.3 / 4.4 / 4.5 / 4.2)
+# --------------------------------------------------------------------------
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^\w\s]", "", re.sub(r"\s+", " ", (text or "").strip().lower())).strip()
+
+
+def _jaccard(a: str, b: str) -> float:
+    sa, sb = set(a.split()), set(b.split())
+    union = sa | sb
+    return len(sa & sb) / len(union) if union else 0.0
+
+
+_NEAR_DUP = 0.9  # conservative: false positives are worse than missing minor dups
+
+_GENERIC_ACTION_PHRASES = (
+    "provide more evidence",
+    "provide further evidence",
+    "provide additional evidence",
+    "address the issue",
+    "address this issue",
+    "conduct more research",
+    "conduct further research",
+    "do more research",
+    "more data is needed",
+    "more data are needed",
+    "commission or supply the missing evidence before submission",
+)
+
+
+def _find_dups(texts: list[str]) -> list[str]:
+    norms: list[str] = []
+    dups: list[str] = []
+    for raw in texts:
+        n = _norm(raw)
+        if any(n == m or (n and m and _jaccard(n, m) >= _NEAR_DUP) for m in norms):
+            dups.append(raw)
+        else:
+            norms.append(n)
+    return dups
+
+
+def _content_quality_checks(
+    packet: EvidencePacket, reasoning: ReasoningOutput, findings: DeterministicFindings
+) -> list[DeterministicCheck]:
+    checks: list[DeterministicCheck] = []
+
+    # --- duplicate drivers / gaps / actions ---------------------------
+    dup_drivers = _find_dups([d.driver for d in reasoning.positive_drivers]) + _find_dups(
+        [d.driver for d in reasoning.negative_drivers]
+    )
+    checks.append(
+        DeterministicCheck(
+            name="no_duplicate_drivers",
+            passed=not dup_drivers,
+            detail="No duplicate drivers." if not dup_drivers else f"{len(dup_drivers)} duplicate driver(s).",
+            offending_items=dup_drivers,
+        )
+    )
+
+    dup_gaps = _find_dups([g.gap for g in reasoning.evidence_gaps])
+    checks.append(
+        DeterministicCheck(
+            name="no_duplicate_evidence_gaps",
+            passed=not dup_gaps,
+            detail="No duplicate evidence gaps." if not dup_gaps else f"{len(dup_gaps)} duplicate gap(s).",
+            offending_items=dup_gaps,
+        )
+    )
+
+    action_by_norm: dict[str, str] = {}
+    dup_actions: list[str] = []
+    for g in reasoning.evidence_gaps:
+        na, ng = _norm(g.recommended_action), _norm(g.gap)
+        if na and na in action_by_norm and action_by_norm[na] != ng:
+            dup_actions.append(g.recommended_action)
+        action_by_norm.setdefault(na, ng)
+    checks.append(
+        DeterministicCheck(
+            name="no_duplicate_recommended_actions",
+            passed=not dup_actions,
+            detail=(
+                "Each recommended action is unique to its gap."
+                if not dup_actions
+                else f"{len(dup_actions)} identical action(s) shared across different gaps."
+            ),
+            offending_items=dup_actions,
+        )
+    )
+
+    # --- driver/gap overlap must be declared as a link, not left implicit ---
+    linked = {(_norm(l.driver), _norm(l.gap)) for l in reasoning.issue_links}
+    undeclared: list[str] = []
+    for d in list(reasoning.negative_drivers) + list(reasoning.positive_drivers):
+        for g in reasoning.evidence_gaps:
+            nd, ng = _norm(d.driver), _norm(g.gap)
+            if _jaccard(nd, ng) >= _NEAR_DUP and (nd, ng) not in linked:
+                undeclared.append(f"driver={d.driver!r} ~ gap={g.gap!r}")
+    checks.append(
+        DeterministicCheck(
+            name="driver_gap_overlap_declared",
+            passed=not undeclared,
+            detail=(
+                "Any driver/gap describing the same issue is recorded in issue_links."
+                if not undeclared
+                else f"{len(undeclared)} driver/gap pair(s) overlap without an issue_link."
+            ),
+            offending_items=undeclared,
+        )
+    )
+
+    # --- generic recommended actions (advisory) ----------------------
+    generic: list[str] = []
+    for g in reasoning.evidence_gaps:
+        na = _norm(g.recommended_action)
+        if any(p in na for p in _GENERIC_ACTION_PHRASES) or len(na.split()) < 4:
+            # only flag when the action adds no issue-specific content
+            if _jaccard(na, _norm(g.gap)) < 0.34 and not any(ch.isdigit() for ch in g.recommended_action):
+                generic.append(g.recommended_action)
+    checks.append(
+        DeterministicCheck(
+            name="recommended_actions_are_specific",
+            passed=not generic,
+            detail=(
+                "Recommended actions are issue-specific."
+                if not generic
+                else f"{len(generic)} action(s) look generic (advisory warning)."
+            ),
+            offending_items=generic,
+        )
+    )
+
+    # --- unsupported restrictions -----------------------------------
+    precedent_restrictions = {
+        _norm(r) for p in packet.precedents for r in (getattr(p, "historical_restrictions", None) or [])
+    }
+    valid_case_ids = findings.valid_case_ids
+    unsupported: list[str] = []
+    for r in reasoning.suggested_restrictions:
+        supported = False
+        if any(findings.source_ref_ok(s) for s in (r.sources or [])):
+            supported = True
+        elif _norm(r.restriction) in precedent_restrictions:
+            supported = True
+        elif any(cid and cid in valid_case_ids for cid in re.findall(r"TA\d+", r.historical_basis or "")):
+            supported = True
+        if not supported:
+            unsupported.append(r.restriction)
+    checks.append(
+        DeterministicCheck(
+            name="restrictions_supported",
+            passed=not unsupported,
+            detail=(
+                "Every suggested restriction is grounded in asset evidence or a precedent."
+                if not unsupported
+                else f"{len(unsupported)} restriction(s) have no evidence/precedent support (UNSUPPORTED_RESTRICTION)."
+            ),
+            offending_items=unsupported,
+        )
+    )
+
+    # --- claim support classification (FIX 4.2) --------------------
+    # Strongest support signal the architecture allows: does the claim cite a
+    # source that resolves into the EvidencePacket? This is NOT independent
+    # clinical validation and is not presented as such.
+    tally = {"SUPPORTED": 0, "WEAKLY_SUPPORTED": 0, "UNSUPPORTED": 0, "NOT_APPLICABLE": 0}
+    for items in (
+        reasoning.positive_drivers,
+        reasoning.negative_drivers,
+        reasoning.evidence_gaps,
+        reasoning.suggested_restrictions,
+    ):
+        for it in items:
+            srcs = getattr(it, "sources", None) or []
+            if not srcs:
+                tally["NOT_APPLICABLE"] += 1
+            elif all(findings.source_ref_ok(s) for s in srcs):
+                tally["SUPPORTED"] += 1
+            elif any(findings.source_ref_ok(s) for s in srcs):
+                tally["WEAKLY_SUPPORTED"] += 1
+            else:
+                tally["UNSUPPORTED"] += 1
+    checks.append(
+        DeterministicCheck(
+            name="claim_evidence_support",
+            passed=tally["UNSUPPORTED"] == 0,
+            detail=(
+                "Claim support (citation resolution against the EvidencePacket; not clinical validation): "
+                + ", ".join(f"{k}={v}" for k, v in tally.items())
+            ),
+            offending_items=[] if tally["UNSUPPORTED"] == 0 else [f"{tally['UNSUPPORTED']} claim(s) cite only unresolved sources"],
+        )
+    )
+
+    return checks
 
 
 def resolve_sources(sources: Iterable[SourceRef], findings: DeterministicFindings) -> list[SourceRef]:

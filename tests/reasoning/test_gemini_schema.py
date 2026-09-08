@@ -72,6 +72,9 @@ def test_top_level_shape_and_required():
         "suggested_restrictions",
         "preliminary_recommendation",
         "reasoning_narrative",
+        # NOVA WS3 calibration + accountability (optional -> not in `required`).
+        "domain_assessment",
+        "decision_rationale",
     }
     assert sorted(GEMINI_SCHEMA["required"]) == ["preliminary_recommendation", "reasoning_narrative"]
 

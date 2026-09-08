@@ -79,6 +79,7 @@ class Precedent(BaseModel):
     case_id: str
     asset_name: Optional[str] = None
     recommendation_class: Optional[str] = None
+    recommendation_rationale: Optional[str] = None
     structured_similarity: Optional[float] = None
     semantic_relevance: Optional[float] = None
     source_quality: Optional[float] = None
@@ -155,6 +156,10 @@ class EvidencePacket(BaseModel):
     retrieved_evidence: list[RetrievedEvidenceItem] = Field(default_factory=list)
     retrieval_warnings: list[RetrievalWarning] = Field(default_factory=list)
     retrieval_quality: Optional[dict[str, Any]] = None
+    # Internal observability only. Carried for completeness/traceability; the
+    # reasoning layer must never fold this into drivers/gaps/restrictions
+    # (NOVA hardening FIX 1.1).
+    retrieval_diagnostics: Optional[dict[str, Any]] = None
 
 
 # --------------------------------------------------------------------------
@@ -225,6 +230,90 @@ class ConfidenceLevel(str, Enum):
     HIGH = "high"
 
 
+# --------------------------------------------------------------------------
+# Outcome-calibration support (NOVA WS3 calibration pass)
+#
+# A structured read of the evidence that IS available, per assessment domain,
+# so ``uncertain_insufficient_evidence`` is reserved for a genuine
+# decision-level blocker rather than "some desirable evidence is missing".
+# All fields optional/defaulted -> additive, backward compatible.
+# --------------------------------------------------------------------------
+
+class ClinicalEffectivenessRating(str, Enum):
+    POSITIVE = "positive"
+    MIXED = "mixed"
+    NEGATIVE = "negative"
+    INSUFFICIENT = "insufficient"
+
+
+class SafetyRating(str, Enum):
+    ACCEPTABLE = "acceptable"
+    UNCERTAIN = "uncertain"
+    CONCERNING = "concerning"
+    INSUFFICIENT = "insufficient"
+
+
+class EconomicRating(str, Enum):
+    SUPPORTIVE = "supportive"
+    UNCERTAIN = "uncertain"
+    UNFAVOURABLE = "unfavourable"
+    MISSING = "missing"
+
+
+class DurabilityRating(str, Enum):
+    SUPPORTIVE = "supportive"
+    UNCERTAIN = "uncertain"
+    INSUFFICIENT = "insufficient"
+
+
+class ImplementationRating(str, Enum):
+    FEASIBLE = "feasible"
+    UNCERTAIN = "uncertain"
+    PROBLEMATIC = "problematic"
+
+
+class DomainAssessment(BaseModel):
+    """WS3's explicit read of the evidence already available, by domain.
+
+    Populated by the LLM on the live path and derived deterministically on the
+    mock path. Consumed by the deterministic calibration guard
+    (``reasoning/calibration.py``) which uses it — never a hidden heuristic — to
+    decide whether ``uncertain_insufficient_evidence`` is justified."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    clinical_effectiveness: ClinicalEffectivenessRating
+    safety: SafetyRating
+    economic: EconomicRating
+    durability: DurabilityRating
+    implementation: ImplementationRating
+    rationale: str = Field(
+        default="",
+        description="One or two sentences on why these ratings, grounded in the packet.",
+    )
+
+
+class DecisionRationale(BaseModel):
+    """Concise, structured decision accountability (NOVA WS3 PART 3). Not
+    chain-of-thought — three short answers a committee reviewer would expect."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    why_this_outcome: str = Field(
+        default="", description="The strongest positive / supportive evidence behind the outcome."
+    )
+    what_prevents_stronger: str = Field(
+        default="", description="The actual limiting evidence stopping a more favourable outcome."
+    )
+    why_not_other_outcomes: str = Field(
+        default="",
+        description=(
+            "Why not recommended / recommended_with_restrictions / managed_access / "
+            "uncertain_insufficient_evidence, as relevant to the available classes."
+        ),
+    )
+
+
 class SourceRef(BaseModel):
     """A citation back into the EvidencePacket. Workstream 3 does not
     validate these — that is Workstream 4's job — it only records
@@ -261,6 +350,11 @@ class PrecedentComparison(BaseModel):
     closest_precedent_case_id: Optional[str] = None
     closest_precedent_asset_name: Optional[str] = None
     similarity_score: Optional[float] = None
+    # Historical published NICE outcome of the closest precedent. Deterministic,
+    # read straight off the retrieved precedent — the reasoning LLM never writes
+    # these (NOVA hardening FIX 1.3 / 1.4).
+    historical_recommendation_class: Optional[str] = None
+    historical_recommendation_rationale: Optional[str] = None
     similarities: list[str] = Field(default_factory=list)
     differences: list[str] = Field(default_factory=list)
     historical_restrictions: list[str] = Field(default_factory=list)
@@ -270,6 +364,12 @@ class PrecedentComparison(BaseModel):
 
 
 class Driver(BaseModel):
+    """DRIVER — an observed factor that affects the *current* likelihood of a
+    favourable HTA outcome. Its polarity is the list it sits in
+    (``positive_drivers`` / ``negative_drivers``). A driver is a judgement about
+    direction of travel, distinct from an EVIDENCE GAP (missing information) and
+    from a RESTRICTION (a condition on use). See NOVA hardening FIX 2.2."""
+
     model_config = ConfigDict(extra="forbid")
 
     driver: str = Field(description="Short statement of the factor, e.g. 'Strong reported weight-loss efficacy'.")
@@ -280,23 +380,61 @@ class Driver(BaseModel):
 
 
 class EvidenceGap(BaseModel):
+    """EVIDENCE GAP — important information that is missing, insufficient or
+    uncertain. Not the same as a negative DRIVER: a gap is about what is *not
+    known*, a driver is about what the known picture *implies*. A gap carries a
+    concrete ACTION that would resolve it (see ``recommended_action``). A single
+    underlying issue may surface as both a driver and a gap; when it does, the
+    two are recorded in ``ReasoningOutput.issue_links`` rather than deleted
+    (NOVA hardening FIX 2.2 / 2.3)."""
+
     model_config = ConfigDict(extra="forbid")
 
     gap: str
     status: GapStatus
     importance: Importance
     likely_impact: str = Field(description="How this gap could affect the recommendation.")
-    recommended_action: str = Field(description="What evidence would resolve the gap.")
+    recommended_action: str = Field(
+        description=(
+            "ACTION — a concrete, issue-specific next step that would resolve THIS gap. "
+            "Must not be a generic placeholder ('provide more evidence') repeated across "
+            "unrelated gaps."
+        )
+    )
     sources: list[SourceRef] = Field(default_factory=list)
 
 
 class SuggestedRestriction(BaseModel):
+    """RESTRICTION — a potential condition or limitation on use (eligibility,
+    stopping rule, service setting, commercial arrangement). It is a *suggestion*
+    grounded in precedent or evidence, never a confirmed requirement; its
+    grounding strength is carried in ``inference_status`` (NOVA hardening
+    FIX 2.2 / 4.5)."""
+
     model_config = ConfigDict(extra="forbid")
 
     restriction: str
     historical_basis: str = Field(description="Which precedent(s)/pattern this restriction is drawn from.")
     inference_status: InferenceStatus
     sources: list[SourceRef] = Field(default_factory=list)
+
+
+class IssueRelation(str, Enum):
+    SAME_ISSUE = "same_issue"
+    RELATED = "related"
+
+
+class IssueLink(BaseModel):
+    """A code-computed relationship between a driver and an evidence gap that
+    describe the same or a related underlying issue. Never written by the LLM;
+    lets consumers (and WS4) present them as linked instead of flagging a
+    false duplicate (NOVA hardening FIX 2.2 / 2.3 / 4.3)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    driver: str = Field(description="The `driver` text of the linked negative/positive driver.")
+    gap: str = Field(description="The `gap` text of the linked evidence gap.")
+    relation: IssueRelation
 
 
 class SeverityModifierAssessment(BaseModel):
@@ -370,8 +508,40 @@ class ReasoningOutput(BaseModel):
     evidence_gaps: list[EvidenceGap] = Field(default_factory=list)
     suggested_restrictions: list[SuggestedRestriction] = Field(default_factory=list)
     preliminary_recommendation: PreliminaryRecommendation
+    issue_links: list[IssueLink] = Field(
+        default_factory=list,
+        description=(
+            "Code-computed driver<->gap relationships (never LLM-written). Present so a "
+            "driver and a gap about the same underlying issue read as linked rather than "
+            "as a duplicate."
+        ),
+    )
     reasoning_narrative: str = Field(
         description="Short prose summary tying drivers, gaps, precedent and restrictions together."
     )
+    # Outcome-calibration + accountability layer (optional/defaulted -> additive).
+    # Guaranteed non-null in a real run: the LLM fills them on the live path, the
+    # mock fills them offline, and the calibration guard back-fills if omitted.
+    domain_assessment: Optional[DomainAssessment] = None
+    decision_rationale: Optional[DecisionRationale] = None
+    calibration_notes: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Deterministic WS3 self-consistency adjustments applied after generation "
+            "(e.g. reclassifying an unblocked 'uncertain_insufficient_evidence'). "
+            "Empty when the LLM's own category was left untouched."
+        ),
+    )
     generated_by: str = Field(default="workstream3.ReasoningAgent")
     model_used: Optional[str] = None
+    # Provenance / fallback transparency (NOVA PART 11). Never claim the primary
+    # model when a fallback actually served the result.
+    reasoning_provider: Optional[str] = Field(
+        default=None, description="'gemini' | 'mock' — the provider that actually produced this output."
+    )
+    fallback_used: bool = Field(
+        default=False, description="True if the reasoning model was not the first in the configured chain."
+    )
+    fallback_reason: Optional[str] = Field(
+        default=None, description="Why the primary model was not used (status / error), when fallback_used."
+    )

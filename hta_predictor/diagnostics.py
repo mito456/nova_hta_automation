@@ -61,23 +61,24 @@ def log_run_header(log: logging.Logger, run_id: str) -> None:
 
 
 def _mask_key(key: str | None) -> tuple[bool, str, int]:
-    """(present, prefix, length) for an API key, without ever logging the key."""
+    """(present, redacted, length) for an API key — the key itself, and any
+    substring of it, is never logged (NOVA hardening: no secrets in logs)."""
     if not key:
         return False, "", 0
-    return True, key[:4], len(key)
+    return True, "<redacted>", len(key)
 
 
 def log_gemini_config(log: logging.Logger) -> None:
     """Emit the ``[CONFIG]`` block from the resolved Gemini configuration."""
     from . import config
 
-    present, prefix, length = _mask_key(config.GEMINI_API_KEY)
+    present, redacted, length = _mask_key(config.GEMINI_API_KEY)
     log.info("[CONFIG] model=%s", config.GEMINI_MODEL)
     log.info("[CONFIG] fallback_chain=%s", ",".join(config.GEMINI_MODELS))
     log.info(
-        "[CONFIG] api_key_present=%s prefix=%s length=%s",
+        "[CONFIG] api_key_present=%s value=%s length=%s",
         present,
-        prefix if present else "n/a",
+        redacted if present else "n/a",
         length,
     )
     log.info("[CONFIG] max_retries=%s", config.GEMINI_MAX_RETRIES)

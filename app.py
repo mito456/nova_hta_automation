@@ -1,36 +1,44 @@
-"""Streamlit demo UI for the HTA pipeline.
+"""Streamlit UI for the HTA Outcome Predictor — progressive-disclosure presentation.
 
-One screen, top-to-bottom, following the four pipeline stages:
-
-    Evidence  ->  Deterministic Precedent  ->  LLM Reasoning  ->  Independent Verification
-
-This module is presentation only. It reads the objects returned by
+Presentation only. It reads the objects returned by
 ``pipeline.ui_adapter.run_uploaded_analysis`` and never touches WS2/WS3/WS4
 logic, schemas or pipeline contracts.
+
+Layout: a busy user gets the answer on **Overview**; an HTA expert drills into
+**Assessment / Actions & Insights / Precedents / Evidence** without ever
+re-running the pipeline (the result is held in ``st.session_state``).
+
+Historical precedent facts shown on the Precedents / Assessment views come from
+``pipeline.precedent_metadata`` — a strictly read-only adapter that runs *after*
+the pipeline completes and only for precedents retrieval actually returned. That
+material is labelled "historical precedent metadata", never presented as new
+reasoning.
 """
 
 from __future__ import annotations
 
 import html
-from typing import Any
+from typing import Any, Callable
 
 import streamlit as st
 
 from pipeline.ui_adapter import run_uploaded_analysis, save_upload
+from pipeline import ui_view as view
+from pipeline.precedent_metadata import COMPARISON_FIELDS, load_precedent_metadata, restriction_label
 
-st.set_page_config(page_title="HTA Decision Support", page_icon="🔬", layout="wide")
-
-STAGES = ["Evidence", "Deterministic Precedent", "LLM Reasoning", "Independent Verification"]
+st.set_page_config(page_title="HTA Outcome Predictor", page_icon="🔬", layout="wide")
 
 # overall verification status -> (label, css suffix, icon)
+# NB: WS4 performs automated evidence-integrity and consistency checks, not
+# independent clinical/factual validation — the labels reflect that (FIX 4.6).
 _STATUS_META = {
-    "verified": ("VERIFIED", "ok", "✓"),
+    "verified": ("CHECKS PASSED", "ok", "✓"),
     "needs_revision": ("NEEDS REVISION", "warn", "▲"),
-    "failed": ("FAILED", "bad", "✕"),
+    "failed": ("CHECKS FAILED", "bad", "✕"),
 }
 # per-claim support level -> (short label, badge kind)
 _SUPPORT_META = {
-    "verified": ("Verified", "green"),
+    "verified": ("Supported by evidence", "green"),
     "partially_supported": ("Partial", "amber"),
     "unsupported": ("Unsupported", "red"),
     "contradicted": ("Contradicted", "red"),
@@ -38,14 +46,140 @@ _SUPPORT_META = {
 }
 _SUPPORT_ORDER = ["contradicted", "unsupported", "unverifiable", "partially_supported", "verified"]
 
+_READINESS_KIND = {
+    "Strong": "green",
+    "Moderate": "blue",
+    "Weak": "amber",
+    "Evidence gap": "amber",
+    "Conflicting": "red",
+    "Uncertain": "muted",
+}
+
+# thin aliases so the render helpers read cleanly
+_enum = view.enum_value
+_humanize = view.humanize
+
 
 # ---------------------------------------------------------------------------
-# Entry point
+# Entry point / routing
 # ---------------------------------------------------------------------------
 
 def main() -> None:
     _style()
+    st.session_state.setdefault("nav", "Overview")
+    st.session_state.setdefault("compare_case", None)
+    result = st.session_state.get("analysis")
+    _sidebar(result)
+
     st.markdown("<div class='shell'>", unsafe_allow_html=True)
+    if result is None:
+        _run_panel()
+    else:
+        _results_router(result)
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
+# --- navigation callbacks (run before the rerun, so writing widget-keyed
+#     session_state such as ``nav`` is allowed here but never in the script body) ---
+
+def _nav_to(section: str) -> None:
+    st.session_state["nav"] = section
+
+
+def _compare_cb(case_id: str | None) -> None:
+    st.session_state["compare_case"] = case_id
+    st.session_state["nav"] = "Precedents"
+
+
+def _related_evidence_cb(keywords: str) -> None:
+    st.session_state["nav"] = "Evidence"
+    st.session_state["ev_query"] = keywords
+    for key in ("ev_case", "ev_role", "ev_type", "ev_tag"):
+        st.session_state[key] = []
+
+
+def _clear_filters_cb() -> None:
+    for key in ("ev_case", "ev_role", "ev_type", "ev_tag"):
+        st.session_state[key] = []
+    st.session_state["ev_query"] = ""
+
+
+def _gaps_cb() -> None:
+    st.session_state["nav"] = "Assessment"
+    st.session_state["assess_tab"] = "Evidence gaps"
+
+
+def _new_analysis_cb() -> None:
+    for key in (
+        "analysis", "analysis_meta", "prec_meta", "compare_case", "assess_tab",
+        "ev_case", "ev_role", "ev_type", "ev_tag", "ev_query", "show_ids",
+    ):
+        st.session_state.pop(key, None)
+    st.session_state["nav"] = "Overview"
+
+
+def _results_router(result: Any) -> None:
+    pages: dict[str, Callable[[Any], None]] = {
+        "Overview": render_overview,
+        "Assessment": render_assessment,
+        "Actions": render_actions,
+        "Precedents": render_precedents,
+        "Evidence": render_evidence,
+        "Methodology": render_methodology,
+    }
+    nav = st.session_state.get("nav", "Overview")
+    pages.get(nav, render_overview)(result)
+
+
+# ---------------------------------------------------------------------------
+# Chrome: sidebar, header, run panel
+# ---------------------------------------------------------------------------
+
+def _sidebar(result: Any) -> None:
+    with st.sidebar:
+        st.markdown(
+            "<div class='brand'>HTA</div><div class='brand-sub'>Outcome Predictor</div>",
+            unsafe_allow_html=True,
+        )
+        if result is None:
+            st.markdown(
+                "<p class='sb-hint'>Upload a company submission and run the "
+                "analysis to begin.</p>",
+                unsafe_allow_html=True,
+            )
+            return
+
+        st.markdown("<div class='sb-rule'></div>", unsafe_allow_html=True)
+        st.radio(
+            "Section",
+            view.NAV_SECTIONS,
+            key="nav",
+            label_visibility="collapsed",
+            format_func=lambda s: view.NAV_LABELS.get(s, s),
+        )
+        st.markdown("<div class='sb-rule'></div>", unsafe_allow_html=True)
+        st.button(
+            "＋  New analysis",
+            use_container_width=True,
+            on_click=_new_analysis_cb,
+            key="sb-new",
+        )
+
+
+def _header() -> None:
+    st.markdown(
+        """
+        <header class="hero">
+          <p class="eyebrow">NICE-style Health Technology Assessment</p>
+          <h1>HTA Outcome Predictor</h1>
+          <p class="sub">Retrieval-grounded appraisal reasoning with an automated verification-checks layer.</p>
+        </header>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _run_panel() -> None:
     _header()
 
     upload = st.file_uploader(
@@ -55,77 +189,79 @@ def main() -> None:
 
     ctrl_l, ctrl_r = st.columns([3, 2], gap="large", vertical_alignment="center")
     with ctrl_l:
-        mock = st.toggle("Offline mode — deterministic mock, no API calls", value=True)
+        mock = st.toggle(
+            "Offline mode — deterministic mock, no API calls", value=True, key="mock_mode"
+        )
     with ctrl_r:
         run = st.button(
             "Run analysis", type="primary", use_container_width=True, disabled=upload is None
         )
 
     if upload is not None:
-        st.caption(
-            f"📄 {upload.name} · {(upload.name.rsplit('.', 1)[-1] or '?').upper()} · {upload.size / 1024:,.1f} KB"
-        )
-
-    _pipeline_indicator(0)
+        ext = (upload.name.rsplit(".", 1)[-1] or "?").upper()
+        st.caption(f"📄 {upload.name} · {ext} · {upload.size / 1024:,.1f} KB")
 
     if upload is None:
         _landing()
-        st.markdown("</div>", unsafe_allow_html=True)
         return
 
-    if run:
-        status = st.status("Starting analysis…", expanded=True)
-        try:
-            saved_path = save_upload(upload.name, upload.getvalue())
+    if not run:
+        return
 
-            def on_stage(stage: str) -> None:
-                status.update(label=stage, state="running", expanded=True)
+    # PART 12 — isolate every run. Bind a fresh id + the selected mode and drop
+    # any previously displayed result *before* running, so a failure can never
+    # leave the previous (possibly other-mode) analysis on screen and two runs
+    # are never merged.
+    import uuid
 
-            result = run_uploaded_analysis(saved_path, use_mock_reasoning=mock, on_stage=on_stage)
-        except Exception as exc:  # noqa: BLE001 - surface failures to the demo operator
-            status.update(label="Analysis failed", state="error", expanded=True)
-            st.error(f"{type(exc).__name__}: {exc}")
-            st.caption(
-                "Check the upload contract, the LanceDB index, and — outside offline mode — the API key."
-            )
-            st.markdown("</div>", unsafe_allow_html=True)
-            return
+    run_mode = "offline" if mock else "live"
+    analysis_id = uuid.uuid4().hex
+    for key in (
+        "analysis", "prec_meta", "compare_case", "assess_tab",
+        "ev_case", "ev_role", "ev_type", "ev_tag", "ev_query", "show_ids",
+    ):
+        st.session_state.pop(key, None)
+    st.session_state["analysis_meta"] = {"id": analysis_id, "mode": run_mode, "status": "running"}
 
-        status.update(label="Analysis complete", state="complete", expanded=False)
-        _render_results(result)
+    status = st.status("Starting analysis…", expanded=True)
+    try:
+        saved_path = save_upload(upload.name, upload.getvalue())
 
-    st.markdown("</div>", unsafe_allow_html=True)
+        def on_stage(stage: str) -> None:
+            status.update(label=stage, state="running", expanded=True)
 
-
-# ---------------------------------------------------------------------------
-# Header / chrome
-# ---------------------------------------------------------------------------
-
-def _header() -> None:
-    st.markdown(
-        """
-        <header class="hero">
-          <p class="eyebrow">NICE-style Health Technology Assessment</p>
-          <h1>HTA Decision Support</h1>
-          <p class="sub">Retrieval-grounded appraisal reasoning with an independent verification layer.</p>
-        </header>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def _pipeline_indicator(done_through: int) -> None:
-    nodes = ""
-    for i, name in enumerate(STAGES, 1):
-        state = "done" if i <= done_through else "todo"
-        badge = "✓" if state == "done" else str(i)
-        nodes += (
-            f"<div class='pnode {state}'>"
-            f"<span class='pn-dot'>{badge}</span><span class='pn-name'>{name}</span></div>"
+        result = run_uploaded_analysis(saved_path, use_mock_reasoning=mock, on_stage=on_stage)
+    except Exception as exc:  # noqa: BLE001 - surface failures to the demo operator
+        status.update(label="Analysis failed", state="error", expanded=True)
+        st.session_state["analysis_meta"] = {"id": analysis_id, "mode": run_mode, "status": "failed"}
+        st.error(f"{type(exc).__name__}: {exc}")
+        st.caption(
+            "Check the upload contract, the LanceDB index, and — outside offline mode — the API key."
         )
-        if i < len(STAGES):
-            nodes += f"<div class='pconn {state}'></div>"
-    st.markdown(f"<div class='pipeline'>{nodes}</div>", unsafe_allow_html=True)
+        return
+
+    status.update(label="Analysis complete", state="complete", expanded=False)
+
+    # Read-only historical enrichment — after a successful run, only for the
+    # precedents the pipeline returned. Never blocks the results UI.
+    try:
+        case_ids = [p.case_id for p in result.evidence_packet.precedents]
+        st.session_state["prec_meta"] = load_precedent_metadata(case_ids)
+    except Exception:  # noqa: BLE001 - enrichment is optional
+        st.session_state["prec_meta"] = {}
+
+    st.session_state["analysis"] = result
+    st.session_state["analysis_meta"] = {
+        "id": analysis_id,
+        "mode": run_mode,
+        "status": "complete",
+        "provenance": getattr(result, "provenance", {}),
+    }
+    st.session_state["nav"] = "Overview"
+    st.session_state["compare_case"] = None
+    for key in ("assess_tab", "ev_case", "ev_role", "ev_type", "ev_tag", "ev_query", "show_ids"):
+        st.session_state.pop(key, None)
+    st.rerun()
 
 
 def _landing() -> None:
@@ -135,9 +271,9 @@ def _landing() -> None:
           <h3>What this does</h3>
           <ol>
             <li><b>Evidence</b> — retrieves comparable NICE precedents and passages from the knowledge base.</li>
-            <li><b>Deterministic Precedent</b> — picks the closest precedent in code (authoritative).</li>
-            <li><b>LLM Reasoning</b> — a preliminary, independent read: drivers, gaps, restrictions, a recommendation.</li>
-            <li><b>Independent Verification</b> — a separate critic checks every claim against the evidence.</li>
+            <li><b>Deterministic precedent</b> — picks the closest precedent in code (authoritative).</li>
+            <li><b>LLM reasoning</b> — a preliminary, independent read: drivers, gaps, restrictions, a recommendation.</li>
+            <li><b>Verification checks</b> — automated evidence-integrity and consistency checks: every claim is traced to the evidence packet, numbers to their source, and the output is checked for duplication, generic actions and unsupported restrictions. Not independent clinical validation.</li>
           </ol>
           <p class="muted">Start with <code>examples/asset_input.json</code>. Offline mode runs the whole chain with no API key.</p>
         </div>
@@ -147,108 +283,741 @@ def _landing() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Results
+# 1. OVERVIEW
 # ---------------------------------------------------------------------------
 
-def _render_results(result: Any) -> None:
+def render_overview(result: Any) -> None:
     packet = result.evidence_packet
     reasoning = result.reasoning_output
     verification = result.verification_output
-
-    _pipeline_indicator(4)
-    for note in result.warnings:
-        st.caption(f"ℹ️ {note}")
-
-    _verdict(reasoning, verification)
-
-    _stage_header(1, "Evidence", "Comparable precedents and passages retrieved from the knowledge base", "retrieved", "blue")
-    _evidence_section(packet)
-    _connector()
-
-    _stage_header(2, "Deterministic Precedent", "Closest historical NICE precedent — selected in code, not by the LLM", "authoritative", "blue")
-    _precedent_section(reasoning.precedent_comparison)
-    _connector()
-
-    _stage_header(3, "LLM Reasoning", "Preliminary independent review — its call may differ from the precedent", "preliminary · LLM", "amber")
-    _reasoning_section(reasoning)
-
-    _safety_divider()
-    _stage_header(4, "Independent Verification", "A separate critic auditing the reasoning above against the evidence", "safety layer", "violet")
-    _verification_section(verification)
-
-    _raw_data(packet, reasoning, verification)
-
-
-def _verdict(reasoning: Any, verification: Any) -> None:
+    asset = packet.asset
     rec = reasoning.preliminary_recommendation
-    status = _enum(verification.overall_status)
-    label, cls, icon = _STATUS_META.get(status, (status.upper(), "muted", "?"))
-    counts = verification.support_level_counts or {}
-    n_claims = sum(counts.values())
-    n_crit = len(verification.critical_issues)
-    summary = html.escape(verification.verification_summary or "")
+    prec_meta = st.session_state.get("prec_meta", {})
 
+    _page_head("Assessment Overview", "The likely HTA outcome at a glance")
+
+    # ---- 2. project context (inline, not a card) ----
+    phase = view.asset_field(asset, "development_phase")
+    pop = view.asset_field(asset, "target_population")
+    ctx_bits = " · ".join(x for x in (pop, phase) if x and x != "—")
     st.markdown(
         f"""
-        <div class="verdict verdict-{cls}">
-          <div class="verdict-flag"><span class="vf-icon">{icon}</span><span class="vf-label">{label}</span></div>
-          <div class="verdict-summary">{summary}</div>
+        <div class="projctx">
+          <div class="projctx-name">{html.escape(str(asset.asset_name or 'Asset'))}</div>
+          <div class="projctx-sub">{html.escape(ctx_bits)}</div>
+          <div class="projctx-domain">
+            <span class="k">Assessment domain</span>
+            <span class="v">Obesity / weight management</span>
+            <span class="hint">fixed application scope</span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    for note in result.warnings:
+        st.markdown(f"<p class='softnote'>{html.escape(note)}</p>", unsafe_allow_html=True)
+
+    _rule()
+
+    # ---- 3. main outcome — the single hero container ----
+    ov = view.outcome_display(rec.category)
+    conf = view.confidence_display(rec.confidence)
+    st.markdown(
+        f"""
+        <div class="outcome outcome-{ov.tone}">
+          <div class="outcome-label">Assessment outcome</div>
+          <div class="outcome-headline">
+            <span class="outcome-icon">{ov.icon}</span>{html.escape(ov.headline)}
+          </div>
+          <p class="outcome-blurb">{html.escape(ov.blurb)}</p>
+          <div class="outcome-foot">
+            <span class="of-k">Confidence</span>
+            <span class="of-v">{html.escape(conf)}</span>
+            <span class="of-dot"></span>
+            <span class="of-k">Classification</span>
+            <span class="of-v of-dim">{html.escape(ov.classification)}</span>
+          </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    tally = "".join(
-        f"<span class='mini badge-{_SUPPORT_META[k][1]}'>{counts.get(k, 0)} {_SUPPORT_META[k][0]}</span>"
-        for k in _SUPPORT_ORDER
-        if counts.get(k, 0)
-    ) or "<span class='muted'>no claim checks</span>"
+    _rule()
 
-    crit_cls = "bad" if n_crit else "ok"
-    crit_note = "must be resolved before use" if n_crit else "none flagged"
-
+    # ---- 4. why this outcome ----
+    st.markdown("<h3 class='sec'>Why this outcome?</h3>", unsafe_allow_html=True)
+    pos_why = view.why_positive(reasoning, 3)
+    unc_why = view.why_uncertainty(reasoning, 3)
+    pos_items = "".join(f"<li>{html.escape(x)}</li>" for x in pos_why) or "<li class='muted'>None identified</li>"
+    unc_items = "".join(f"<li>{html.escape(x)}</li>" for x in unc_why) or "<li class='muted'>None identified</li>"
     st.markdown(
         f"""
-        <div class="vgrid">
-          <div class="vcard">
-            <span class="vk">Preliminary recommendation</span>
-            <span class="vv">{_humanize(rec.category)}</span>
-            <span class="vs">Confidence · {_humanize(rec.confidence)}</span>
+        <div class="whygrid">
+          <div class="whycol">
+            <div class="why-h">Positive evidence was identified for</div>
+            <ul>{pos_items}</ul>
           </div>
-          <div class="vcard">
-            <span class="vk">Claim checks ({n_claims})</span>
-            <span class="vv-mini">{tally}</span>
-          </div>
-          <div class="vcard accent-{crit_cls}">
-            <span class="vk">Critical issues</span>
-            <span class="vv">{n_crit}</span>
-            <span class="vs">{crit_note}</span>
+          <div class="whycol">
+            <div class="why-h why-h-warn">Important uncertainties remain around</div>
+            <ul>{unc_items}</ul>
           </div>
         </div>
-        <p class="disclaimer">{html.escape(rec.disclaimer)}</p>
         """,
         unsafe_allow_html=True,
     )
 
+    pc = reasoning.precedent_comparison
+    if pc.closest_precedent_case_id:
+        hist = prec_meta.get(pc.closest_precedent_case_id)
+        name = pc.closest_precedent_asset_name or pc.closest_precedent_case_id
+        extra = ""
+        if hist and hist.recommendation_class:
+            extra = f" · historical NICE outcome: <b>{_humanize(hist.recommendation_class)}</b>"
+        st.markdown(
+            f"<p class='precline'>Closest historical precedent — "
+            f"<b>{html.escape(name)}</b>{extra}</p>",
+            unsafe_allow_html=True,
+        )
 
-# ---- Stage 1: Evidence ----------------------------------------------------
+    _rule()
 
-def _evidence_section(packet: Any) -> None:
-    _key_params(packet.asset)
+    # ---- 5. strengths and concerns ----
+    st.markdown("<h3 class='sec'>Strengths and concerns</h3>", unsafe_allow_html=True)
+    s_col, c_col = st.columns(2, gap="large")
+    with s_col:
+        _sc_list("Strengths", view.top_drivers(reasoning.positive_drivers, 3), "pos")
+    with c_col:
+        _sc_list("Key concerns", view.top_drivers(reasoning.negative_drivers, 3), "neg")
 
-    q = packet.retrieval_quality
-    chips = [
-        ("Precedents", q.cases_returned),
-        ("Passages", q.passages_returned),
-        ("Hybrid search", q.hybrid_search_status),
-        ("Post-decision excluded", q.excluded_post_decision),
+    # ---- 6. biggest evidence gap — distinct card ----
+    gap = view.biggest_gap(reasoning.evidence_gaps)
+    if gap is not None:
+        _rule()
+        st.markdown(
+            f"""
+            <div class="gapcard">
+              <div class="gapcard-label">Biggest evidence gap</div>
+              <div class="gapcard-title">{html.escape(view.tidy_phrase(gap.gap))}</div>
+              <p class="gapcard-body">{html.escape(gap.likely_impact)}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.button("View all evidence gaps  →", key="ov-gaps", on_click=_gaps_cb)
+
+    # ---- 7. next best action ----
+    action = view.primary_action(reasoning)
+    if action:
+        _rule()
+        st.markdown(
+            f"<h3 class='sec'>Next best action</h3>"
+            f"<div class='nextaction'>{html.escape(view.tidy_phrase(action))}</div>",
+            unsafe_allow_html=True,
+        )
+
+    b1, b2, _spacer = st.columns([1, 1, 2])
+    with b1:
+        st.button(
+            "Explore full assessment  →", type="primary", key="ov-explore",
+            on_click=_nav_to, args=("Assessment",),
+        )
+    with b2:
+        if packet.retrieved_evidence:
+            st.button("View evidence", key="ov-evidence", on_click=_nav_to, args=("Evidence",))
+        else:
+            st.markdown(
+                "<p class='muted small'>No directly linked evidence is available "
+                "for this assessment.</p>",
+                unsafe_allow_html=True,
+            )
+
+    # ---- quiet footer: verification + mode + prototype note ----
+    _rule()
+    vstatus = str(_enum(verification.overall_status))
+    vlabel = _STATUS_META.get(vstatus, (vstatus.upper(), "muted", "•"))[0].title()
+    checks = sum(verification.support_level_counts.values())
+    st.markdown(
+        f"<p class='footmeta'>Automated verification checks: <b>{html.escape(vlabel)}</b> · "
+        f"{len(verification.critical_issues)} critical issue(s) · {checks} claim checks"
+        f"<span class='footmeta-sep'>|</span>"
+        f"Analysis mode: {html.escape(view.analysis_mode_label(reasoning))}</p>"
+        f"<p class='footnote'>{html.escape(view.PROTOTYPE_NOTE)}</p>",
+        unsafe_allow_html=True,
+    )
+
+
+def _sc_list(title: str, drivers: list[Any], kind: str) -> None:
+    """Compact strengths / concerns rows — no cards, subtle indicator + impact."""
+    st.markdown(f"<div class='sc-h'>{html.escape(title)}</div>", unsafe_allow_html=True)
+    if not drivers:
+        st.markdown("<p class='muted small'>None identified.</p>", unsafe_allow_html=True)
+        return
+    rows = "".join(
+        f"<div class='sc-row sc-{kind}'>"
+        f"<div class='sc-title'>{html.escape(view.tidy_phrase(d.driver))}</div>"
+        f"<div class='sc-impact'>{html.escape(view.impact_label(d.importance))}</div>"
+        f"</div>"
+        for d in drivers
+    )
+    st.markdown(f"<div class='sc-wrap'>{rows}</div>", unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------------------
+# 2. ASSESSMENT
+# ---------------------------------------------------------------------------
+
+_ASSESS_TABS = (
+    "Readiness",
+    "Drivers",
+    "Evidence gaps",
+    "Safety",
+    "Economic",
+    "Restrictions",
+    "Precedent detail",
+)
+
+
+def render_assessment(result: Any) -> None:
+    reasoning = result.reasoning_output
+    packet = result.evidence_packet
+
+    _section_title("Detailed Assessment", "The full HTA analysis — progressive detail by area")
+    tab = st.radio(
+        "Assessment area", _ASSESS_TABS, horizontal=True, label_visibility="collapsed", key="assess_tab"
+    )
+
+    if tab == "Readiness":
+        _assess_readiness(reasoning)
+    elif tab == "Drivers":
+        _assess_drivers(reasoning, packet)
+    elif tab == "Evidence gaps":
+        _assess_gaps(reasoning)
+    elif tab == "Safety":
+        _assess_safety(reasoning, packet)
+    elif tab == "Economic":
+        _assess_economic(reasoning, packet)
+    elif tab == "Restrictions":
+        _assess_restrictions(result)
+    else:
+        _assess_precedent_detail(reasoning)
+
+
+def _assess_readiness(reasoning: Any) -> None:
+    st.markdown(
+        "<p class='muted small'>Qualitative labels derived from the reasoning output — "
+        "no numeric scores are invented.</p>",
+        unsafe_allow_html=True,
+    )
+    dims = view.readiness_labels(reasoning)
+    for d in dims:
+        kind = _READINESS_KIND.get(d.level, "muted")
+        st.markdown(
+            f"<div class='readiness-row'><span class='rn'>{html.escape(d.name)}</span>"
+            f"<span class='rlvl badge-{kind}'>{html.escape(d.level)}</span></div>",
+            unsafe_allow_html=True,
+        )
+        if d.basis:
+            with st.expander(f"What informed “{d.name}”"):
+                for b in d.basis:
+                    st.markdown(f"- {html.escape(b)}")
+    with st.expander("How these labels are derived"):
+        st.text(view.READINESS_RULE_TEXT)
+
+
+def _assess_drivers(reasoning: Any, packet: Any) -> None:
+    st.markdown("<div class='sub-h ok'>Positive drivers</div>", unsafe_allow_html=True)
+    _driver_blocks(reasoning.positive_drivers, packet, "ok")
+    st.markdown("<div class='sub-h bad'>Negative drivers</div>", unsafe_allow_html=True)
+    _driver_blocks(reasoning.negative_drivers, packet, "bad")
+
+
+def _driver_blocks(drivers: list[Any], packet: Any, kind: str) -> None:
+    if not drivers:
+        st.markdown("<div class='muted small'>None identified.</div>", unsafe_allow_html=True)
+        return
+    for i, d in enumerate(drivers):
+        head = (
+            f"{_badge(_humanize(d.importance), 'muted')} "
+            f"{_badge('Impact ' + _humanize(d.importance), 'green' if kind == 'ok' else 'red')} "
+            f"{_badge('Evidence: ' + _humanize(d.evidence_status), 'amber')}"
+        )
+        st.markdown(
+            f"<div class='ucard'><div class='uc-h'>{head}</div><div class='uc-t'>{html.escape(d.driver)}</div></div>",
+            unsafe_allow_html=True,
+        )
+        with st.expander("View details"):
+            st.markdown(f"**Why this matters** — {html.escape(d.rationale)}")
+            _render_sources(d.sources)
+            related = view.evidence_for_tags(packet, _source_tags(d.sources) or _keywords_from(d.driver))
+            if related:
+                st.markdown("**Supporting evidence**")
+                for item in related[:3]:
+                    _evidence_snippet(item)
+
+
+def _assess_gaps(reasoning: Any) -> None:
+    groups = {"conflicting": [], "missing": [], "weak": []}
+    for g in view.sorted_gaps(reasoning.evidence_gaps):
+        groups.setdefault(str(_enum(g.status)), []).append(g)
+
+    labels = {
+        "conflicting": ("Conflicting evidence", "red"),
+        "missing": ("Missing evidence", "amber"),
+        "weak": ("Weak evidence", "muted"),
+    }
+    any_shown = False
+    for status, (title, kind) in labels.items():
+        items = groups.get(status) or []
+        if not items:
+            continue
+        any_shown = True
+        st.markdown(f"<div class='sub-h'>{title}</div>", unsafe_allow_html=True)
+        for g in items:
+            _gap_card(g, kind)
+
+    inf = view.inference_drivers(reasoning)
+    if inf:
+        any_shown = True
+        st.markdown(
+            "<div class='sub-h'>Inference-based / assumed</div>"
+            "<p class='muted small'>Drivers whose evidence status marks them as inference, not established evidence.</p>",
+            unsafe_allow_html=True,
+        )
+        for d in inf:
+            st.markdown(
+                f"<div class='ucard'><div class='uc-h'>{_badge(_humanize(d.evidence_status), 'amber')}"
+                f"{_badge(_humanize(d.importance), 'muted')}</div>"
+                f"<div class='uc-t'>{html.escape(d.driver)}</div>"
+                f"<div class='uc-b'>{html.escape(d.rationale)}</div></div>",
+                unsafe_allow_html=True,
+            )
+
+    if not any_shown:
+        st.markdown("<div class='muted small'>No evidence gaps were identified.</div>", unsafe_allow_html=True)
+
+
+def _gap_card(g: Any, kind: str) -> None:
+    head = f"{_badge(_humanize(g.status), kind)} {_badge('Importance ' + _humanize(g.importance), 'muted')}"
+    st.markdown(
+        f"<div class='ucard'><div class='uc-h'>{head}</div><div class='uc-t'>{html.escape(g.gap)}</div></div>",
+        unsafe_allow_html=True,
+    )
+    with st.expander("Why it matters · what to do"):
+        st.markdown(f"**Likely impact on the outcome** — {html.escape(g.likely_impact)}")
+        st.markdown(f"**Recommended action** — {html.escape(g.recommended_action)}")
+        _render_sources(g.sources)
+
+
+def _assess_safety(reasoning: Any, packet: Any) -> None:
+    asset = packet.asset
+    summary = view.asset_field(asset, "safety_profile")
+    st.markdown(
+        f"<div class='sub-h'>Reported safety profile</div><div class='ecard'>{html.escape(summary)}</div>",
+        unsafe_allow_html=True,
+    )
+    pos, neg = view.safety_drivers(reasoning)
+    gaps = view.safety_gaps(reasoning)
+    if pos:
+        st.markdown("<div class='sub-h ok'>Positive observations</div>", unsafe_allow_html=True)
+        _driver_blocks(pos, packet, "ok")
+    if neg:
+        st.markdown("<div class='sub-h bad'>Key concerns</div>", unsafe_allow_html=True)
+        _driver_blocks(neg, packet, "bad")
+    if gaps:
+        st.markdown("<div class='sub-h'>Uncertainties</div>", unsafe_allow_html=True)
+        for g in gaps:
+            _gap_card(g, "amber")
+
+    passages = view.evidence_for_tags(packet, ["safety_profile"])
+    if passages:
+        st.markdown("<div class='sub-h'>Retrieved safety evidence</div>", unsafe_allow_html=True)
+        for item in passages:
+            _evidence_snippet(item)
+
+    if not (pos or neg or gaps or passages):
+        st.markdown(
+            "<div class='muted small'>The reasoning step produced no dedicated safety findings for this "
+            "asset beyond the reported profile above.</div>",
+            unsafe_allow_html=True,
+        )
+
+
+def _assess_economic(reasoning: Any, packet: Any) -> None:
+    asset = packet.asset
+    rows = [
+        ("ICER", view.asset_field(asset, "icer")),
+        ("Annual price", view.asset_field(asset, "annual_price")),
+        ("Weight-regain assumption", view.asset_field(asset, "weight_regain_assumption")),
+        ("Treatment duration", view.asset_field(asset, "treatment_duration")),
     ]
+    cells = "".join(
+        f"<div class='kp'><span class='kp-k'>{html.escape(k)}</span><span class='kp-v'>{html.escape(v)}</span></div>"
+        for k, v in rows
+    )
+    st.markdown(f"<div class='sub-h'>Economic inputs (as provided)</div><div class='kpgrid'>{cells}</div>", unsafe_allow_html=True)
+
+    for w in packet.retrieval_warnings:
+        if "ICER" in (w.message or "") or "icer" in str(w.category or "").lower():
+            st.markdown(
+                f"<div class='warnline'>⚠ <b>{_humanize(w.category)}</b> — {html.escape(w.message)}</div>",
+                unsafe_allow_html=True,
+            )
+
+    pos, neg = view.economic_drivers(reasoning)
+    gaps = view.economic_gaps(reasoning)
+    if pos:
+        st.markdown("<div class='sub-h ok'>Supportive economic factors</div>", unsafe_allow_html=True)
+        _driver_blocks(pos, packet, "ok")
+    if neg:
+        st.markdown("<div class='sub-h bad'>Economic concerns</div>", unsafe_allow_html=True)
+        _driver_blocks(neg, packet, "bad")
+    if gaps:
+        st.markdown("<div class='sub-h'>Economic uncertainties</div>", unsafe_allow_html=True)
+        for g in gaps:
+            _gap_card(g, "amber")
+    if not (pos or neg or gaps):
+        st.markdown(
+            "<div class='muted small'>No structured cost-effectiveness model is available; the reasoning step "
+            "produced no dedicated economic findings.</div>",
+            unsafe_allow_html=True,
+        )
+
+
+def _assess_restrictions(result: Any) -> None:
+    reasoning = result.reasoning_output
+    pc = reasoning.precedent_comparison
+    prec_meta = st.session_state.get("prec_meta", {})
+
+    st.markdown("<div class='sub-h'>Suggested restrictions — pipeline reasoning</div>", unsafe_allow_html=True)
+    if reasoning.suggested_restrictions:
+        for r in reasoning.suggested_restrictions:
+            st.markdown(
+                f"<div class='ucard'><div class='uc-h'>{_badge(_humanize(r.inference_status), 'blue')}</div>"
+                f"<div class='uc-t'>{html.escape(r.restriction)}</div>"
+                f"<div class='uc-b'>Basis: {html.escape(r.historical_basis)}</div></div>",
+                unsafe_allow_html=True,
+            )
+            _render_sources(r.sources)
+    else:
+        st.markdown(
+            "<div class='muted small'>The reasoning step suggested no restrictions for this asset. "
+            "Historical restriction patterns from comparable appraisals are shown below.</div>",
+            unsafe_allow_html=True,
+        )
+
+    if pc.historical_restrictions:
+        st.markdown("<div class='sub-h'>Historical restrictions on the closest precedent</div>", unsafe_allow_html=True)
+        for item in pc.historical_restrictions:
+            st.markdown(f"<div class='ecard'>{html.escape(str(item))}</div>", unsafe_allow_html=True)
+
+    # ---- historical precedent metadata (read-only, clearly separated) ----
+    meta_items = [prec_meta.get(cid) for cid in ([pc.closest_precedent_case_id] + list(pc.other_precedents_considered))]
+    meta_items = [m for m in meta_items if m and m.available and (m.restriction_components or m.recommendation_class)]
+    if meta_items:
+        st.markdown("<div class='sub-h'>Historical precedent metadata</div>", unsafe_allow_html=True)
+        st.markdown(
+            "<p class='muted small'>From historical extracted precedent records — not generated by the reasoning step.</p>",
+            unsafe_allow_html=True,
+        )
+        for m in meta_items:
+            chips = "".join(
+                f"<span class='statchip'>{html.escape(restriction_label(t))}</span>" for t in m.restriction_components
+            )
+            rec_line = (
+                f"<div class='mh-k'>Historical NICE outcome</div>"
+                f"<div><b>{_humanize(m.recommendation_class)}</b></div>"
+                if m.recommendation_class
+                else ""
+            )
+            st.markdown(
+                f"<div class='meta-hist'><b>{html.escape(m.technology_name or m.case_id)}</b> "
+                f"<span class='muted'>({html.escape(m.case_id)})</span>"
+                f"{rec_line}"
+                + (f"<div class='mh-k'>Restriction components</div><div class='chiprow'>{chips}</div>" if chips else "")
+                + f"<div class='mh-k'>Source</div><div class='muted small'>{html.escape(m.source_label)} · {html.escape(m.record_filename or '')}</div>"
+                + "</div>",
+                unsafe_allow_html=True,
+            )
+
+
+def _assess_precedent_detail(reasoning: Any) -> None:
+    pc = reasoning.precedent_comparison
+    if not pc.closest_precedent_case_id:
+        st.markdown("<div class='warnline'>No precedent was close enough to compare against.</div>", unsafe_allow_html=True)
+        return
+
+    band = view.alignment_label(pc.similarity_score)
+    band_html = f"<span class='precrow-band'>{html.escape(band)}</span>" if band else ""
     st.markdown(
-        "<div class='chiprow'>"
-        + "".join(f"<span class='statchip'><b>{v}</b> {k}</span>" for k, v in chips)
-        + "</div>",
+        f"""
+        <div class="precpanel">
+          <div class="prec-h">
+            <div><span class="prec-name">{html.escape(pc.closest_precedent_asset_name or "unnamed")}</span>
+              <span class="precrow-id">{html.escape(pc.closest_precedent_case_id)}</span></div>
+            {band_html}
+          </div>
+          <p class="prec-note">Selected deterministically from retrieval scores — not produced by the LLM.</p>
+        </div>
+        """,
         unsafe_allow_html=True,
     )
+
+    a, b, c = st.columns(3, gap="medium")
+    _list_col(a, "Similarities", [_humanize(x) for x in pc.similarities], "green")
+    _list_col(b, "Differences", pc.differences, "amber")
+    _list_col(c, "Historical restrictions", pc.historical_restrictions, "blue")
+
+    if pc.other_precedents_considered:
+        st.markdown(
+            "<div class='muted small'>Also considered: "
+            + ", ".join(f"<span class='mono'>{html.escape(x)}</span>" for x in pc.other_precedents_considered)
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+
+    sm = reasoning.preliminary_recommendation.severity_modifier
+    if str(_enum(sm.weight)) not in ("not_assessed", "none"):
+        st.markdown(
+            f"<div class='sevline'>{_badge('Severity modifier', 'muted')}{_badge(_humanize(sm.weight), 'amber')}"
+            f"<span>{html.escape(view.clean_prose(sm.rationale))}</span></div>",
+            unsafe_allow_html=True,
+        )
+    st.markdown(
+        f"<div class='narrative'><span class='nlabel'>Reasoning narrative</span>"
+        f"<p>{html.escape(view.clean_prose(reasoning.reasoning_narrative))}</p>"
+        f"<span class='nrat'>{html.escape(view.clean_prose(reasoning.preliminary_recommendation.rationale))}</span></div>",
+        unsafe_allow_html=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 3. ACTIONS & INSIGHTS
+# ---------------------------------------------------------------------------
+
+_PRIORITY = {"high": ("High priority", "bad"), "medium": ("Medium priority", "amber"), "low": ("Lower priority", "muted")}
+
+
+def render_actions(result: Any) -> None:
+    reasoning = result.reasoning_output
+    packet = result.evidence_packet
+    _section_title("Actions & Insights", "What to do next, ordered by importance")
+
+    items = view.action_items(reasoning)
+    if not items:
+        st.markdown(
+            "<p class='muted small'>No actions were derived — the reasoning step "
+            "identified no evidence gaps.</p>",
+            unsafe_allow_html=True,
+        )
+        return
+    st.markdown(
+        "<p class='muted small'>Each action is derived from an identified evidence "
+        "gap in the reasoning output.</p>",
+        unsafe_allow_html=True,
+    )
+
+    by_pri: dict[str, list[dict[str, Any]]] = {"high": [], "medium": [], "low": []}
+    for it in items:
+        key = str(_enum(it["importance"]))
+        by_pri[key if key in by_pri else "low"].append(it)
+
+    for pri, (title, kind) in _PRIORITY.items():
+        bucket = by_pri.get(pri) or []
+        if not bucket:
+            continue
+        st.markdown(f"<h3 class='sec'>{title}</h3>", unsafe_allow_html=True)
+        for idx, it in enumerate(bucket):
+            st.markdown(
+                f"<div class='actrow act-{kind}'>"
+                f"<div class='act-title'>{html.escape(view.tidy_phrase(it['action']))}</div>"
+                f"<div class='act-line'><span class='act-k'>Why it matters</span> "
+                f"{html.escape(view.tidy_phrase(it['why']))}</div>"
+                f"<div class='act-line'><span class='act-k'>Expected HTA impact</span> "
+                f"{html.escape(it['impact'])}</div></div>",
+                unsafe_allow_html=True,
+            )
+            st.button(
+                "Explore related evidence  →", key=f"act-{pri}-{idx}",
+                on_click=_related_evidence_cb, args=(_keywords_from(it["why"]),),
+            )
+
+
+# ---------------------------------------------------------------------------
+# 4. PRECEDENTS
+# ---------------------------------------------------------------------------
+
+def render_precedents(result: Any) -> None:
+    packet = result.evidence_packet
+    reasoning = result.reasoning_output
+    prec_meta = st.session_state.get("prec_meta", {})
+    _section_title("Precedents", "Comparable NICE appraisals retrieved for this asset")
+
+    if not packet.precedents:
+        st.markdown("<div class='warnline'>No precedents were retrieved.</div>", unsafe_allow_html=True)
+        return
+
+    compare_case = st.session_state.get("compare_case")
+    if compare_case:
+        _precedent_comparison_panel(result, compare_case)
+        st.divider()
+
+    closest = reasoning.precedent_comparison.closest_precedent_case_id
+    for p in packet.precedents:
+        is_closest = p.case_id == closest
+        band = view.alignment_label(p.final_retrieval_score) or "—"
+        matches = "".join(f"<span class='tagpos'>{html.escape(_humanize(m))}</span>" for m in p.matching_features)
+        diffs = "".join(f"<span class='tagneg'>{html.escape(d)}</span>" for d in p.differences)
+        badge = "<span class='badge badge-blue'>closest match</span>" if is_closest else ""
+        st.markdown(
+            f"""
+            <div class="precrow{' precrow-closest' if is_closest else ''}">
+              <div class="precrow-top">
+                <div class="precrow-name">{html.escape(p.asset_name or p.case_id)}
+                  <span class="precrow-id">{html.escape(p.case_id)}</span> {badge}</div>
+                <div class="precrow-band">{html.escape(band)}</div>
+              </div>
+              {f"<div class='tagwrap'><span class='tagwrap-k'>Key matches</span>{matches}</div>" if matches else ""}
+              {f"<div class='tagwrap'><span class='tagwrap-k'>Key differences</span>{diffs}</div>" if diffs else ""}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        _precedent_history_block(prec_meta.get(p.case_id))
+        st.button(
+            "Compare with this asset", key=f"cmp-{p.case_id}",
+            on_click=_compare_cb, args=(p.case_id,),
+        )
+
+
+def _precedent_history_block(meta: Any) -> None:
+    if meta is None or not getattr(meta, "available", False):
+        st.markdown("<div class='muted small'>Historical record not available for this precedent.</div>", unsafe_allow_html=True)
+        return
+    parts = []
+    if meta.recommendation_class:
+        parts.append(f"<div class='mh-k'>Historical NICE outcome</div><div><b>{_humanize(meta.recommendation_class)}</b></div>")
+        if meta.recommendation_quote:
+            parts.append(f"<div class='muted small'>“{html.escape(meta.recommendation_quote)}”</div>")
+    if meta.population_restricted is not None:
+        parts.append(
+            f"<div class='mh-k'>Population restricted vs scope</div><div>{'Yes' if meta.population_restricted else 'No'}</div>"
+        )
+    if meta.restriction_components:
+        chips = "".join(f"<span class='statchip'>{html.escape(restriction_label(t))}</span>" for t in meta.restriction_components)
+        parts.append(f"<div class='mh-k'>Restriction components</div><div class='chiprow'>{chips}</div>")
+    parts.append(f"<div class='mh-k'>Source</div><div class='muted small'>{html.escape(meta.source_label)}</div>")
+    st.markdown(f"<div class='meta-hist'>{''.join(parts)}</div>", unsafe_allow_html=True)
+
+
+def _precedent_comparison_panel(result: Any, case_id: str) -> None:
+    packet = result.evidence_packet
+    reasoning = result.reasoning_output
+    prec_meta = st.session_state.get("prec_meta", {})
+    meta = prec_meta.get(case_id)
+    precedent = next((p for p in packet.precedents if p.case_id == case_id), None)
+    asset = packet.asset
+
+    head_l, head_r = st.columns([4, 1], vertical_alignment="center")
+    with head_l:
+        st.markdown(f"#### Comparison — this asset vs {html.escape((precedent.asset_name if precedent else case_id) or case_id)}")
+    with head_r:
+        st.button("Close", key="cmp-close", on_click=_compare_cb, args=(None,))
+
+    # feature-similarity dimensions (pipeline-derived)
+    if precedent and precedent.feature_similarity:
+        matched = set(precedent.matching_features or ())
+        diffs_join = " ".join(precedent.differences or ()).lower()
+        rows = ""
+        for dim, val in sorted(precedent.feature_similarity.items()):
+            if not isinstance(val, (int, float)):
+                continue
+            mark = "Match" if dim in matched else ("Differs" if dim in diffs_join else "—")
+            rows += (
+                f"<tr><td>{html.escape(_humanize(dim))}</td><td>{mark}</td>"
+                f"<td>{html.escape(view.alignment_label(val) or '—')}</td></tr>"
+            )
+        st.markdown(
+            "<div class='sub-h'>Structured similarity by dimension</div>"
+            "<table class='cmptable'><thead><tr><th>Dimension</th><th>Assessment</th><th>Alignment</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>",
+            unsafe_allow_html=True,
+        )
+
+    # core parameters, asset vs historical record (both real data)
+    if meta and meta.available and meta.parameters:
+        param_by_field = {p.field: p for p in meta.parameters}
+        rows = ""
+        for field_key, label in COMPARISON_FIELDS:
+            asset_val = view.asset_field(asset, field_key)
+            prec_param = param_by_field.get(field_key)
+            prec_val = prec_param.text if prec_param else "—"
+            if asset_val == "—" and prec_val == "—":
+                continue
+            rows += (
+                f"<tr><td>{html.escape(label)}</td><td>{html.escape(asset_val)}</td>"
+                f"<td>{html.escape(prec_val)}</td></tr>"
+            )
+        st.markdown(
+            "<div class='sub-h'>Core parameters</div>"
+            "<p class='muted small'>Left: this asset (company input). Right: historical extracted precedent record.</p>"
+            "<table class='cmptable'><thead><tr><th>Parameter</th><th>This asset</th>"
+            f"<th>{html.escape(meta.technology_name or case_id)}</th></tr></thead><tbody>{rows}</tbody></table>",
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            "<div class='muted small'>No historical parameter record available for a side-by-side comparison.</div>",
+            unsafe_allow_html=True,
+        )
+
+
+# ---------------------------------------------------------------------------
+# 5. EVIDENCE
+# ---------------------------------------------------------------------------
+
+def render_evidence(result: Any) -> None:
+    packet = result.evidence_packet
+    _section_title("Evidence", "Retrieved passages, provenance and retrieval quality")
+
+    options = view.evidence_filter_options(packet)
+    for key in ("ev_case", "ev_role", "ev_type", "ev_tag"):
+        st.session_state.setdefault(key, [])
+    st.session_state.setdefault("ev_query", "")
+
+    with st.container(border=True):
+        fc1, fc2 = st.columns(2)
+        with fc1:
+            st.multiselect("Precedent case", options["case_id"], key="ev_case")
+            st.multiselect("Source role", options["source_role"], key="ev_role")
+        with fc2:
+            st.multiselect("Document type", options["document_type"], key="ev_type")
+            st.multiselect("Related driver / field", options["driver_tags"], key="ev_tag")
+        st.text_input("Search passage text", key="ev_query")
+        st.toggle("Show internal identifiers", key="show_ids")
+        st.button("Clear filters", on_click=_clear_filters_cb)
+
+    selected = {
+        "case_id": st.session_state["ev_case"],
+        "source_role": st.session_state["ev_role"],
+        "document_type": st.session_state["ev_type"],
+        "driver_tags": st.session_state["ev_tag"],
+    }
+    items = view.filter_evidence(packet, selected)
+    query = st.session_state.get("ev_query", "")
+    show_ids = st.session_state.get("show_ids", False)
+    if query.strip():
+        q = query.strip().lower()
+        items = [
+            it
+            for it in items
+            if q in (it.text or "").lower()
+            or q in str(getattr(it.source, "source_file", "") or "").lower()
+            or q in str(getattr(it.source, "section", "") or "").lower()
+        ]
+
+    st.caption(f"{len(items)} of {len(packet.retrieved_evidence)} passage(s)")
+    for item in items:
+        _evidence_expander(item, show_ids)
 
     if packet.retrieval_warnings:
         st.markdown("<div class='sub-h'>Retrieval warnings</div>", unsafe_allow_html=True)
@@ -258,257 +1027,21 @@ def _evidence_section(packet: Any) -> None:
                 unsafe_allow_html=True,
             )
 
-    st.markdown("<div class='sub-h'>Cited evidence</div>", unsafe_allow_html=True)
-    if not packet.retrieved_evidence:
-        st.markdown("<div class='warnline'>No evidence passages were retrieved.</div>", unsafe_allow_html=True)
-    for item in packet.retrieved_evidence[:6]:
-        src = item.source
-        meta = "".join(
-            _badge(x, k)
-            for x, k in (
-                (item.case_id, "blue"),
-                (item.chunk_id, "mono"),
-                (f"p.{src.page_start}" if src.page_start is not None else None, "muted"),
-                (src.source_role or src.document_type, "muted"),
-            )
-            if x
-        )
-        tags = "".join(f"<span class='drv'>{html.escape(t)}</span>" for t in item.driver_tags)
-        st.markdown(
-            f"<div class='ecard'><div class='ecard-h'>{meta}</div>"
-            f"<div class='ecard-b'>{html.escape(item.text)}</div>"
-            + (f"<div class='ecard-f'>{tags}</div>" if tags else "")
-            + "</div>",
-            unsafe_allow_html=True,
-        )
-
-    if packet.precedents:
-        rows = "".join(
-            f"<tr><td>{p.rank}</td><td class='mono'>{p.case_id}</td><td>{html.escape(p.asset_name or '—')}</td>"
-            f"<td>{_humanize(p.recommendation_class)}</td><td>{p.final_retrieval_score:.3f}</td></tr>"
-            for p in packet.precedents[:5]
-        )
-        st.markdown(
-            "<div class='sub-h'>Retrieved precedents</div>"
-            "<table class='ptable'><thead><tr><th>#</th><th>Case</th><th>Asset</th>"
-            f"<th>Historical outcome</th><th>Score</th></tr></thead><tbody>{rows}</tbody></table>",
-            unsafe_allow_html=True,
-        )
-
-
-def _key_params(asset: Any) -> None:
-    data = asset.model_dump(mode="json")
-    wanted = [
-        ("Population", "target_population"),
-        ("Mechanism", "mechanism"),
-        ("BMI threshold", "bmi_threshold"),
-        ("Mean weight loss", "mean_weight_loss"),
-        ("Comparator", "comparator"),
-        ("ICER", "icer"),
-        ("Annual price", "annual_price"),
+    q = packet.retrieval_quality
+    chips = [
+        ("Precedents", q.cases_returned),
+        ("Passages", q.passages_returned),
+        ("Hybrid search", q.hybrid_search_status),
+        ("Post-decision excluded", q.excluded_post_decision),
     ]
-    cells = ""
-    for label, key in wanted:
-        cells += (
-            f"<div class='kp'><span class='kp-k'>{label}</span>"
-            f"<span class='kp-v'>{html.escape(_fmt_asset_value(data.get(key)))}</span></div>"
-        )
-    name = html.escape(str(data.get("asset_name") or "Asset"))
     st.markdown(
-        f"<div class='sub-h'>{name} — key parameters</div><div class='kpgrid'>{cells}</div>",
+        "<div class='sub-h'>Retrieval quality</div><div class='chiprow'>"
+        + "".join(f"<span class='statchip'><b>{v}</b> {k}</span>" for k, v in chips)
+        + "</div>",
         unsafe_allow_html=True,
     )
 
-
-# ---- Stage 2: Deterministic precedent -----------------------------------
-
-def _precedent_section(pc: Any) -> None:
-    if not pc.closest_precedent_case_id:
-        st.markdown("<div class='warnline'>No precedent was close enough to compare against.</div>", unsafe_allow_html=True)
-        return
-
-    score = pc.similarity_score if isinstance(pc.similarity_score, (int, float)) else None
-    bar = ""
-    if score is not None:
-        pct = max(0.0, min(1.0, score)) * 100
-        bar = (
-            f"<div class='simwrap'><div class='simval'>{score:.2f}</div>"
-            f"<div class='simbar'><div class='simfill' style='width:{pct:.0f}%'></div></div>"
-            "<div class='simcap'>retrieval similarity</div></div>"
-        )
-    st.markdown(
-        f"""
-        <div class="panel precpanel">
-          <div class="prec-h">
-            <div><span class="prec-case mono">{pc.closest_precedent_case_id}</span>
-              <span class="prec-name">{html.escape(pc.closest_precedent_asset_name or "unnamed")}</span></div>
-            {bar}
-          </div>
-          <p class="prec-note">Selected deterministically from retrieval scores — not produced by the LLM.</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    a, b, c = st.columns(3, gap="medium")
-    _list_col(a, "Similarities", pc.similarities, "green")
-    _list_col(b, "Differences", pc.differences, "amber")
-    _list_col(c, "Historical restrictions", pc.historical_restrictions, "blue")
-
-    if pc.other_precedents_considered:
-        st.markdown(
-            "<div class='muted small'>Also considered: "
-            + ", ".join(f"<span class='mono'>{x}</span>" for x in pc.other_precedents_considered)
-            + "</div>",
-            unsafe_allow_html=True,
-        )
-
-
-# ---- Stage 3: LLM reasoning -------------------------------------------
-
-def _reasoning_section(reasoning: Any) -> None:
-    pos, neg = st.columns(2, gap="medium")
-    with pos:
-        st.markdown("<div class='sub-h ok'>Positive drivers</div>", unsafe_allow_html=True)
-        _drivers(reasoning.positive_drivers)
-    with neg:
-        st.markdown("<div class='sub-h bad'>Negative drivers</div>", unsafe_allow_html=True)
-        _drivers(reasoning.negative_drivers)
-
-    gap, res = st.columns(2, gap="medium")
-    with gap:
-        st.markdown("<div class='sub-h'>Evidence gaps</div>", unsafe_allow_html=True)
-        if reasoning.evidence_gaps:
-            for g in reasoning.evidence_gaps:
-                _ucard(
-                    _badge(_humanize(g.status), "amber") + _badge(_humanize(g.importance), "muted"),
-                    g.gap,
-                    g.likely_impact,
-                    g.sources,
-                    foot_extra=f"Action: {html.escape(g.recommended_action)}",
-                )
-        else:
-            st.markdown("<div class='muted small'>None identified.</div>", unsafe_allow_html=True)
-    with res:
-        st.markdown("<div class='sub-h'>Suggested restrictions</div>", unsafe_allow_html=True)
-        if reasoning.suggested_restrictions:
-            for r in reasoning.suggested_restrictions:
-                _ucard(
-                    _badge(_humanize(r.inference_status), "blue"),
-                    r.restriction,
-                    f"Basis: {html.escape(r.historical_basis)}",
-                    r.sources,
-                )
-        else:
-            st.markdown("<div class='muted small'>None suggested.</div>", unsafe_allow_html=True)
-
-    sm = reasoning.preliminary_recommendation.severity_modifier
-    st.markdown(
-        f"<div class='sevline'>{_badge('Severity modifier', 'muted')}{_badge(_humanize(sm.weight), 'amber')}"
-        f"<span>{html.escape(sm.rationale)}</span></div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        f"<div class='narrative'><span class='nlabel'>Reasoning narrative</span>"
-        f"<p>{html.escape(reasoning.reasoning_narrative)}</p>"
-        f"<span class='nrat'>{html.escape(reasoning.preliminary_recommendation.rationale)}</span></div>",
-        unsafe_allow_html=True,
-    )
-
-
-def _drivers(drivers: Any) -> None:
-    if not drivers:
-        st.markdown("<div class='muted small'>None identified.</div>", unsafe_allow_html=True)
-        return
-    for d in drivers:
-        _ucard(
-            _badge(_humanize(d.importance), "muted") + _badge(_humanize(d.evidence_status), "amber"),
-            d.driver,
-            d.rationale,
-            d.sources,
-        )
-
-
-# ---- Stage 4: Verification ------------------------------------------
-
-def _verification_section(v: Any) -> None:
-    status = _enum(v.overall_status)
-    label, cls, icon = _STATUS_META.get(status, (status.upper(), "muted", "?"))
-    passed = sum(1 for c in v.deterministic_checks if c.passed)
-    total = len(v.deterministic_checks)
-
-    st.markdown(
-        f"<div class='vhead'><span class='pill pill-{cls}'>{icon} {label}</span>"
-        f"<span class='vmeta'>verifier <b>{html.escape(str(v.verifier_model_used or 'n/a'))}</b>"
-        f" · reasoning <b>{html.escape(str(v.reasoning_model_used or 'n/a'))}</b>"
-        f" · deterministic checks {passed}/{total}</span></div>",
-        unsafe_allow_html=True,
-    )
-
-    if v.critical_issues:
-        st.markdown("<div class='sub-h bad'>Critical issues</div>", unsafe_allow_html=True)
-        for issue in v.critical_issues:
-            st.markdown(f"<div class='critline'>✕ {html.escape(issue)}</div>", unsafe_allow_html=True)
-
-    st.markdown("<div class='sub-h'>Deterministic checks</div>", unsafe_allow_html=True)
-    rows = ""
-    for c in v.deterministic_checks:
-        mark = "✓" if c.passed else "✕"
-        klass = "dc-ok" if c.passed else "dc-bad"
-        extra = (
-            "<div class='dc-x'>" + "; ".join(html.escape(x) for x in c.offending_items) + "</div>"
-            if c.offending_items
-            else ""
-        )
-        rows += (
-            f"<div class='dcitem {klass}'><span class='dc-m'>{mark}</span>"
-            f"<div><b>{html.escape(c.name)}</b><div class='dc-d'>{html.escape(c.detail)}</div>{extra}</div></div>"
-        )
-    st.markdown(f"<div class='dcgrid'>{rows}</div>", unsafe_allow_html=True)
-
-    st.markdown("<div class='sub-h'>Claim-level verification</div>", unsafe_allow_html=True)
-    only_issues = st.toggle(
-        "Show only claims needing attention", value=bool(v.critical_issues), key="only_issues"
-    )
-    shown = 0
-    for c in sorted(v.claim_checks, key=lambda x: _SUPPORT_ORDER.index(_enum(x.support_level))
-                    if _enum(x.support_level) in _SUPPORT_ORDER else 99):
-        level = _enum(c.support_level)
-        if only_issues and level in ("verified", "partially_supported") and not c.required_revision:
-            continue
-        shown += 1
-        lbl, kind = _SUPPORT_META.get(level, (level, "muted"))
-        head = (
-            _badge(lbl, kind)
-            + f"<span class='ctype'>{_humanize(c.claim_type)}</span>"
-            + f"<span class='corigin'>{_enum(c.origin)}</span>"
-        )
-        foot = _src_badges(c.checked_against or c.cited_sources, prefix="checked: ")
-        rev = (
-            f"<div class='revline'>Required revision — {html.escape(c.required_revision)}</div>"
-            if c.required_revision
-            else ""
-        )
-        st.markdown(
-            f"<div class='ucard claim-{kind}'><div class='uc-h'>{head}</div>"
-            f"<div class='uc-t'>{html.escape(c.claim)}</div>"
-            f"<div class='uc-b'>{html.escape(c.reason)}</div>{rev}"
-            + (f"<div class='uc-f'>{foot}</div>" if foot else "")
-            + "</div>",
-            unsafe_allow_html=True,
-        )
-    if not shown:
-        st.markdown("<div class='muted small'>All claims verified — nothing needs attention.</div>", unsafe_allow_html=True)
-
-
-# ---------------------------------------------------------------------------
-# Raw data (judges / debugging)
-# ---------------------------------------------------------------------------
-
-def _raw_data(packet: Any, reasoning: Any, verification: Any) -> None:
-    st.divider()
-    with st.expander("Raw data & JSON — for judges / debugging"):
+    with st.expander("Raw objects — JSON (judges / debugging)"):
         tabs = st.tabs(["Asset profile", "All evidence", "EvidencePacket", "ReasoningOutput", "VerificationOutput"])
         with tabs[0]:
             st.dataframe(_asset_rows(packet.asset), use_container_width=True, hide_index=True)
@@ -517,54 +1050,176 @@ def _raw_data(packet: Any, reasoning: Any, verification: Any) -> None:
         with tabs[2]:
             st.json(packet.model_dump(mode="json"))
         with tabs[3]:
-            st.json(reasoning.model_dump(mode="json"))
+            st.json(result.reasoning_output.model_dump(mode="json"))
         with tabs[4]:
-            st.json(verification.model_dump(mode="json"))
+            st.json(result.verification_output.model_dump(mode="json"))
+
+
+def _evidence_expander(item: Any, show_ids: bool) -> None:
+    src = item.source
+    page = f"p.{src.page_start}" if getattr(src, "page_start", None) is not None else ""
+    title = f"{item.case_id or '—'} · {src.source_role or src.document_type or 'source'} {page}".strip()
+    with st.expander(title):
+        st.markdown(html.escape(item.text))
+        meta = {
+            "Source file": getattr(src, "source_file", None),
+            "Section": getattr(src, "section", None),
+            "Pages": f"{getattr(src, 'page_start', '?')}–{getattr(src, 'page_end', '?')}",
+            "Document type": getattr(src, "document_type", None),
+            "Related driver / field": ", ".join(item.driver_tags) if item.driver_tags else None,
+            "Related precedent": item.case_id,
+        }
+        if show_ids:
+            meta["chunk_id"] = item.chunk_id
+            meta["document_id"] = getattr(src, "document_id", None)
+        st.table({k: [v] for k, v in meta.items() if v})
+
+
+def _evidence_snippet(item: Any) -> None:
+    src = item.source
+    page = f" · p.{src.page_start}" if getattr(src, "page_start", None) is not None else ""
+    st.markdown(
+        f"<div class='ecard'><div class='ecard-h'>{_badge(item.case_id or '—', 'blue')}"
+        f"<span class='muted small'>{html.escape(str(src.source_role or src.document_type or ''))}{page}</span></div>"
+        f"<div class='ecard-b'>{html.escape(item.text)}</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
+# ---------------------------------------------------------------------------
+# 6. METHODOLOGY
+# ---------------------------------------------------------------------------
+
+def render_methodology(result: Any) -> None:
+    packet = result.evidence_packet
+    reasoning = result.reasoning_output
+    verification = result.verification_output
+    _section_title("Methodology / About", "How this assessment was produced")
+
+    st.markdown(
+        f"<p class='modeline'>Analysis mode: <b>{html.escape(view.analysis_mode_label(reasoning))}</b></p>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="panel landing">
+          <ol>
+            <li><b>Evidence retrieval (WS2)</b> — comparable NICE precedents and pre-decision passages from a local LanceDB index.</li>
+            <li><b>Deterministic precedent (WS3, code)</b> — the closest precedent is picked in code from retrieval scores; authoritative.</li>
+            <li><b>LLM reasoning (WS3)</b> — a preliminary, independent read: drivers, gaps, restrictions, a recommendation. May diverge from the precedent.</li>
+            <li><b>Verification checks (WS4)</b> — automated evidence-integrity and consistency checks: claim-to-source resolution, numeric traceability, precedent consistency, duplication / generic-action / unsupported-restriction detection. Not independent clinical validation.</li>
+          </ol>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    kb = packet.knowledge_base
+    prov = getattr(result, "provenance", {}) or {}
+    fb = prov.get("fallback_reason")
+    kb_rows = {
+        "Analysis mode": view.analysis_mode_label(reasoning),
+        "Requested mode": prov.get("requested_mode"),
+        "Knowledge base version": getattr(kb, "version", None),
+        "Backend": getattr(kb, "backend", None),
+        "Embedding model": getattr(kb, "embedding_model", None),
+        "Reasoning provider / model": f"{prov.get('actual_reasoning_provider', '?')} · {reasoning.model_used}",
+        "Verification provider / model": f"{prov.get('actual_verification_provider', '?')} · {verification.verifier_model_used}",
+        "Model fallback used": ("yes — " + fb) if prov.get("fallback_used") else "no",
+        "Hybrid search status": packet.retrieval_quality.hybrid_search_status,
+    }
+    st.table({k: [v] for k, v in kb_rows.items() if v is not None})
+
+    da = getattr(reasoning, "domain_assessment", None)
+    if da is not None:
+        st.markdown("<div class='sub-h'>WS3 domain assessment (outcome calibration)</div>", unsafe_allow_html=True)
+        rows = {
+            "Clinical effectiveness": _humanize(da.clinical_effectiveness),
+            "Safety": _humanize(da.safety),
+            "Economic": _humanize(da.economic),
+            "Durability": _humanize(da.durability),
+            "Implementation": _humanize(da.implementation),
+        }
+        st.table({k: [v] for k, v in rows.items()})
+    for note in getattr(reasoning, "calibration_notes", []) or []:
+        st.markdown(f"<p class='softnote'>WS3 calibration — {html.escape(note)}</p>", unsafe_allow_html=True)
+
+    major = getattr(verification, "major_issues", []) or []
+    minor = getattr(verification, "minor_issues", []) or []
+    if major or minor:
+        st.markdown(
+            f"<p class='softnote'>WS4 findings by severity — "
+            f"{len(verification.critical_issues)} critical · {len(major)} major · {len(minor)} minor</p>",
+            unsafe_allow_html=True,
+        )
+
+    with st.expander("How retrieval alignment bands are derived"):
+        st.text(view.ALIGNMENT_RULE_TEXT)
+
+    st.markdown("<div class='sub-h'>Deterministic verification checks</div>", unsafe_allow_html=True)
+    for c in verification.deterministic_checks:
+        mark = "✓" if c.passed else "✕"
+        st.markdown(f"<div class='ecard'><b>{mark} {html.escape(c.name)}</b><div class='ecard-b'>{html.escape(c.detail)}</div></div>", unsafe_allow_html=True)
+
+    st.markdown(
+        f"<p class='disclaimer'>{html.escape(reasoning.preliminary_recommendation.disclaimer)}</p>",
+        unsafe_allow_html=True,
+    )
 
 
 # ---------------------------------------------------------------------------
 # Small render helpers
 # ---------------------------------------------------------------------------
 
-def _enum(value: Any) -> Any:
-    return getattr(value, "value", value)
+def _section_title(title: str, subtitle: str) -> None:
+    _page_head(title, subtitle)
 
 
-def _humanize(value: Any) -> str:
-    raw = str(_enum(value) or "").replace("_", " ").strip()
-    return raw[:1].upper() + raw[1:] if raw else "—"
+def _page_head(title: str, subtitle: str) -> None:
+    st.markdown(
+        f"<div class='pagehead'><h1>{html.escape(title)}</h1>"
+        f"<p>{html.escape(subtitle)}</p></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _rule() -> None:
+    st.markdown("<hr class='soft'>", unsafe_allow_html=True)
 
 
 def _badge(text: Any, kind: str) -> str:
     return f"<span class='badge badge-{kind}'>{html.escape(str(text))}</span>"
 
 
-def _src_badges(refs: Any, prefix: str = "") -> str:
-    out = []
-    for s in refs or []:
+def _keywords_from(text: str) -> str:
+    stop = {"the", "a", "an", "is", "are", "was", "were", "of", "for", "and", "or", "to", "in", "on", "not", "no", "this", "that", "with", "from", "as", "by", "it", "its", "be", "has", "have"}
+    words = [w.strip(".,:;()").lower() for w in str(text or "").split()]
+    keep = [w for w in words if len(w) > 3 and w not in stop]
+    return " ".join(keep[:6])
+
+
+def _source_tags(sources: Any) -> list[str]:
+    """chunk driver-field tags implied by SourceRef notes like 'asset profile field: X'."""
+    out: list[str] = []
+    for s in sources or []:
+        note = str(getattr(s, "note", "") or "")
+        if "field:" in note:
+            out.append(note.split("field:")[-1].strip())
+    return out
+
+
+def _render_sources(sources: Any) -> None:
+    refs = []
+    for s in sources or []:
         if getattr(s, "chunk_id", None):
-            out.append(f"<span class='src'>{html.escape(s.chunk_id)}</span>")
+            refs.append(f"chunk `{s.chunk_id}`")
         if getattr(s, "case_id", None):
-            out.append(f"<span class='src'>case {html.escape(s.case_id)}</span>")
+            refs.append(f"case {s.case_id}")
         if getattr(s, "note", None):
-            out.append(f"<span class='src src-note'>{html.escape(str(s.note))}</span>")
-    if not out:
-        return ""
-    return f"<span class='srcp'>{prefix}</span>" + "".join(out)
-
-
-def _ucard(head_html: str, title: Any, body: Any, sources: Any, foot_extra: str = "") -> None:
-    foot = _src_badges(sources)
-    if foot_extra:
-        foot = (foot + " · " if foot else "") + f"<span class='muted'>{foot_extra}</span>"
-    st.markdown(
-        f"<div class='ucard'><div class='uc-h'>{head_html}</div>"
-        f"<div class='uc-t'>{html.escape(str(title))}</div>"
-        f"<div class='uc-b'>{html.escape(str(body))}</div>"
-        + (f"<div class='uc-f'>{foot}</div>" if foot else "")
-        + "</div>",
-        unsafe_allow_html=True,
-    )
+            refs.append(str(s.note))
+    if refs:
+        st.caption("Source: " + " · ".join(refs))
 
 
 def _list_col(col: Any, title: str, items: Any, kind: str) -> None:
@@ -579,60 +1234,14 @@ def _list_col(col: Any, title: str, items: Any, kind: str) -> None:
     )
 
 
-def _stage_header(num: int, title: str, subtitle: str, chip: str, kind: str) -> None:
-    st.markdown(
-        f"""
-        <div class="stagehead sh-{kind}">
-          <span class="stagenum">{num}</span>
-          <span class="stagetitle">{title}</span>
-          <span class="stagechip chip-{kind}">{chip}</span>
-          <span class="stagesub">{subtitle}</span>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def _connector() -> None:
-    st.markdown("<div class='flowconn'>↓</div>", unsafe_allow_html=True)
-
-
-def _safety_divider() -> None:
-    st.markdown(
-        "<div class='safetybar'><span>🛡 independent verification layer</span></div>",
-        unsafe_allow_html=True,
-    )
-
-
 def _asset_rows(asset: Any) -> list[dict[str, str]]:
     data = asset.model_dump(mode="json")
     rows: list[dict[str, str]] = []
     for key, val in data.items():
         if key == "asset_name":
             continue
-        rows.append({"Field": key.replace("_", " "), "Value": _fmt_asset_value(val)})
+        rows.append({"Field": key.replace("_", " "), "Value": view.fmt_asset_value(val)})
     return rows
-
-
-def _fmt_asset_value(val: Any) -> str:
-    if val is None:
-        return "—"
-    if not isinstance(val, dict):
-        return str(val)
-    status = val.get("status")
-    tail = f"  ({status})" if status and status not in ("company_provided", None) else ""
-    if val.get("value") is not None:
-        out = str(val["value"])
-        if val.get("unit"):
-            out += f" {val['unit']}"
-        if val.get("timepoint"):
-            out += f" @ {val['timepoint']}"
-        return out + tail
-    if val.get("summary"):
-        return f"{val['summary']}{tail}"
-    if val.get("minimum") is not None or val.get("maximum") is not None:
-        return f"{val.get('minimum')}–{val.get('maximum')} {val.get('currency') or ''}".strip() + tail
-    return (status or "not available").replace("_", " ")
 
 
 # ---------------------------------------------------------------------------
@@ -644,173 +1253,221 @@ def _style() -> None:
         """
         <style>
         :root {
-          --blue:#2f56d9; --blue-soft:#e8ecfd;
-          --ok:#0f7a52; --ok-soft:#e6f5ee;
-          --warn:#8a5a00; --warn-soft:#fbf0d9;
-          --bad:#b3271c; --bad-soft:#fbe6e3;
-          --violet:#6a3fd0; --violet-soft:#efe9fb;
-          --ink:#1b2330; --muted:#5f6b7a; --line:#e3e7ee; --card:#ffffff;
+          --blue:#2f56d9; --blue-050:#eef1fd;
+          --ok:#0f7a52; --ok-050:#e9f4ef;
+          --warn:#8a5a00; --warn-050:#f8f1e2;
+          --bad:#b3271c; --bad-050:#f8e9e7;
+          --ink:#1e2530; --ink-2:#3a4453; --muted:#6b7480; --faint:#98a1ad;
+          --line:#e6e9ef; --line-2:#eef1f5; --card:#ffffff; --bg:#f6f7f9;
+          /* legacy aliases */
+          --blue-soft:var(--blue-050); --ok-soft:var(--ok-050);
+          --warn-soft:var(--warn-050); --bad-soft:var(--bad-050);
         }
-        .stApp { background:#f4f6f9; color:var(--ink); }
-        .shell { max-width:1160px; margin:0 auto; }
-        .block-container { padding-top:2.2rem; }
+        .stApp { background:var(--bg); color:var(--ink); }
+        .shell { max-width:900px; margin:0 auto; }
+        .block-container { padding-top:2rem; }
         h1,h2,h3,h4 { color:var(--ink); }
         .muted { color:var(--muted); }
         .small { font-size:.82rem; }
         .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 
+        /* ---- sidebar ---- */
+        section[data-testid="stSidebar"] { background:#fff; border-right:1px solid var(--line); }
+        .brand { font-size:1.5rem; font-weight:800; letter-spacing:.14em; color:var(--blue); line-height:1; }
+        .brand-sub { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.13em; color:var(--ink-2); margin-top:.25rem; }
+        .sb-hint { font-size:.85rem; color:var(--muted); margin-top:1rem; line-height:1.5; }
+        .sb-rule { height:1px; background:var(--line); margin:1rem 0; }
+        section[data-testid="stSidebar"] [role="radiogroup"] { gap:.15rem; }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label {
+          padding:.4rem .6rem; border-radius:8px; margin:0; cursor:pointer; }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label:hover { background:#f4f6fa; }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label > div:first-child { display:none; }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label p {
+          font-size:.95rem; font-weight:600; color:var(--ink-2); }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) { background:var(--blue-050); }
+        section[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) p {
+          color:var(--blue); font-weight:700; }
+
+        /* ---- buttons ---- */
+        .stButton > button {
+          border-radius:8px; padding:.4rem .95rem; font-size:.88rem; font-weight:600;
+          border:1px solid var(--line); background:#fff; color:var(--ink); box-shadow:none; }
+        .stButton > button:hover { border-color:var(--blue); color:var(--blue); background:#fff; }
+        .stButton > button[kind="primary"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+        .stButton > button[kind="primary"]:hover { background:#274ac2; border-color:#274ac2; color:#fff; }
+        .stButton > button:disabled { opacity:.45; }
+        section[data-testid="stSidebar"] .stButton > button { color:var(--muted); font-weight:600; }
+
+        /* ---- run panel chrome ---- */
         .hero { padding:.2rem 0 1rem; }
-        .eyebrow { margin:0; color:var(--blue); font-weight:800; letter-spacing:.09em; font-size:.72rem; text-transform:uppercase; }
-        .hero h1 { font-size:2.3rem; margin:.15rem 0 .2rem; letter-spacing:-.01em; }
+        .eyebrow { margin:0; color:var(--blue); font-weight:700; letter-spacing:.08em; font-size:.72rem; text-transform:uppercase; }
+        .hero h1 { font-size:2rem; margin:.15rem 0 .2rem; letter-spacing:-.01em; }
         .hero .sub { margin:0; color:var(--muted); font-size:1rem; }
-
-        .pipeline { display:flex; align-items:center; gap:0; overflow-x:auto; padding:.9rem 0 .2rem; margin:.4rem 0 1.1rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-        .pnode { display:flex; align-items:center; gap:.45rem; white-space:nowrap; padding:0 .2rem; }
-        .pn-dot { width:1.55rem; height:1.55rem; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:800; background:#e4e7ee; color:var(--muted); }
-        .pn-name { font-size:.82rem; font-weight:600; color:var(--muted); }
-        .pnode.done .pn-dot { background:var(--blue); color:#fff; }
-        .pnode.done .pn-name { color:var(--ink); }
-        .pconn { flex:1 0 26px; height:2px; background:#d6dbe4; margin:0 .55rem; }
-        .pconn.done { background:var(--blue); }
-
         .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; }
         .landing ol { margin:.3rem 0 .5rem 1.1rem; padding:0; }
-        .landing li { margin:.28rem 0; }
+        .landing li { margin:.3rem 0; }
 
-        /* verdict hero */
-        .verdict { display:flex; align-items:center; gap:1rem; border-radius:14px; padding:1rem 1.2rem; margin:.2rem 0 .7rem; border:1px solid var(--line); flex-wrap:wrap; }
-        .verdict-ok { background:var(--ok-soft); border-color:#bfe3d2; }
-        .verdict-warn { background:var(--warn-soft); border-color:#ecd6a6; }
-        .verdict-bad { background:var(--bad-soft); border-color:#efc4bf; }
-        .verdict-flag { display:flex; align-items:center; gap:.55rem; }
-        .vf-icon { font-size:1.15rem; }
-        .vf-label { font-size:1.45rem; font-weight:900; letter-spacing:.03em; }
-        .verdict-ok .verdict-flag { color:var(--ok); }
-        .verdict-warn .verdict-flag { color:var(--warn); }
-        .verdict-bad .verdict-flag { color:var(--bad); }
-        .verdict-summary { color:var(--ink); font-size:.92rem; flex:1; min-width:240px; }
+        /* ---- page head ---- */
+        .pagehead { margin:.2rem 0 1.2rem; padding-bottom:.6rem; border-bottom:1px solid var(--line); }
+        .pagehead h1 { font-size:1.6rem; margin:0; font-weight:700; letter-spacing:-.01em; }
+        .pagehead p { margin:.2rem 0 0; color:var(--muted); font-size:.9rem; }
+        hr.soft { border:0; border-top:1px solid var(--line-2); margin:1.6rem 0; }
+        h3.sec { font-size:1.02rem; font-weight:700; color:var(--ink); margin:0 0 .6rem; }
 
-        .vgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.8rem; margin:.2rem 0 .3rem; }
-        .vcard { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.8rem .95rem; display:flex; flex-direction:column; gap:.3rem; }
-        .vcard.accent-bad { border-color:#efc4bf; background:var(--bad-soft); }
-        .vcard.accent-ok { border-color:var(--line); }
-        .vk { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:800; }
-        .vv { font-size:1.3rem; font-weight:800; line-height:1.15; }
-        .vv-mini { display:flex; flex-wrap:wrap; gap:.3rem; }
-        .vs { font-size:.8rem; color:var(--muted); }
-        .disclaimer { font-size:.76rem; color:var(--muted); font-style:italic; margin:.1rem 0 .2rem; }
+        /* ---- overview: project context ---- */
+        .projctx { margin:.1rem 0; }
+        .projctx-name { font-size:1.15rem; font-weight:800; color:var(--ink); }
+        .projctx-sub { color:var(--muted); font-size:.9rem; margin-top:.1rem; }
+        .projctx-domain { display:flex; align-items:baseline; gap:.5rem; flex-wrap:wrap; margin-top:.55rem; }
+        .projctx-domain .k { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+        .projctx-domain .v { font-size:.92rem; font-weight:600; color:var(--ink); }
+        .projctx-domain .hint { font-size:.75rem; color:var(--faint); font-style:italic; }
+        .softnote { font-size:.82rem; color:var(--muted); margin:.5rem 0 0; }
 
-        /* stage headers */
-        .stagehead { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin:1.7rem 0 .8rem; padding:.5rem 0 .55rem; border-bottom:2px solid var(--line); }
-        .stagenum { width:1.7rem; height:1.7rem; border-radius:7px; background:var(--blue); color:#fff; font-weight:800; display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; }
-        .sh-amber .stagenum { background:var(--warn); }
-        .sh-violet .stagenum { background:var(--violet); }
-        .stagetitle { font-size:1.22rem; font-weight:800; }
-        .stagesub { font-size:.83rem; color:var(--muted); flex-basis:100%; }
-        .stagechip { font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:.12rem .5rem; border-radius:999px; }
-        .chip-blue { background:var(--blue-soft); color:var(--blue); }
-        .chip-amber { background:var(--warn-soft); color:var(--warn); }
-        .chip-violet { background:var(--violet-soft); color:var(--violet); }
+        /* ---- overview: main outcome (the one hero card) ---- */
+        .outcome { background:var(--card); border:1px solid var(--line); border-radius:14px;
+          padding:1.3rem 1.4rem; border-left:4px solid var(--faint); }
+        .outcome-ok { border-left-color:var(--ok); }
+        .outcome-warn { border-left-color:var(--warn); }
+        .outcome-bad { border-left-color:var(--bad); }
+        .outcome-label { font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+        .outcome-headline { font-size:1.7rem; font-weight:800; line-height:1.2; margin:.35rem 0 .2rem;
+          display:flex; align-items:center; gap:.5rem; }
+        .outcome-ok .outcome-headline { color:var(--ok); }
+        .outcome-warn .outcome-headline { color:var(--warn); }
+        .outcome-bad .outcome-headline { color:var(--bad); }
+        .outcome-icon { font-size:1.35rem; }
+        .outcome-blurb { margin:.2rem 0 .9rem; font-size:1rem; line-height:1.55; color:var(--ink-2); max-width:56ch; }
+        .outcome-foot { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; font-size:.86rem;
+          color:var(--muted); border-top:1px solid var(--line-2); padding-top:.7rem; }
+        .of-k { text-transform:uppercase; letter-spacing:.03em; font-size:.7rem; font-weight:700; }
+        .of-v { color:var(--ink); font-weight:700; }
+        .of-v.of-dim { color:var(--muted); font-weight:600; }
+        .of-dot { width:3px; height:3px; border-radius:50%; background:var(--faint); }
 
-        .flowconn { text-align:center; color:#b7c0cd; font-size:1.15rem; line-height:1; margin:.5rem 0 -.2rem; }
-        .safetybar { margin:2rem 0 0; text-align:center; }
-        .safetybar span { display:inline-block; background:var(--violet-soft); color:var(--violet); font-weight:800; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; padding:.28rem .8rem; border-radius:999px; border:1px solid #ddd2f5; }
+        /* ---- overview: why ---- */
+        .whygrid { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin:.1rem 0 .3rem; }
+        @media (max-width:640px) { .whygrid { grid-template-columns:1fr; gap:.9rem; } }
+        .why-h { font-size:.82rem; font-weight:700; color:var(--ok); margin-bottom:.3rem; }
+        .why-h-warn { color:var(--warn); }
+        .whycol ul { margin:0; padding-left:1.1rem; }
+        .whycol li { font-size:.92rem; line-height:1.5; margin:.25rem 0; color:var(--ink-2); }
+        .precline { font-size:.88rem; color:var(--muted); margin:.9rem 0 0; }
+        .precline b { color:var(--ink); }
 
-        .sub-h { font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:1rem 0 .5rem; }
+        /* ---- overview: strengths & concerns (compact rows, no cards) ---- */
+        .sc-h { font-size:.82rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin:0 0 .5rem; }
+        .sc-wrap { display:flex; flex-direction:column; }
+        .sc-row { padding:.55rem 0 .55rem .8rem; border-left:2px solid var(--line); border-bottom:1px solid var(--line-2); }
+        .sc-row:last-child { border-bottom:0; }
+        .sc-pos { border-left-color:var(--ok); }
+        .sc-neg { border-left-color:var(--bad); }
+        .sc-title { font-size:.92rem; font-weight:600; color:var(--ink); line-height:1.4; }
+        .sc-impact { font-size:.74rem; color:var(--muted); margin-top:.15rem; }
+
+        /* ---- overview: biggest gap (distinct card) ---- */
+        .gapcard { background:var(--warn-050); border:1px solid #ecdcbb; border-radius:12px; padding:1rem 1.15rem; }
+        .gapcard-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--warn); }
+        .gapcard-title { font-size:1.05rem; font-weight:700; color:var(--ink); margin:.3rem 0 .25rem; }
+        .gapcard-body { font-size:.9rem; line-height:1.55; color:var(--ink-2); margin:0; }
+
+        /* ---- overview: next action + footer ---- */
+        .nextaction { font-size:1.02rem; font-weight:600; color:var(--ink); line-height:1.5;
+          border-left:3px solid var(--blue); padding:.15rem 0 .15rem .8rem; margin:.1rem 0 .3rem; }
+        .footmeta { font-size:.78rem; color:var(--muted); margin:.2rem 0 .1rem; }
+        .footmeta b { color:var(--ink-2); }
+        .footmeta-sep { margin:0 .5rem; color:var(--faint); }
+        .footnote { font-size:.78rem; color:var(--faint); font-style:italic; margin:.1rem 0 0; }
+        .modeline { font-size:.85rem; color:var(--muted); margin:0 0 .8rem; }
+        .modeline b { color:var(--ink); }
+
+        /* ---- actions page ---- */
+        .actrow { padding:.1rem 0 .7rem .85rem; border-left:2px solid var(--line); margin:.5rem 0 .2rem; }
+        .act-bad { border-left-color:var(--bad); }
+        .act-amber { border-left-color:var(--warn); }
+        .act-muted { border-left-color:var(--faint); }
+        .act-title { font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:.3rem; }
+        .act-line { font-size:.88rem; line-height:1.5; color:var(--ink-2); margin:.15rem 0; }
+        .act-k { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:.4rem; }
+
+        /* ---- precedents page ---- */
+        .precrow { padding:.85rem 0; border-bottom:1px solid var(--line-2); }
+        .precrow-closest { border-left:2px solid var(--blue); padding-left:.8rem; }
+        .precrow-top { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+        .precrow-name { font-size:1.02rem; font-weight:700; color:var(--ink); }
+        .precrow-id { font-size:.75rem; color:var(--faint); font-family:ui-monospace,Menlo,monospace; margin-left:.35rem; }
+        .precrow-band { font-size:.78rem; font-weight:700; color:var(--blue); background:var(--blue-050);
+          padding:.15rem .55rem; border-radius:999px; white-space:nowrap; }
+        .tagwrap { margin-top:.45rem; display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; }
+        .tagwrap-k { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); margin-right:.2rem; }
+        .tagpos, .tagneg { font-size:.75rem; padding:.1rem .5rem; border-radius:5px; font-weight:600; }
+        .tagpos { background:var(--ok-050); color:var(--ok); }
+        .tagneg { background:var(--warn-050); color:var(--warn); }
+        .precpanel { padding:.2rem 0 .4rem; }
+        .prec-h { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+        .prec-name { font-size:1.05rem; font-weight:700; }
+        .prec-note { margin:.4rem 0 0; font-size:.78rem; color:var(--muted); }
+
+        /* ---- shared sub-sections (Assessment / Actions / Evidence) ---- */
+        .sub-h { font-weight:700; font-size:.92rem; color:var(--ink-2); margin:1.3rem 0 .55rem; letter-spacing:normal; text-transform:none; }
         .sub-h.ok { color:var(--ok); } .sub-h.bad { color:var(--bad); }
 
-        /* key params */
+        .readiness-row { display:flex; align-items:center; gap:.9rem; padding:.45rem 0; border-bottom:1px solid var(--line-2); }
+        .readiness-row .rn { flex:0 0 190px; font-weight:600; font-size:.88rem; }
+        .rlvl { font-weight:700; font-size:.78rem; padding:.12rem .55rem; border-radius:5px; }
+
         .kpgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.5rem; }
-        .kp { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.5rem .7rem; display:flex; flex-direction:column; gap:.15rem; }
-        .kp-k { font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:800; }
+        .kp { background:var(--card); border:1px solid var(--line-2); border-radius:10px; padding:.5rem .7rem; display:flex; flex-direction:column; gap:.15rem; }
+        .kp-k { font-size:.66rem; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); font-weight:700; }
         .kp-v { font-size:.9rem; font-weight:600; }
 
-        .chiprow { display:flex; flex-wrap:wrap; gap:.5rem; margin:.9rem 0 .2rem; }
-        .statchip { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.28rem .75rem; font-size:.8rem; color:var(--muted); }
+        .chiprow { display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 .2rem; }
+        .statchip { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:.2rem .65rem; font-size:.78rem; color:var(--muted); }
         .statchip b { color:var(--ink); margin-right:.25rem; }
 
-        .warnline { background:var(--warn-soft); border-left:3px solid var(--warn); border-radius:6px; padding:.4rem .65rem; margin:.3rem 0; font-size:.85rem; }
-        .critline { background:var(--bad-soft); border-left:3px solid var(--bad); border-radius:6px; padding:.45rem .7rem; margin:.3rem 0; font-size:.86rem; font-weight:600; }
+        .warnline { background:var(--warn-050); border-left:3px solid var(--warn); border-radius:6px; padding:.4rem .65rem; margin:.3rem 0; font-size:.85rem; }
 
-        /* evidence cards */
-        .ecard { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.4rem 0; }
-        .ecard-h { display:flex; flex-wrap:wrap; gap:.3rem; margin-bottom:.35rem; }
+        .ecard { background:var(--card); border:1px solid var(--line-2); border-radius:10px; padding:.6rem .8rem; margin:.4rem 0; }
+        .ecard-h { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom:.35rem; }
         .ecard-b { font-size:.9rem; line-height:1.5; }
-        .ecard-f { margin-top:.4rem; display:flex; gap:.3rem; flex-wrap:wrap; }
-        .drv { background:#eef1f6; color:#465268; border-radius:4px; padding:.02rem .4rem; font-size:.7rem; font-weight:600; }
+        .drv { background:#eef1f6; color:#465268; border-radius:4px; padding:.05rem .45rem; font-size:.72rem; font-weight:600; margin-right:.25rem; }
+        .drv-warn { background:var(--warn-050); color:var(--warn); }
 
-        .ptable { width:100%; border-collapse:collapse; font-size:.84rem; margin-top:.3rem; }
-        .ptable th { text-align:left; color:var(--muted); font-size:.7rem; text-transform:uppercase; letter-spacing:.04em; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
-        .ptable td { padding:.4rem .5rem; border-bottom:1px solid #eef1f5; }
+        .ucard { background:var(--card); border:1px solid var(--line-2); border-left:2px solid var(--line); border-radius:8px; padding:.6rem .85rem; margin:.4rem 0; }
+        .uc-h { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; margin-bottom:.3rem; }
+        .uc-t { font-weight:600; font-size:.94rem; }
+        .uc-b { font-size:.86rem; color:var(--ink-2); line-height:1.5; margin-top:.2rem; }
+        .claim-bad { border-left-color:var(--bad); }
+        .claim-amber { border-left-color:var(--warn); }
+        .claim-muted { border-left-color:var(--faint); }
 
-        /* precedent panel */
-        .precpanel { border-left:4px solid var(--blue); }
-        .prec-h { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
-        .prec-case { font-size:1.05rem; font-weight:800; color:var(--blue); }
-        .prec-name { font-size:1.05rem; font-weight:700; margin-left:.4rem; }
-        .prec-note { margin:.5rem 0 0; font-size:.78rem; color:var(--muted); }
-        .simwrap { text-align:right; min-width:150px; }
-        .simval { font-size:1.5rem; font-weight:900; line-height:1; }
-        .simbar { height:6px; background:#e4e7ee; border-radius:4px; margin:.3rem 0 .15rem; overflow:hidden; }
-        .simfill { height:100%; background:var(--blue); }
-        .simcap { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+        .meta-hist { background:#f7f9fc; border:1px solid var(--line); border-radius:10px; padding:.7rem .9rem; margin:.4rem 0 .8rem; }
+        .meta-hist .mh-k { font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-top:.4rem; }
 
-        .listcol { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.55rem .8rem; height:100%; }
-        .lc-h { display:inline-block; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:.1rem .45rem; border-radius:5px; margin-bottom:.35rem; }
+        .listcol { background:var(--card); border:1px solid var(--line-2); border-radius:10px; padding:.55rem .8rem; height:100%; }
+        .lc-h { display:inline-block; font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.1rem .45rem; border-radius:5px; margin-bottom:.35rem; }
         .listcol ul { margin:0; padding-left:1.05rem; }
         .listcol li { font-size:.85rem; margin:.2rem 0; }
 
-        /* generic unit card (drivers, gaps, restrictions, claims) */
-        .ucard { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.4rem 0; border-left:3px solid var(--line); }
-        .uc-h { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; margin-bottom:.3rem; }
-        .uc-t { font-weight:700; font-size:.92rem; }
-        .uc-b { font-size:.86rem; color:#33404f; line-height:1.5; margin-top:.15rem; }
-        .uc-f { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
-        .claim-green { border-left-color:var(--ok); }
-        .claim-amber { border-left-color:var(--warn); }
-        .claim-red { border-left-color:var(--bad); }
-        .claim-muted { border-left-color:#9aa4b2; }
-        .revline { margin-top:.4rem; background:var(--warn-soft); border-left:3px solid var(--warn); border-radius:5px; padding:.35rem .6rem; font-size:.82rem; }
-        .ctype { font-weight:700; font-size:.8rem; color:#3a4655; }
-        .corigin { font-size:.72rem; color:#94a0af; }
-
         .sevline { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; font-size:.85rem; margin:.8rem 0 .2rem; }
-        .narrative { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:10px; padding:.7rem .95rem; margin:.7rem 0 .2rem; }
-        .narrative .nlabel { font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+        .narrative { background:var(--card); border:1px solid var(--line-2); border-left:3px solid var(--faint); border-radius:10px; padding:.7rem .95rem; margin:.7rem 0 .2rem; }
+        .narrative .nlabel { font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
         .narrative p { margin:.3rem 0 .35rem; font-size:.92rem; line-height:1.55; }
         .narrative .nrat { font-size:.8rem; color:var(--muted); }
 
-        .vhead { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin:.2rem 0 .3rem; }
-        .vmeta { font-size:.76rem; color:var(--muted); }
-        .pill { display:inline-block; border-radius:999px; padding:.18rem .7rem; font-size:.82rem; font-weight:800; letter-spacing:.02em; }
-        .pill-ok { background:var(--ok-soft); color:var(--ok); }
-        .pill-warn { background:var(--warn-soft); color:var(--warn); }
-        .pill-bad { background:var(--bad-soft); color:var(--bad); }
-        .pill-muted { background:#eceef2; color:var(--muted); }
+        .cmptable { width:100%; border-collapse:collapse; font-size:.84rem; margin:.2rem 0 .6rem; }
+        .cmptable th, .cmptable td { text-align:left; padding:.4rem .55rem; border-bottom:1px solid var(--line-2); vertical-align:top; }
+        .cmptable th { color:var(--muted); font-size:.68rem; text-transform:uppercase; letter-spacing:.03em; }
 
-        .dcgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:.5rem; }
-        .dcitem { display:flex; gap:.55rem; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:.5rem .7rem; font-size:.83rem; }
-        .dc-m { font-weight:900; }
-        .dc-ok .dc-m { color:var(--ok); }
-        .dc-bad { border-color:#efc4bf; background:var(--bad-soft); }
-        .dc-bad .dc-m { color:var(--bad); }
-        .dc-d { color:var(--muted); font-size:.78rem; margin-top:.1rem; }
-        .dc-x { color:var(--bad); font-size:.76rem; margin-top:.2rem; }
-
-        /* badges + source chips */
         .badge { display:inline-block; border-radius:5px; padding:.05rem .42rem; font-size:.7rem; font-weight:700; }
-        .badge-blue { background:var(--blue-soft); color:var(--blue); }
-        .badge-green { background:var(--ok-soft); color:var(--ok); }
-        .badge-amber { background:var(--warn-soft); color:var(--warn); }
-        .badge-red { background:var(--bad-soft); color:var(--bad); }
+        .badge-blue { background:var(--blue-050); color:var(--blue); }
+        .badge-green { background:var(--ok-050); color:var(--ok); }
+        .badge-amber { background:var(--warn-050); color:var(--warn); }
+        .badge-red { background:var(--bad-050); color:var(--bad); }
         .badge-muted { background:#eceef2; color:#4c5563; }
-        .badge-mono { background:#eef1f6; color:#3f4a5c; font-family:ui-monospace,Menlo,monospace; }
-        .mini { display:inline-block; border-radius:5px; padding:.08rem .45rem; font-size:.72rem; font-weight:700; }
-        .src { background:#f1f3f7; border:1px solid #e2e6ec; color:#45506a; border-radius:4px; padding:.02rem .38rem; font-size:.7rem; font-family:ui-monospace,Menlo,monospace; }
-        .src-note { font-family:inherit; }
-        .srcp { font-size:.72rem; color:var(--muted); margin-right:.15rem; }
 
-        [data-testid="stExpander"] { border:1px solid var(--line); border-radius:10px; }
+        [data-testid="stExpander"] { border:1px solid var(--line-2); border-radius:10px; }
+        [data-testid="stExpander"] summary { font-size:.86rem; }
         </style>
         """,
         unsafe_allow_html=True,

@@ -10,6 +10,9 @@ output shaped like a real LLM run for downstream (Workstream 4) testing.
 
 from __future__ import annotations
 
+from hta_predictor.retrieval.warning_kinds import is_diagnostic_warning
+
+from .issue_strategies import strategy_for
 from .llm_agent import LLMReasoningPayload
 from .schema import (
     ConfidenceLevel,
@@ -28,16 +31,82 @@ from .schema import (
 )
 from .schema import EvidencePacket, PrecedentComparison
 
-_WARNING_TO_GAP_STATUS = {
-    "high": GapStatus.MISSING,
-    "medium": GapStatus.WEAK,
-    "low": GapStatus.WEAK,
+_HIST_TO_CATEGORY = {
+    "recommended": RecommendationCategory.RECOMMENDED,
+    "recommended_with_restrictions": RecommendationCategory.RECOMMENDED_WITH_RESTRICTIONS,
+    "recommended_only_in_research_or_with_special_arrangements": (
+        RecommendationCategory.RECOMMENDED_ONLY_IN_RESEARCH_OR_SPECIAL_ARRANGEMENTS
+    ),
+    "managed_access": RecommendationCategory.MANAGED_ACCESS,
+    "not_recommended": RecommendationCategory.NOT_RECOMMENDED,
 }
-_WARNING_TO_IMPORTANCE = {
-    "high": Importance.HIGH,
-    "medium": Importance.MEDIUM,
-    "low": Importance.LOW,
-}
+
+
+def _field_missing(asset, name: str) -> bool:
+    value = getattr(asset, name, None)
+    if isinstance(value, dict):
+        return value.get("value") is None or value.get("status") in {"not_available", "missing", None}
+    return getattr(value, "value", value) is None
+
+
+def _derive_recommendation(pc, positive_drivers, negative_drivers, evidence_gaps, asset):
+    """Deterministic offline preliminary recommendation.
+
+    Anchored on the closest precedent's *actual* historical NICE outcome (now
+    preserved end-to-end, FIX 1.3), then adjusted by the real evidence picture
+    for this asset. Every branch is driven by a concrete input — no arbitrary
+    heuristic, and the result genuinely varies with the inputs (FIX 1.4).
+    """
+    high_gaps = [g for g in evidence_gaps if g.importance == Importance.HIGH]
+    n_high, n_gaps, n_pos = len(high_gaps), len(evidence_gaps), len(positive_drivers)
+    hist = (pc.historical_recommendation_class or "").strip().lower()
+    base = _HIST_TO_CATEGORY.get(hist)
+    icer_missing = _field_missing(asset, "icer")
+
+    if pc.closest_precedent_case_id is None or base is None:
+        category = RecommendationCategory.UNCERTAIN_INSUFFICIENT_EVIDENCE
+        anchor = "No comparable precedent with a recorded outcome was retrieved"
+    else:
+        category = base
+        anchor = f"Closest precedent {pc.closest_precedent_case_id} was '{hist}'"
+
+    adjust = ""
+    if category != RecommendationCategory.NOT_RECOMMENDED:
+        if n_high >= 3:
+            category = RecommendationCategory.UNCERTAIN_INSUFFICIENT_EVIDENCE
+            adjust = (
+                f"; downgraded because {n_high} high-importance evidence gaps make the "
+                "precedent unsafe to lean on"
+            )
+        elif category == RecommendationCategory.RECOMMENDED and n_high >= 1:
+            category = RecommendationCategory.RECOMMENDED_WITH_RESTRICTIONS
+            adjust = f"; tightened to restrictions given {n_high} high-importance gap(s)"
+        elif (
+            category == RecommendationCategory.RECOMMENDED_WITH_RESTRICTIONS
+            and icer_missing
+            and n_high >= 2
+        ):
+            category = RecommendationCategory.MANAGED_ACCESS
+            adjust = (
+                "; routed to managed access because cost-effectiveness is unquantified "
+                "and multiple high-importance gaps remain"
+            )
+
+    if n_high == 0 and n_pos >= 2:
+        confidence = ConfidenceLevel.MODERATE_TO_HIGH
+    elif n_high <= 1:
+        confidence = ConfidenceLevel.MODERATE
+    elif n_high == 2:
+        confidence = ConfidenceLevel.LOW_TO_MODERATE
+    else:
+        confidence = ConfidenceLevel.LOW
+
+    rationale = (
+        f"{anchor}. {n_pos} positive driver(s) against {n_gaps} evidence gap(s) "
+        f"({n_high} high-importance){adjust}. Deterministic offline interpretation, "
+        "not a statistically validated probability."
+    )
+    return category, confidence, rationale
 
 
 def mock_reasoning_payload(
@@ -77,39 +146,41 @@ def mock_reasoning_payload(
             )
         )
 
-    # --- negative drivers: derived from retrieval warnings ---
+    # --- negative drivers / evidence gaps: issue-aware, from retrieval warnings ---
+    # Each warning is mapped through an issue-specific strategy (FIX 2.1). A
+    # warning becomes a driver, a gap, or both ONLY where the semantics justify
+    # it (FIX 2.2) — never mechanically both — and each gap carries its own
+    # distinct recommended action (FIX 2.4).
+    # Defensive: pipeline diagnostics are already routed away from
+    # retrieval_warnings, but a malformed/legacy packet must still never turn a
+    # diagnostic into an HTA finding (FIX 1.1).
     for w in packet.retrieval_warnings:
-        negative_drivers.append(
-            Driver(
-                driver=w.message,
-                importance=_WARNING_TO_IMPORTANCE.get(w.severity, Importance.MEDIUM),
-                evidence_status=EvidenceStatus.MISSING,
-                rationale=f"Retrieval layer flagged this gap ({w.code}) as a warning of severity '{w.severity}'.",
-                sources=[SourceRef(note=f"retrieval_warning: {w.code}")],
+        code = getattr(w, "code", None) or getattr(w, "category", None)
+        if is_diagnostic_warning(code, w.message):
+            continue
+        strat = strategy_for(code, w.message)
+        note = SourceRef(note=f"retrieval_warning: {code}") if code else SourceRef(note=f"retrieval_warning: {w.message}")
+        if strat.as_driver:
+            negative_drivers.append(
+                Driver(
+                    driver=strat.label,
+                    importance=strat.importance,
+                    evidence_status=EvidenceStatus.MISSING,
+                    rationale=strat.likely_impact,
+                    sources=[note],
+                )
             )
-        )
-        evidence_gaps.append(
-            EvidenceGap(
-                gap=w.message,
-                status=_WARNING_TO_GAP_STATUS.get(w.severity, GapStatus.WEAK),
-                importance=_WARNING_TO_IMPORTANCE.get(w.severity, Importance.MEDIUM),
-                likely_impact="May increase uncertainty in the committee's cost-effectiveness judgement, as seen in comparable precedents.",
-                recommended_action="Commission or supply the missing evidence before submission.",
-                sources=[SourceRef(note=f"retrieval_warning: {w.code}")],
+        if strat.as_gap:
+            evidence_gaps.append(
+                EvidenceGap(
+                    gap=strat.label,
+                    status=strat.gap_status,
+                    importance=strat.importance,
+                    likely_impact=strat.likely_impact,
+                    recommended_action=strat.recommended_action,
+                    sources=[note],
+                )
             )
-        )
-
-    icer = asset.icer
-    if isinstance(icer, dict) and icer.get("status") == "not_available":
-        negative_drivers.append(
-            Driver(
-                driver="No independently validated ICER available",
-                importance=Importance.HIGH,
-                evidence_status=EvidenceStatus.NOT_AVAILABLE,
-                rationale="Without a validated ICER, cost-effectiveness cannot yet be assessed against the NICE threshold.",
-                sources=[SourceRef(note="asset profile field: icer")],
-            )
-        )
 
     # --- suggested restrictions: from closest precedent's historical_restrictions ---
     for r in precedent_comparison.historical_restrictions:
@@ -122,12 +193,9 @@ def mock_reasoning_payload(
             )
         )
 
-    category = (
-        RecommendationCategory.RECOMMENDED_WITH_RESTRICTIONS
-        if suggested_restrictions
-        else RecommendationCategory.UNCERTAIN_INSUFFICIENT_EVIDENCE
+    category, confidence, rec_rationale = _derive_recommendation(
+        precedent_comparison, positive_drivers, negative_drivers, evidence_gaps, asset
     )
-    confidence = ConfidenceLevel.LOW_TO_MODERATE if evidence_gaps else ConfidenceLevel.MODERATE
 
     # --- severity modifier (PMG36 Ch.6) ---
     # The mock has no condition-severity / QALY-shortfall data to reason from,
@@ -144,12 +212,7 @@ def mock_reasoning_payload(
 
     recommendation = PreliminaryRecommendation(
         category=category,
-        rationale=(
-            f"Closest precedent {precedent_comparison.closest_precedent_case_id} was "
-            f"'{category.value}'. Positive drivers ({len(positive_drivers)}) are offset by "
-            f"open evidence gaps ({len(evidence_gaps)}), so restrictions mirroring precedent "
-            "are suggested pending verification."
-        ),
+        rationale=rec_rationale,
         confidence=confidence,
         severity_modifier=severity_modifier,
     )

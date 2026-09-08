@@ -8,6 +8,7 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 from hta_predictor.retrieval.models import AppraisalCase, EvidencePassage
+from hta_predictor.retrieval.restrictions import restriction_labels as _restriction_labels
 
 PRE_DECISION_STAGES = frozenset({"pre_referral", "scoping", "submission", "clarification", "eag_assessment", "technical_engagement"})
 CORE_FIELDS = ("development_phase", "mechanism", "target_population", "bmi_threshold", "comorbidities", "comparator", "mean_weight_loss", "trial_follow_up", "safety_profile", "treatment_duration", "weight_regain_assumption", "annual_price", "icer", "specialist_service_requirement", "stopping_rule")
@@ -24,6 +25,40 @@ def _number(item: Mapping[str, Any] | None) -> float | None:
         return None
     value = item.get("value_numeric")
     return float(value) if isinstance(value, (int, float)) else None
+
+
+def _gt_value(node: Any) -> Any:
+    """Historical ground-truth entries are ``{"value": ..., "provenance": {...}}``
+    or occasionally a bare scalar."""
+    if isinstance(node, Mapping):
+        return node.get("value")
+    return node
+
+
+def _historical_outcome(record: Mapping[str, Any]) -> dict[str, Any]:
+    """Pull the published historical NICE outcome for a precedent out of the
+    extraction record's ``ground_truth`` block.
+
+    This is *precedent outcome metadata*, not evidence about the input asset —
+    it is exactly what a precedent comparison needs and must survive
+    materialisation/indexing (NOVA hardening FIX 1.3). It never re-enters the
+    evidence-passage stream (which stays pre-decision only).
+    """
+    gt = record.get("ground_truth") or {}
+    if not isinstance(gt, Mapping):
+        return {}
+    rec_class = _gt_value(gt.get("recommendation_class"))
+    rationale = _gt_value(gt.get("recommendation_rationale"))
+    components = gt.get("restriction_components")
+    if not isinstance(components, (list, tuple)):
+        components = ()
+    components = tuple(str(t).strip() for t in components if str(t).strip())
+    return {
+        "recommendation_class": str(rec_class).strip() or None if rec_class else None,
+        "recommendation_rationale": str(rationale).strip() or None if rationale else None,
+        "restriction_components": components,
+        "restriction_labels": _restriction_labels(components),
+    }
 
 
 def _reference(case_id: str, item: Mapping[str, Any], chunk_id: str) -> dict[str, Any]:
@@ -45,7 +80,13 @@ def materialize_rows(records: Iterable[Mapping[str, Any]], classifications: Iter
         fields = record.get("core_parameters", {})
         refs: list[dict[str, Any]] = []
         field = lambda name: fields.get(name, {})
-        case = AppraisalCase(case_id=case_id, asset_name=appraisal.get("technology_name", ""), therapy_area="obesity_weight_management", mechanism=field("mechanism").get("value"), population_text=field("target_population").get("value"), bmi_threshold=_number(field("bmi_threshold")), comorbidities=tuple(x.strip() for x in re.split(r",| or ", str(field("comorbidities").get("value") or "")) if x.strip()), comparator=(str(field("comparator").get("value")),) if field("comparator").get("value") else (), mean_weight_loss_percent=_number(field("mean_weight_loss")), trial_follow_up_weeks=_number(field("trial_follow_up")), treatment_duration_years=_number(field("treatment_duration")), specialist_service_required=bool(field("specialist_service_requirement").get("value")) if field("specialist_service_requirement").get("value") else None, stopping_rule=field("stopping_rule").get("value"), annual_price=_number(field("annual_price")), icer=_number(field("icer")), evidence_maturity=field("development_phase").get("value"), raw_record=dict(record))
+        outcome = _historical_outcome(record)
+        case = AppraisalCase(case_id=case_id, asset_name=appraisal.get("technology_name", ""), therapy_area="obesity_weight_management",
+            recommendation_class=outcome.get("recommendation_class"),
+            recommendation_rationale=outcome.get("recommendation_rationale"),
+            restriction_labels=outcome.get("restriction_labels", ()),
+            restriction_components=outcome.get("restriction_components", ()),
+            mechanism=field("mechanism").get("value"), population_text=field("target_population").get("value"), bmi_threshold=_number(field("bmi_threshold")), comorbidities=tuple(x.strip() for x in re.split(r",| or ", str(field("comorbidities").get("value") or "")) if x.strip()), comparator=(str(field("comparator").get("value")),) if field("comparator").get("value") else (), mean_weight_loss_percent=_number(field("mean_weight_loss")), trial_follow_up_weeks=_number(field("trial_follow_up")), treatment_duration_years=_number(field("treatment_duration")), specialist_service_required=bool(field("specialist_service_requirement").get("value")) if field("specialist_service_requirement").get("value") else None, stopping_rule=field("stopping_rule").get("value"), annual_price=_number(field("annual_price")), icer=_number(field("icer")), evidence_maturity=field("development_phase").get("value"), raw_record=dict(record))
         for name in CORE_FIELDS:
             item = field(name)
             provenance = item.get("provenance") or {}

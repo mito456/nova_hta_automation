@@ -109,6 +109,7 @@ class Precedent(FrozenModel):
     case_id: str
     asset_name: str
     recommendation_class: str | None = None
+    recommendation_rationale: str | None = None
     structured_similarity: float = Field(ge=0, le=1)
     semantic_relevance: float = Field(ge=0, le=1)
     source_quality: float = Field(ge=0, le=1)
@@ -121,8 +122,37 @@ class Precedent(FrozenModel):
 
 
 class RetrievalWarning(FrozenModel):
+    """A genuine gap in the *input asset's* evidence base — something a
+    committee would legitimately note as missing/weak (e.g. "Stopping rule is
+    not reported"). Pipeline diagnostics (excluded-passage counts, retrieval
+    statistics, fallback events) do NOT belong here — see RetrievalDiagnostics
+    and hta_predictor.retrieval.warning_kinds."""
+
     category: str
     message: str
+
+
+class RetrievalDiagnostics(FrozenModel):
+    """Internal observability for a single retrieval run.
+
+    NOT evidence and NOT an HTA finding. Nothing in this object may enter
+    reasoning drivers / evidence gaps / restrictions / recommended actions —
+    it exists for developer observability and honest status reporting only
+    (NOVA hardening FIX 1.1 / 1.2 / 3.4). Counts here are actual measured
+    values, never derived as ``queries × top_k``."""
+
+    queries_executed: int = 0
+    candidate_passages_seen: int = 0
+    unique_passages_excluded_post_decision: int = 0
+    final_passages_returned: int = 0
+    passages_dropped_by_dedup_diversity: int = 0
+    diversity_reranking_applied: bool = False
+    semantic_retrieval_used: bool = False
+    keyword_retrieval_used: bool = False
+    fusion_method: str = "none"
+    embedding_provider: str = "unknown"
+    keyword_algorithm: str = "unknown"
+    notes: tuple[str, ...] = ()
 
 
 class RetrievalQuality(FrozenModel):
@@ -145,3 +175,4 @@ class EvidencePacket(FrozenModel):
     retrieved_evidence: tuple[RetrievedEvidence, ...] = ()
     retrieval_warnings: tuple[RetrievalWarning, ...] = ()
     retrieval_quality: RetrievalQuality = Field(default_factory=RetrievalQuality)
+    retrieval_diagnostics: RetrievalDiagnostics = Field(default_factory=RetrievalDiagnostics)

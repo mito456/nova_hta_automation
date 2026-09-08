@@ -4,16 +4,136 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 import hashlib
+import json
 import math
 import re
 from typing import Any, Protocol
 
+from .keyword import BM25Index
 from .models import EvidencePassage
 
 
 class RetrievalStore(Protocol):
     def find_cases(self, filters: Mapping[str, Any], limit: int = 50) -> list[dict[str, Any]]: ...
     def search_evidence(self, query: str, filters: Mapping[str, Any], top_k: int = 10, mode: str = "hybrid") -> list[EvidencePassage]: ...
+
+
+def hashing_embedding(text: str, dimensions: int = 128) -> list[float]:
+    """Create a stable, local vector without a model download or network.
+
+    NOTE: this is a SHA-256 token-hash vector, not a semantic embedding. It is
+    deterministic and offline-safe; callers must report it as
+    ``embedding_provider = "hashing-v1"`` and ``semantic_retrieval_used = False``
+    (NOVA hardening FIX 3.1 / 3.4).
+    """
+    vector = [0.0] * dimensions
+    for token in re.findall(r"[a-z0-9]+", text.lower()):
+        digest = hashlib.sha256(token.encode()).digest()
+        index = int.from_bytes(digest[:4], "big") % dimensions
+        vector[index] += -1.0 if digest[4] & 1 else 1.0
+    norm = math.sqrt(sum(value * value for value in vector)) or 1.0
+    return [value / norm for value in vector]
+
+
+def _dot(a: list[float], b: list[float]) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+def rank_passages(
+    rows: list[dict[str, Any]],
+    query: str,
+    *,
+    mode: str = "hybrid",
+    top_k: int = 10,
+    embed_provider=None,
+    rrf_k: int = 60,
+) -> list[tuple[dict[str, Any], float, dict[str, Any]]]:
+    """Rank candidate passage rows for a query.
+
+    * keyword component: genuine Okapi BM25 (``bm25-okapi``), never token overlap.
+    * vector component: cosine/dot in the active embedding provider's space; the
+      provider says whether that space is semantic.
+    * hybrid: Reciprocal Rank Fusion of the two rankings.
+
+    Returns ``[(row, fused_score, meta)]`` where ``meta`` honestly records what
+    ran (methods, per-signal scores, embedding provider + whether it is
+    semantic).
+    """
+    if not rows:
+        return []
+
+    from .embeddings import get_embedding_provider
+
+    provider = embed_provider or get_embedding_provider()
+    want_keyword = mode in {"keyword", "fts", "bm25", "hybrid"}
+    want_vector = mode in {"vector", "semantic", "embedding", "hybrid"}
+
+    bm25 = BM25Index.build([(str(i), r.get("text", "")) for i, r in enumerate(rows)]) if want_keyword else None
+    bm25_scores = [bm25.score(query, i) if bm25 else 0.0 for i in range(len(rows))]
+
+    vector_scores = [0.0] * len(rows)
+    embeddings_semantic = False
+    if want_vector:
+        try:
+            qv = provider.embed([query])[0]
+        except Exception:  # pragma: no cover - never break retrieval on embed failure
+            qv = hashing_embedding(query)
+            provider = None
+        for i, row in enumerate(rows):
+            if provider is not None and provider.is_semantic:
+                rv = row.get("vector_semantic")
+                if rv is None:
+                    continue  # index has no semantic vectors for this row
+                embeddings_semantic = True
+            else:
+                rv = row.get("vector") or hashing_embedding(row.get("text", ""))
+            vector_scores[i] = _dot(qv, rv)
+
+    keyword_used = want_keyword and any(s > 0 for s in bm25_scores)
+    vector_used = want_vector and any(s != 0 for s in vector_scores)
+
+    def _ranking(scores: list[float]) -> dict[int, int]:
+        order = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
+        return {idx: rank for rank, idx in enumerate(order, 1) if scores[idx] != 0}
+
+    kw_rank = _ranking(bm25_scores) if want_keyword else {}
+    vec_rank = _ranking(vector_scores) if want_vector else {}
+
+    fused: list[tuple[float, int]] = []
+    for i in range(len(rows)):
+        score = 0.0
+        if i in kw_rank:
+            score += 1.0 / (rrf_k + kw_rank[i])
+        if i in vec_rank:
+            score += 1.0 / (rrf_k + vec_rank[i])
+        if score > 0:
+            fused.append((score, i))
+    fused.sort(key=lambda item: (-item[0], str(rows[item[1]].get("chunk_id", item[1]))))
+
+    methods: list[str] = []
+    if want_vector and vector_used:
+        methods.append("semantic" if embeddings_semantic else "vector-hash")
+    if want_keyword and keyword_used:
+        methods.append("bm25")
+
+    provider_name = getattr(provider, "name", "hashing-v1") if provider is not None else "hashing-v1"
+    out: list[tuple[dict[str, Any], float, dict[str, Any]]] = []
+    for fused_score, i in fused[:top_k]:
+        out.append((
+            rows[i],
+            fused_score,
+            {
+                "mode": mode,
+                "methods": list(methods),
+                "bm25_score": bm25_scores[i],
+                "vector_score": vector_scores[i],
+                "keyword_algorithm": "bm25-okapi" if want_keyword else "none",
+                "embedding_provider": provider_name,
+                "embedding_is_semantic": bool(embeddings_semantic),
+                "fusion_method": "rrf" if (want_keyword and want_vector) else "single",
+            },
+        ))
+    return out
 
 
 class MockRetrievalStore:
@@ -39,26 +159,12 @@ class MockRetrievalStore:
         return [case for case in self.cases if self._matches(case, filters)][:limit]
 
     def search_evidence(self, query: str, filters: Mapping[str, Any], top_k: int = 10, mode: str = "hybrid") -> list[EvidencePassage]:
-        terms = set(re.findall(r"[a-z0-9]+", query.lower()))
-        matches = []
-        for passage in self.passages:
-            if not self._matches(passage.__dict__, filters):
-                continue
-            score = len(terms & set(re.findall(r"[a-z0-9]+", passage.text.lower())))
-            if score or not terms:
-                matches.append(EvidencePassage(**{**passage.__dict__, "score": float(score), "retrieval": {"mode": mode, "keyword_score": score}}))
-        return sorted(matches, key=lambda item: (-item.score, item.chunk_id))[:top_k]
-
-
-def hashing_embedding(text: str, dimensions: int = 128) -> list[float]:
-    """Create a stable, local embedding without a model download or network."""
-    vector = [0.0] * dimensions
-    for token in re.findall(r"[a-z0-9]+", text.lower()):
-        digest = hashlib.sha256(token.encode()).digest()
-        index = int.from_bytes(digest[:4], "big") % dimensions
-        vector[index] += -1.0 if digest[4] & 1 else 1.0
-    norm = math.sqrt(sum(value * value for value in vector)) or 1.0
-    return [value / norm for value in vector]
+        rows = [dict(p.__dict__) for p in self.passages if self._matches(p.__dict__, filters)]
+        ranked = rank_passages(rows, query, mode=mode, top_k=top_k)
+        return [
+            EvidencePassage.from_mapping({**row, "score": score, "retrieval": meta})
+            for row, score, meta in ranked
+        ]
 
 
 class LanceRetrievalStore(MockRetrievalStore):
@@ -82,56 +188,39 @@ class LanceRetrievalStore(MockRetrievalStore):
         """Return a table as plain Python rows through the single LanceDB adapter."""
         return self._rows(table)
 
+    @staticmethod
+    def _decode_case_row(row: dict[str, Any]) -> dict[str, Any]:
+        """Undo the JSON-string encoding applied to variable-length list
+        columns at index-build time (NOVA hardening FIX 1.3)."""
+        for field in ("restriction_labels", "restriction_components"):
+            value = row.get(field)
+            if isinstance(value, str):
+                try:
+                    row[field] = json.loads(value)
+                except (json.JSONDecodeError, TypeError):
+                    row[field] = []
+        return row
+
     def find_cases(self, filters: Mapping[str, Any], limit: int = 50) -> list[dict[str, Any]]:
-        rows = self._rows("appraisal_cases")
+        rows = [self._decode_case_row(dict(row)) for row in self._rows("appraisal_cases")]
         return [row for row in rows if self._matches(row, filters)][:limit] or super().find_cases(filters, limit)
 
     def search_evidence(self, query: str, filters: Mapping[str, Any], top_k: int = 10, mode: str = "hybrid") -> list[EvidencePassage]:
         rows = self._rows("evidence_chunks")
         if not rows:
             return super().search_evidence(query, filters, top_k, mode)
-        terms = set(re.findall(r"[a-z0-9]+", query.lower()))
-        scored = []
-        query_vector = hashing_embedding(query)
+        candidates: list[dict[str, Any]] = []
         for row in rows:
             if isinstance(row.get("retrieval"), str):
-                import json
                 try:
                     row["retrieval"] = json.loads(row["retrieval"])
                 except (json.JSONDecodeError, TypeError):
                     row["retrieval"] = {}
+            if self._matches(row, filters):
+                candidates.append(row)
 
-            if not self._matches(row, filters):
-                continue
-            text = row.get("text", "")
-            keyword = len(terms & set(re.findall(r"[a-z0-9]+", text.lower())))
-            embedding = row.get("vector") or hashing_embedding(text)
-            vector = sum(a * b for a, b in zip(query_vector, embedding))
-            if mode in {"keyword", "fts"}:
-                combined = float(keyword)
-                methods = ["fts"]
-            elif mode == "vector":
-                combined = float(vector)
-                methods = ["vector"]
-            else:
-                combined = float(vector + keyword * 0.05)
-                methods = ["vector", "fts"]
-            if combined or not terms:
-                scored.append((-combined, row, vector, keyword, methods))
-        result = []
-        for score, row, vector, keyword, methods in sorted(scored, key=lambda item: (item[0], item[1].get("chunk_id", "")))[:top_k]:
-            result.append(
-                EvidencePassage.from_mapping(
-                    {
-                        **row,
-                        "score": -score,
-                        "retrieval": {
-                            "mode": mode,
-                            "methods": methods,
-                            "vector_score": vector,
-                            "keyword_score": keyword,
-                        },
-                    }
-                )
-            )
-        return result
+        ranked = rank_passages(candidates, query, mode=mode, top_k=top_k)
+        return [
+            EvidencePassage.from_mapping({**row, "score": score, "retrieval": meta})
+            for row, score, meta in ranked
+        ]

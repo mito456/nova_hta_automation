@@ -13,7 +13,7 @@
     "status": "company_provided"
   },
   "bmi_threshold": {
-    "value": 30,
+    "value": 27,
     "unit": "kg/m2",
     "operator": ">=",
     "status": "company_provided"
@@ -27,22 +27,22 @@
     "status": "company_provided"
   },
   "mean_weight_loss": {
-    "value": 20.5,
+    "value": 24.9,
     "unit": "percent",
-    "timepoint": "68 weeks",
+    "timepoint": "72 weeks",
     "status": "company_provided"
   },
   "trial_follow_up": {
-    "value": 68,
+    "value": 72,
     "unit": "weeks",
     "status": "company_provided"
   },
   "safety_profile": {
-    "summary": "Preliminary clinical safety data are available.",
+    "summary": " GI adverse events occurred in 42.8%; discontinuation due to AEs was 6.8% .",
     "status": "preliminary"
   },
   "treatment_duration": {
-    "value": null,
+    "value": 72 ,
     "summary": "Not yet established",
     "status": "company_assumption"
   },
@@ -58,14 +58,14 @@
     "status": "not_available"
   },
   "icer": {
-    "value": null,
+    "value": 22000,
     "currency": "GBP",
     "unit": "per QALY",
     "status": "not_available",
     "validated": false
   },
   "specialist_service_requirement": {
-    "value": null,
+    "value": "yes",
     "status": "not_available"
   },
   "stopping_rule": {

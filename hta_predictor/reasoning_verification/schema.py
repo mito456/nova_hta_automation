@@ -84,6 +84,21 @@ class CheckOrigin(str, Enum):
     COMBINED = "combined"
 
 
+class IssueSeverity(str, Enum):
+    """Materiality of a verification finding (NOVA WS4 PART 9).
+
+    CRITICAL — could materially invalidate the recommendation, a safety/clinical
+    conclusion, or a major restriction.
+    MAJOR    — a real weakness that needs correction but does not invalidate the
+    assessment as a whole.
+    MINOR    — wording, provenance clarity, or a framework/reference-only issue.
+    """
+
+    CRITICAL = "critical"
+    MAJOR = "major"
+    MINOR = "minor"
+
+
 # --------------------------------------------------------------------------
 # Components
 # --------------------------------------------------------------------------
@@ -158,6 +173,14 @@ class VerificationOutput(BaseModel):
         default_factory=list,
         description="Issues serious enough that the WS3 output should not be used as-is.",
     )
+    major_issues: list[str] = Field(
+        default_factory=list,
+        description="Real weaknesses to correct that do not invalidate the whole assessment (NOVA WS4 PART 9).",
+    )
+    minor_issues: list[str] = Field(
+        default_factory=list,
+        description="Wording / provenance-clarity / framework-reference issues (advisory).",
+    )
     support_level_counts: dict[str, int] = Field(
         default_factory=dict,
         description="Tally of claim_checks by SupportLevel value.",
@@ -169,4 +192,14 @@ class VerificationOutput(BaseModel):
     )
     reasoning_model_used: Optional[str] = Field(
         default=None, description="Echoed from ReasoningOutput.model_used — what was verified."
+    )
+    # Provenance / fallback transparency (NOVA PART 11).
+    verifier_provider: Optional[str] = Field(
+        default=None, description="'gemini' | 'mock' — provider that actually produced this verification."
+    )
+    fallback_used: bool = Field(
+        default=False, description="True if the verifier model was not the first in the configured chain."
+    )
+    fallback_reason: Optional[str] = Field(
+        default=None, description="Why the primary verifier model was not used, when fallback_used."
     )

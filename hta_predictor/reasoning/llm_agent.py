@@ -37,6 +37,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .gemini_schema import to_gemini_schema
 from .schema import (
+    DecisionRationale,
+    DomainAssessment,
     Driver,
     EvidenceGap,
     SuggestedRestriction,
@@ -64,6 +66,10 @@ class LLMReasoningPayload(BaseModel):
     suggested_restrictions: list[SuggestedRestriction] = Field(default_factory=list)
     preliminary_recommendation: PreliminaryRecommendation
     reasoning_narrative: str
+    # Calibration + accountability (NOVA WS3). Optional so a partial reply still
+    # validates; the prompt requires them and the agent back-fills if omitted.
+    domain_assessment: Optional[DomainAssessment] = None
+    decision_rationale: Optional[DecisionRationale] = None
 
 
 # ---------------------------------------------------------------------------

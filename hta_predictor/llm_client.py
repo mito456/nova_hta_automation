@@ -72,6 +72,9 @@ class GeminiClient:
     models: tuple[str, ...] = ()
     log_tag: str = "GEMINI"
     last_model_used: str = ""
+    # Fallback transparency (NOVA PART 11): set on every generate_json call.
+    fell_back: bool = False
+    fallback_reason: str = ""
     _client: Any = None
     _temperature: float = 0.1
 
@@ -141,6 +144,9 @@ class GeminiClient:
         chain = list(self.models) or [self.model_id]
         per_model_retries = max(1, GEMINI_MAX_RETRIES)
         last_error: Exception | None = None
+        primary_model = chain[0] if chain else self.model_id
+        self.fell_back = False
+        self.fallback_reason = ""
 
         log.info("[GEMINI] temperature=%s timeout=%ss", self._temperature, timeout)
 
@@ -212,6 +218,12 @@ class GeminiClient:
                     break
 
                 self.last_model_used = model
+                if model != primary_model:
+                    self.fell_back = True
+                    self.fallback_reason = (
+                        f"primary model {primary_model!r} unavailable "
+                        f"({type(last_error).__name__ if last_error else 'unknown'}); served by {model!r}"
+                    )
                 log.info("[GEMINI] SUCCESS")
                 return json.loads(text)
 

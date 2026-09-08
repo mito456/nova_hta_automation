@@ -51,27 +51,46 @@ claim) decide:
 - For precedent claims: is the comparison valid given `precedent_comparison` and \
   the precedents in the packet?
 
+First classify what KIND of statement each claim is, and hold it to the right bar:
+- EVIDENCE-DEPENDENT FACTUAL CLAIM ("the asset achieved X% weight loss") — needs a \
+  cited packet source that actually says so.
+- HTA INFERENCE ("the evidence suggests durability remains uncertain") — a reasoned \
+  interpretation. Judge whether it is reasonable given the packet; do NOT mark it \
+  "unsupported" just because no single source states it verbatim. "partially_supported" \
+  is the normal verdict for a sound inference.
+- PROPOSAL ("consider restricting to a defined subgroup") — a suggestion, not a \
+  historical fact. Check it is labelled as a suggestion and not presented as something \
+  a precedent already did unless a cited precedent did.
+- EVIDENCE GAP ("no validated ICER was identified") — verify from the asset profile / \
+  retrieval context that the information really is absent.
+- REGULATORY / PROCESS / FRAMEWORK REFERENCE (PMG36, a manual chapter, a severity-weight \
+  band, a precedent code such as TA875) — NOT an evidence-dependent factual claim. Do \
+  NOT flag it as unsupported just because it contains a number; only comment if the \
+  reference is used incorrectly.
+
 Assign one `support_level` per claim:
 - "verified" — directly and clearly supported by a cited packet source.
-- "partially_supported" — the gist is supported but it is an inference, is \
-  weakly evidenced, is over-stated, or is only partly backed by the cited source.
-- "unsupported" — no cited packet source actually backs it (including a cited \
-  source that does not exist).
+- "partially_supported" — a sound inference, weakly evidenced, over-stated, or only \
+  partly backed by the cited source.
+- "unsupported" — an evidence-dependent factual claim with no cited packet source that \
+  backs it (including a cited source that does not exist).
 - "contradicted" — a packet source or `precedent_comparison` says the opposite.
-- "unverifiable" — cannot be checked from the packet at all (and give the \
-  reason).
+- "unverifiable" — cannot be checked from the packet at all (and give the reason).
 
 Hard rules:
 - NEVER invent a source. Only cite ids that literally appear in the packet.
-- NEVER invent or infer a number. If a number in the WS3 text is not in the \
-  packet, mark that claim at best "partially_supported" and say which number.
+- Numbers: an evidence-dependent number (a trial result, a price, an ICER) that is not \
+  in the packet makes that claim "partially_supported" at best — say which number. A \
+  number inside a framework/process reference (a manual chapter, a severity multiplier, \
+  a precedent code) is NOT a fabricated fact — do not penalise it.
 - Distinguish inference from direct evidence explicitly in `reason`.
-- If a claim is unsupported, mark it "unsupported" and explain why — do not be \
-  charitable.
 - Only set `required_revision` when the claim genuinely needs to change; give a \
   concrete instruction, not a rewrite of the whole output.
-- Put genuinely serious problems (an invented citation, a contradicted \
-  precedent claim, a fabricated number relied upon) in `critical_issues`.
+- Reserve `critical_issues` for problems that could materially invalidate the \
+  recommendation, a safety/clinical conclusion or a major restriction — an invented \
+  citation, a contradicted precedent claim, a fabricated evidence-dependent number the \
+  recommendation relies on. Keep wording, provenance-clarity and framework-reference \
+  points out of `critical_issues`.
 
 Respond with exactly one JSON object matching the supplied schema. No markdown, \
 no code fences, no prose outside the JSON object.

@@ -66,6 +66,9 @@ class UIAnalysisResult:
     verification_output: VerificationOutput
     index_metadata: dict[str, Any]
     warnings: tuple[str, ...] = field(default_factory=tuple)
+    # Run/provenance metadata (NOVA PART 11). Available to the frontend; not
+    # required in the primary UI.
+    provenance: dict[str, Any] = field(default_factory=dict)
 
 
 def save_upload(filename: str, content: bytes, *, upload_root: Path | str | None = None) -> Path:
@@ -198,8 +201,24 @@ def run_uploaded_analysis(
         "[RUN %s] COMPLETE final_status=%s", run_id, _unwrap(verification.overall_status)
     )
     warnings = tuple(prepared.extraction_notes)
+    requested_mode = "offline" if use_mock_reasoning else "live"
+    provenance = {
+        "run_id": run_id,
+        "requested_mode": requested_mode,
+        "actual_reasoning_provider": getattr(reasoning, "reasoning_provider", None)
+        or ("mock" if reasoning.model_used == "mock" else "gemini"),
+        "actual_reasoning_model": reasoning.model_used,
+        "actual_verification_provider": getattr(verification, "verifier_provider", None)
+        or ("mock" if verification.verifier_model_used == "mock" else "gemini"),
+        "actual_verification_model": verification.verifier_model_used,
+        "fallback_used": bool(getattr(reasoning, "fallback_used", False))
+        or bool(getattr(verification, "fallback_used", False)),
+        "fallback_reason": getattr(reasoning, "fallback_reason", None)
+        or getattr(verification, "fallback_reason", None),
+    }
+    log.info("[RUN %s] provenance=%s", run_id, provenance)
     return UIAnalysisResult(
-        prepared, packet, reasoning, verification, index_metadata, warnings
+        prepared, packet, reasoning, verification, index_metadata, warnings, provenance
     )
 
 

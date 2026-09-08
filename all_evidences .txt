@@ -1,0 +1,1292 @@
+[
+0:{
+"rank":1
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"text":"Discontinue at 16 weeks if less than 5% of initial body weight lost; otherwise continue as long as clinical benefit is observed. The committee concluded treatment would be long-term or recurrent for many people"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Naltrexone–bupropion (TA494)/History/Draft Guidance/Appraisal consultation document large.pdf"
+"document_id":"2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c"
+"document_type":"company_submission_document_b"
+"source_role":"marketing_authorisation"
+"section":"submission"
+"page_start":95
+"page_end":95
+"case_id":"TA494"
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.24618298745946735
+"keyword_score":4
+}
+"driver_tags":[
+0:"treatment_duration"
+]
+}
+1:{
+"rank":2
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+"case_id":"TA875"
+"text":"Weight regain after stopping treatment is modelled; the ICER is sensitive to the rate, with rapid BMI increase treated as an extreme scenario requiring >15% BMI gain within a year of stopping"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/appraisal-consultation-committee-papers-pdf-11381311261.pdf"
+"document_id":"de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":157
+"page_end":157
+"case_id":"TA875"
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.18257418274879456
+"keyword_score":1
+}
+"driver_tags":[
+0:"weight_regain_assumption"
+]
+}
+2:{
+"rank":3
+"chunk_id":"chunk-6f0e0c1b7629385cc732781f"
+"case_id":"TA875"
+"text":"Standard management without semaglutide (reduced-calorie diet and increased physical activity); liraglutide for the TA664-eligible subgroup; orlistat (prescription dose)"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/appraisal-consultation-committee-papers-pdf-11381311261.pdf"
+"document_id":"de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":15
+"page_end":15
+"case_id":"TA875"
+"chunk_id":"chunk-6f0e0c1b7629385cc732781f"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.19999999760523968
+"keyword_score":0
+}
+"driver_tags":[
+0:"comparator"
+]
+}
+3:{
+"rank":4
+"chunk_id":"chunk-0dbbd5034d7936655b57c75b"
+"case_id":"TA1026"
+"text":"Phase 3 (SURMOUNT-1)"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Tirzepatide (TA1026)/Evidence/appraisal-consultation-committee-papers-pdf-13613614237.pdf"
+"document_id":"cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":79
+"page_end":79
+"case_id":"TA1026"
+"chunk_id":"chunk-0dbbd5034d7936655b57c75b"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.8944271909999159
+"keyword_score":4
+}
+"driver_tags":[
+0:"development_phase"
+]
+}
+4:{
+"rank":5
+"chunk_id":"chunk-ddaa1cda1b45d58869c4181f"
+"case_id":"TA664"
+"text":"Phase 3a (SCALE programme); pivotal trial 1839"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Liraglutide (TA664)/Evidence/appraisal-consultation-committee-papers-pdf-8952596893.pdf"
+"document_id":"50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":36
+"page_end":36
+"case_id":"TA664"
+"chunk_id":"chunk-ddaa1cda1b45d58869c4181f"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.29814240588530777
+"keyword_score":1
+}
+"driver_tags":[
+0:"development_phase"
+]
+}
+5:{
+"rank":6
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"text":"Prescribed in secondary care by a specialist multidisciplinary tier 3 weight management service"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/History/Invitation to participate/final-scope.pdf"
+"document_id":"1a176817ec616c97605c150b2b85bb97d9243472fb6eebb45d1bc0493e206c08"
+"document_type":"final_scope"
+"source_role":"scope"
+"section":"scoping"
+"page_start":2
+"page_end":2
+"case_id":"TA875"
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.19611613498407293
+"keyword_score":1
+}
+"driver_tags":[
+0:"specialist_service_requirement"
+]
+}
+6:{
+"rank":7
+"chunk_id":"chunk-a5ea7eaee31e0011e0856e5c"
+"case_id":"TA1026"
+"text":"Finally, heterogeneity of study design, patient baseline characteristics and placebo response were assessed for the remaining studies;"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Tirzepatide (TA1026)/Evidence/appraisal-consultation-committee-papers-pdf-13613614237.pdf"
+"document_id":"cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":79
+"page_end":79
+"case_id":"TA1026"
+"chunk_id":"chunk-a5ea7eaee31e0011e0856e5c"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.09901475262037024
+"keyword_score":1
+}
+"driver_tags":[
+0:"safety_profile"
+]
+}
+7:{
+"rank":8
+"chunk_id":"chunk-2687d6694ed9a1e8f8751c63"
+"case_id":"TA1152"
+"text":"Outcomes reported to Year 2 (Week 104); SELECT ran to cardiovascular event accrual"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/Evidence/committee-papers-pdf-15676237117.pdf"
+"document_id":"c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":85
+"page_end":85
+"case_id":"TA1152"
+"chunk_id":"chunk-2687d6694ed9a1e8f8751c63"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.2480694689834801
+"keyword_score":2
+}
+"driver_tags":[
+0:"trial_follow_up"
+]
+}
+]
+
+all evidence {
+"request_id":"9d17dcab-4d64-4550-9dcd-f658416a0d91"
+"created_at":"2026-09-03T09:06:26.923544Z"
+"knowledge_base":{
+"version":"local-v1"
+"backend":"LanceDB"
+"case_table":"appraisal_cases"
+"evidence_table":"evidence_chunks"
+"embedding_model":"hashing-v1"
+"schema_version":"1.0"
+}
+"asset":{
+"asset_name":"Project ABC-123"
+"development_phase":{
+"value":"Phase III"
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+}
+"mechanism":{
+"value":"GLP-1/GIP dual receptor agonist"
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+}
+"target_population":{
+"value":"Adults with obesity"
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+}
+"bmi_threshold":{
+"value":30
+"unit":"kg/m2"
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+"operator":">="
+}
+"comorbidities":{
+"value":"At least one weight-related comorbidity"
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+}
+"comparator":{
+"value":"Standard management"
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+}
+"mean_weight_loss":{
+"value":20.5
+"unit":"percent"
+"timepoint":"68 weeks"
+"summary":NULL
+"status":"company_provided"
+"operator":NULL
+}
+"trial_follow_up":{
+"value":68
+"unit":"weeks"
+"timepoint":NULL
+"summary":NULL
+"status":"company_provided"
+"operator":NULL
+}
+"safety_profile":{
+"value":NULL
+"unit":NULL
+"timepoint":NULL
+"summary":"Preliminary clinical safety data are available."
+"status":"preliminary"
+}
+"treatment_duration":{
+"value":NULL
+"unit":NULL
+"timepoint":NULL
+"summary":"Not yet established"
+"status":"company_assumption"
+"operator":NULL
+}
+"weight_regain_assumption":{
+"value":"Long-term weight maintenance after discontinuation is uncertain."
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"company_assumption"
+}
+"annual_price":{
+"minimum":NULL
+"maximum":NULL
+"currency":"GBP"
+"unit":"per patient per year"
+"status":"not_available"
+}
+"icer":{
+"value":NULL
+"currency":"GBP"
+"unit":"per QALY"
+"status":"not_available"
+"validated":false
+}
+"specialist_service_requirement":{
+"value":NULL
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"not_available"
+}
+"stopping_rule":{
+"value":NULL
+"unit":NULL
+"timepoint":NULL
+"summary":NULL
+"status":"not_available"
+}
+}
+"retrieval_queries":[
+0:{
+"query":"Adults with obesity GLP-1/GIP dual receptor agonist"
+"query_type":"precedent"
+"fields":[
+0:"target_population"
+1:"mechanism"
+]
+}
+1:{
+"query":"weight regain treatment discontinuation long-term follow-up"
+"query_type":"durability"
+"fields":[
+0:"weight_regain_assumption"
+1:"trial_follow_up"
+]
+}
+2:{
+"query":"treatment duration stopping rules response thresholds"
+"query_type":"treatment_duration"
+"fields":[
+0:"treatment_duration"
+1:"stopping_rule"
+]
+}
+3:{
+"query":"comparator relevance indirect treatment comparison"
+"query_type":"comparator"
+"fields":[
+0:"comparator"
+]
+}
+4:{
+"query":"long-term safety cardiovascular outcomes"
+"query_type":"safety"
+"fields":[
+0:"safety_profile"
+]
+}
+5:{
+"query":"Tirzepatide Phase 3 (SURMOUNT-1)"
+"query_type":"precedent"
+"fields":[
+0:"precedent_difference"
+]
+}
+6:{
+"query":"Semaglutide Phase III"
+"query_type":"precedent"
+"fields":[
+0:"precedent_difference"
+]
+}
+7:{
+"query":"Semaglutide (cardiovascular) Phase 3 (SELECT, multinational randomised double-blind placebo-controlled)"
+"query_type":"precedent"
+"fields":[
+0:"precedent_difference"
+]
+}
+]
+"precedents":[
+0:{
+"rank":1
+"case_id":"TA1026"
+"asset_name":"Tirzepatide"
+"recommendation_class":NULL
+"structured_similarity":0.3032405865739199
+"semantic_relevance":0.3032405865739199
+"source_quality":0.8926666666666667
+"final_retrieval_score":0.3032405865739199
+"feature_similarity":{
+"population":0.09090909090909091
+"clinical":0.8571428571428571
+"comparator":0.07692307692307693
+"economic":0
+"duration":0.9444444444444444
+"evidence_maturity":0.2
+}
+"matching_features":[
+0:"clinical"
+1:"duration"
+]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"source_references":[]
+}
+1:{
+"rank":2
+"case_id":"TA875"
+"asset_name":"Semaglutide"
+"recommendation_class":NULL
+"structured_similarity":0.2914285714285714
+"semantic_relevance":0.2914285714285714
+"source_quality":0.9226666666666666
+"final_retrieval_score":0.2914285714285714
+"feature_similarity":{
+"population":0.1
+"clinical":0.14285714285714285
+"comparator":0.1
+"duration":1
+"evidence_maturity":1
+}
+"matching_features":[
+0:"duration"
+1:"evidence_maturity"
+]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"source_references":[]
+}
+2:{
+"rank":3
+"case_id":"TA1152"
+"asset_name":"Semaglutide (cardiovascular)"
+"recommendation_class":NULL
+"structured_similarity":0.13278727445394112
+"semantic_relevance":0.13278727445394112
+"source_quality":0.8859999999999999
+"final_retrieval_score":0.13278727445394112
+"feature_similarity":{
+"population":0.08333333333333333
+"clinical":0.2222222222222222
+"comparator":0.07692307692307693
+"economic":0
+"duration":0.6538461538461539
+"evidence_maturity":0.1
+}
+"matching_features":[]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"source_references":[]
+}
+3:{
+"rank":4
+"case_id":"TA494"
+"asset_name":"Naltrexone-bupropion"
+"recommendation_class":NULL
+"structured_similarity":0.10666781332416006
+"semantic_relevance":0.10666781332416006
+"source_quality":0.9079999999999999
+"final_retrieval_score":0.10666781332416006
+"feature_similarity":{
+"population":0.05263157894736842
+"clinical":0
+"comparator":0.1111111111111111
+"economic":0
+"duration":0.8235294117647058
+"evidence_maturity":0.25
+}
+"matching_features":[
+0:"duration"
+]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"source_references":[]
+}
+4:{
+"rank":5
+"case_id":"TA664"
+"asset_name":"Liraglutide"
+"recommendation_class":NULL
+"structured_similarity":0.09188963210702342
+"semantic_relevance":0.09188963210702342
+"source_quality":0.8926666666666666
+"final_retrieval_score":0.09188963210702342
+"feature_similarity":{
+"population":0.08695652173913043
+"clinical":0.13333333333333333
+"comparator":0
+"economic":0
+"duration":0.4358974358974359
+"evidence_maturity":0.125
+}
+"matching_features":[]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"source_references":[]
+}
+]
+"retrieved_evidence":[
+0:{
+"rank":1
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"text":"Discontinue at 16 weeks if less than 5% of initial body weight lost; otherwise continue as long as clinical benefit is observed. The committee concluded treatment would be long-term or recurrent for many people"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Naltrexone–bupropion (TA494)/History/Draft Guidance/Appraisal consultation document large.pdf"
+"document_id":"2be4f2ed4d63d9001e93ae21d6dacd93891a00e9b6d29a1582704beb76afe12c"
+"document_type":"company_submission_document_b"
+"source_role":"marketing_authorisation"
+"section":"submission"
+"page_start":95
+"page_end":95
+"case_id":"TA494"
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.24618298745946735
+"keyword_score":4
+}
+"driver_tags":[
+0:"treatment_duration"
+]
+}
+1:{
+"rank":2
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+"case_id":"TA875"
+"text":"Weight regain after stopping treatment is modelled; the ICER is sensitive to the rate, with rapid BMI increase treated as an extreme scenario requiring >15% BMI gain within a year of stopping"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/appraisal-consultation-committee-papers-pdf-11381311261.pdf"
+"document_id":"de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":157
+"page_end":157
+"case_id":"TA875"
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.18257418274879456
+"keyword_score":1
+}
+"driver_tags":[
+0:"weight_regain_assumption"
+]
+}
+2:{
+"rank":3
+"chunk_id":"chunk-6f0e0c1b7629385cc732781f"
+"case_id":"TA875"
+"text":"Standard management without semaglutide (reduced-calorie diet and increased physical activity); liraglutide for the TA664-eligible subgroup; orlistat (prescription dose)"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/Evidence/appraisal-consultation-committee-papers-pdf-11381311261.pdf"
+"document_id":"de6313da54879fa5dd28cb52ec82049423c8b4f015aa0c70c39516e533d9ada7"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":15
+"page_end":15
+"case_id":"TA875"
+"chunk_id":"chunk-6f0e0c1b7629385cc732781f"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.19999999760523968
+"keyword_score":0
+}
+"driver_tags":[
+0:"comparator"
+]
+}
+3:{
+"rank":4
+"chunk_id":"chunk-0dbbd5034d7936655b57c75b"
+"case_id":"TA1026"
+"text":"Phase 3 (SURMOUNT-1)"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Tirzepatide (TA1026)/Evidence/appraisal-consultation-committee-papers-pdf-13613614237.pdf"
+"document_id":"cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":79
+"page_end":79
+"case_id":"TA1026"
+"chunk_id":"chunk-0dbbd5034d7936655b57c75b"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.8944271909999159
+"keyword_score":4
+}
+"driver_tags":[
+0:"development_phase"
+]
+}
+4:{
+"rank":5
+"chunk_id":"chunk-ddaa1cda1b45d58869c4181f"
+"case_id":"TA664"
+"text":"Phase 3a (SCALE programme); pivotal trial 1839"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Liraglutide (TA664)/Evidence/appraisal-consultation-committee-papers-pdf-8952596893.pdf"
+"document_id":"50818c693c6769290ee430dc167d124c82ae67654cc31455f144d6118c3fbb9a"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":36
+"page_end":36
+"case_id":"TA664"
+"chunk_id":"chunk-ddaa1cda1b45d58869c4181f"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.29814240588530777
+"keyword_score":1
+}
+"driver_tags":[
+0:"development_phase"
+]
+}
+5:{
+"rank":6
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"text":"Prescribed in secondary care by a specialist multidisciplinary tier 3 weight management service"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide (TA875)/History/Invitation to participate/final-scope.pdf"
+"document_id":"1a176817ec616c97605c150b2b85bb97d9243472fb6eebb45d1bc0493e206c08"
+"document_type":"final_scope"
+"source_role":"scope"
+"section":"scoping"
+"page_start":2
+"page_end":2
+"case_id":"TA875"
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.19611613498407293
+"keyword_score":1
+}
+"driver_tags":[
+0:"specialist_service_requirement"
+]
+}
+6:{
+"rank":7
+"chunk_id":"chunk-a5ea7eaee31e0011e0856e5c"
+"case_id":"TA1026"
+"text":"Finally, heterogeneity of study design, patient baseline characteristics and placebo response were assessed for the remaining studies;"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Tirzepatide (TA1026)/Evidence/appraisal-consultation-committee-papers-pdf-13613614237.pdf"
+"document_id":"cfecee1ce4972a3a6faac760aab3ae9d00d9385a1765f1f33e1b7789074e3e2c"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":79
+"page_end":79
+"case_id":"TA1026"
+"chunk_id":"chunk-a5ea7eaee31e0011e0856e5c"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.09901475262037024
+"keyword_score":1
+}
+"driver_tags":[
+0:"safety_profile"
+]
+}
+7:{
+"rank":8
+"chunk_id":"chunk-2687d6694ed9a1e8f8751c63"
+"case_id":"TA1152"
+"text":"Outcomes reported to Year 2 (Week 104); SELECT ran to cardiovascular event accrual"
+"source":{
+"source_file":"Technology appraisal guidance/Published/Semaglutide for cardiovascular (TA1152)/Evidence/committee-papers-pdf-15676237117.pdf"
+"document_id":"c29ddfd0549af7b9b29650dc5678d0273010ef558741619a1252adbe935abb3f"
+"document_type":"company_submission_document_b"
+"source_role":"company"
+"section":"submission"
+"page_start":85
+"page_end":85
+"case_id":"TA1152"
+"chunk_id":"chunk-2687d6694ed9a1e8f8751c63"
+}
+"retrieval":{
+"mode":"hybrid"
+"methods":[
+0:"vector"
+1:"fts"
+]
+"vector_score":0.2480694689834801
+"keyword_score":2
+}
+"driver_tags":[
+0:"trial_follow_up"
+]
+}
+]
+"retrieval_warnings":[
+0:{
+"category":"UNVALIDATED_ICER"
+"message":"ICER is unavailable or unvalidated for the input asset"
+}
+1:{
+"category":"MISSING_STOPPING_RULE"
+"message":"Stopping rule is not reported for the input asset"
+}
+2:{
+"category":"MISSING_SPECIALIST_SERVICE_REQUIREMENT"
+"message":"Specialist service requirement is not reported"
+}
+3:{
+"category":"POST_DECISION_CONTENT_EXCLUDED"
+"message":"Excluded 80 post-decision passages"
+}
+]
+"retrieval_quality":{
+"cases_returned":5
+"passages_returned":8
+"case_diversity_applied":true
+"deduplication_applied":true
+"provenance_complete":true
+"hybrid_search_status":"complete"
+"excluded_post_decision":80
+}
+}
+reasoning output
+{
+"request_id":"9d17dcab-4d64-4550-9dcd-f658416a0d91"
+"precedent_comparison":{
+"closest_precedent_case_id":"TA1026"
+"closest_precedent_asset_name":"Tirzepatide"
+"similarity_score":0.3032405865739199
+"similarities":[
+0:"clinical"
+1:"duration"
+]
+"differences":[
+0:"Durability evidence is less mature or unavailable"
+]
+"historical_restrictions":[]
+"other_precedents_considered":[
+0:"TA875"
+1:"TA1152"
+2:"TA494"
+3:"TA664"
+]
+}
+"positive_drivers":[
+0:{
+"driver":"High reported mean weight loss efficacy"
+"importance":"high"
+"evidence_status":"reported"
+"rationale":"The asset profile reports a mean weight loss of 20.5% at 68 weeks, which represents a strong clinical efficacy signal for the target population of adults with obesity."
+"sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: mean_weight_loss"
+}
+]
+}
+1:{
+"driver":"Dual GLP-1/GIP receptor agonist mechanism"
+"importance":"medium"
+"evidence_status":"reported"
+"rationale":"The mechanism of action is a dual GLP-1/GIP receptor agonist, which is clinically comparable to Tirzepatide (TA1026), the closest historical precedent."
+"sources":[
+0:{
+"chunk_id":NULL
+"case_id":"TA1026"
+"note":"asset profile field: mechanism"
+}
+]
+}
+]
+"negative_drivers":[
+0:{
+"driver":"Uncertain long-term weight maintenance after discontinuation"
+"importance":"high"
+"evidence_status":"assumed"
+"rationale":"The company assumes that long-term weight maintenance after discontinuation is uncertain. In precedents like Semaglutide (TA875), cost-effectiveness was highly sensitive to the rate of weight regain, making this a critical negative driver."
+"sources":[
+0:{
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+"case_id":"TA875"
+"note":"asset profile field: weight_regain_assumption"
+}
+]
+}
+1:{
+"driver":"Unestablished treatment duration"
+"importance":"medium"
+"evidence_status":"assumed"
+"rationale":"The treatment duration is currently unestablished and based on company assumptions, which increases uncertainty regarding the long-term cost-effectiveness and budget impact."
+"sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: treatment_duration"
+}
+]
+}
+]
+"evidence_gaps":[
+0:{
+"gap":"Missing cost-effectiveness evidence (ICER) and annual price"
+"status":"missing"
+"importance":"high"
+"likely_impact":"Without a validated ICER or annual price, the committee cannot assess whether the technology represents a cost-effective use of NHS resources, preventing any positive recommendation."
+"recommended_action":"The company must submit a robust cost-effectiveness model with a validated ICER and a proposed annual price."
+"sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: icer"
+}
+1:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: annual_price"
+}
+]
+}
+1:{
+"gap":"Missing clinical stopping rule"
+"status":"missing"
+"importance":"medium"
+"likely_impact":"The absence of a stopping rule increases uncertainty about real-world cost-effectiveness, as committees rely on stopping rules (e.g., TA494) to limit treatment in non-responders."
+"recommended_action":"Define a clinical stopping rule based on early weight loss response (e.g., at 16 weeks) to align with historical precedents."
+"sources":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"asset profile field: stopping_rule"
+}
+]
+}
+2:{
+"gap":"Missing specialist service requirement details"
+"status":"missing"
+"importance":"medium"
+"likely_impact":"Without defined service requirements, the resource impact on the NHS is highly uncertain, especially since precedents like Semaglutide (TA875) require specialist tier 3 service prescription."
+"recommended_action":"Clarify the service delivery model and whether prescription will be restricted to specialist multidisciplinary weight management services."
+"sources":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"asset profile field: specialist_service_requirement"
+}
+]
+}
+]
+"suggested_restrictions":[
+0:{
+"restriction":"Prescription restricted to specialist multidisciplinary tier 3 weight management services"
+"historical_basis":"Directly modeled on the restriction applied to Semaglutide in TA875."
+"inference_status":"pattern_inferred"
+"sources":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"specialist service requirement"
+}
+]
+}
+1:{
+"restriction":"Discontinuation of treatment if less than 5% of initial body weight is lost at 16 weeks"
+"historical_basis":"Based on the stopping rule applied to Naltrexone-bupropion in TA494."
+"inference_status":"pattern_inferred"
+"sources":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"stopping rule"
+}
+]
+}
+]
+"preliminary_recommendation":{
+"category":"uncertain_insufficient_evidence"
+"rationale":"Although Project ABC-123 demonstrates strong clinical efficacy with 20.5% mean weight loss at 68 weeks, there is currently no cost-effectiveness evidence (ICER is not available), no annual price, and key parameters such as treatment duration, stopping rules, and specialist service requirements are missing or unestablished. Therefore, the evidence base is insufficient to support a recommendation at this stage."
+"confidence":"low"
+"severity_modifier":{
+"weight":"not_assessed"
+"rationale":"The evidence packet does not contain sufficient clinical or QALY shortfall data to assess whether a severity modifier under PMG36 Chapter 6 is applicable."
+"sources":[]
+}
+"disclaimer":"This is a preliminary assessment based on a prototype pipeline and does not constitute official NICE guidance."
+}
+"reasoning_narrative":"Project ABC-123 is a GLP-1/GIP dual receptor agonist in Phase III development for adults with obesity. The primary positive driver is its high reported clinical efficacy, with a mean weight loss of 20.5% at 68 weeks. This profile is highly comparable to Tirzepatide (TA1026), which is the closest historical precedent. However, significant uncertainties remain. The treatment duration is not yet established, and long-term weight maintenance after discontinuation is highly uncertain. In historical precedents like Semaglutide (TA875), cost-effectiveness was highly sensitive to the rate of weight regain after stopping treatment. Crucially, there is a complete absence of economic evidence, including a validated ICER and annual price, as well as missing details on stopping rules and specialist service requirements. Under PMG36, when multiple closely comparable precedents exist (such as Tirzepatide and Semaglutide), the committee may consider comparative cost-effectiveness when choosing between similar technologies. Given the lack of cost-effectiveness data and the high uncertainty surrounding long-term durability and service delivery, the preliminary recommendation is 'uncertain_insufficient_evidence'. To resolve these gaps, the company must provide a robust cost-effectiveness model incorporating realistic weight regain assumptions, a proposed price, and clear clinical stopping rules."
+"generated_by":"workstream3.ReasoningAgent"
+"model_used":"gemini-3.5-flash"
+
+
+verification output
+{
+"request_id":"9d17dcab-4d64-4550-9dcd-f658416a0d91"
+"claim_checks":[
+0:{
+"claim":"High reported mean weight loss efficacy of 20.5% at 68 weeks"
+"claim_type":"positive_driver"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: mean_weight_loss"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: mean_weight_loss"
+}
+]
+"reason":"The asset profile directly reports a mean weight loss of 20.5% at 68 weeks."
+"required_revision":NULL
+"origin":"llm"
+}
+1:{
+"claim":"Dual GLP-1/GIP receptor agonist mechanism comparable to Tirzepatide (TA1026)"
+"claim_type":"positive_driver"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":NULL
+"case_id":"TA1026"
+"note":"asset profile field: mechanism"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":NULL
+"case_id":"TA1026"
+"note":"asset profile field: mechanism"
+}
+]
+"reason":"The asset profile confirms the mechanism is a GLP-1/GIP dual receptor agonist, and TA1026 is Tirzepatide."
+"required_revision":NULL
+"origin":"llm"
+}
+2:{
+"claim":"Uncertain long-term weight maintenance after discontinuation, with cost-effectiveness in TA875 being highly sensitive to weight regain rate"
+"claim_type":"negative_driver"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+"case_id":"TA875"
+"note":"asset profile field: weight_regain_assumption"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":"chunk-d1f1002dc0eb54ebac21cb84"
+"case_id":"TA875"
+"note":"asset profile field: weight_regain_assumption"
+}
+]
+"reason":"The asset profile notes that long-term weight maintenance after discontinuation is uncertain, and chunk-d1f1002dc0eb54ebac21cb84 confirms that the ICER for TA875 is sensitive to the rate of weight regain."
+"required_revision":NULL
+"origin":"llm"
+}
+3:{
+"claim":"Unestablished treatment duration based on company assumptions"
+"claim_type":"negative_driver"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: treatment_duration"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: treatment_duration"
+}
+]
+"reason":"The asset profile confirms that the treatment duration is not yet established and is a company assumption."
+"required_revision":NULL
+"origin":"llm"
+}
+4:{
+"claim":"Missing cost-effectiveness evidence (ICER) and annual price"
+"claim_type":"evidence_gap"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: icer"
+}
+1:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: annual_price"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: icer"
+}
+1:{
+"chunk_id":NULL
+"case_id":NULL
+"note":"asset profile field: annual_price"
+}
+]
+"reason":"The asset profile confirms that both the ICER and annual price are not available."
+"required_revision":NULL
+"origin":"llm"
+}
+5:{
+"claim":"Missing clinical stopping rule, whereas precedents like TA494 rely on stopping rules to limit treatment in non-responders"
+"claim_type":"evidence_gap"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"asset profile field: stopping_rule"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"asset profile field: stopping_rule"
+}
+]
+"reason":"The asset profile confirms the stopping rule is not available, and chunk-8994818a720ba61dd8b43333 confirms TA494 had a stopping rule at 16 weeks."
+"required_revision":NULL
+"origin":"llm"
+}
+6:{
+"claim":"Missing specialist service requirement details, whereas precedents like TA875 require specialist tier 3 service prescription"
+"claim_type":"evidence_gap"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"asset profile field: specialist_service_requirement"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"asset profile field: specialist_service_requirement"
+}
+]
+"reason":"The asset profile confirms the specialist service requirement is not available, and chunk-0aded48e9f219936ac8efd5e confirms TA875 required prescription by a specialist multidisciplinary tier 3 weight management service."
+"required_revision":NULL
+"origin":"llm"
+}
+7:{
+"claim":"Prescription restricted to specialist multidisciplinary tier 3 weight management services based on TA875"
+"claim_type":"suggested_restriction"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"specialist service requirement"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":"chunk-0aded48e9f219936ac8efd5e"
+"case_id":"TA875"
+"note":"specialist service requirement"
+}
+]
+"reason":"Directly supported by chunk-0aded48e9f219936ac8efd5e which details this restriction for Semaglutide (TA875)."
+"required_revision":NULL
+"origin":"llm"
+}
+8:{
+"claim":"Discontinuation of treatment if less than 5% of initial body weight is lost at 16 weeks based on TA494"
+"claim_type":"suggested_restriction"
+"support_level":"verified"
+"supported":true
+"cited_sources":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"stopping rule"
+}
+]
+"checked_against":[
+0:{
+"chunk_id":"chunk-8994818a720ba61dd8b43333"
+"case_id":"TA494"
+"note":"stopping rule"
+}
+]
+"reason":"Directly supported by chunk-8994818a720ba61dd8b43333 which details this stopping rule for Naltrexone-bupropion (TA494)."
+"required_revision":NULL
+"origin":"llm"
+}
+9:{
+"claim":"Preliminary recommendation of uncertain_insufficient_evidence due to missing cost-effectiveness evidence and unestablished parameters"
+"claim_type":"preliminary_recommendation"
+"support_level":"verified"
+"supported":true
+"cited_sources":[]
+"checked_against":[]
+"reason":"The recommendation is logically derived from the verified evidence gaps (missing ICER, annual price, stopping rules, and specialist service requirements) in the asset profile."
+"required_revision":NULL
+"origin":"llm"
+}
+10:{
+"claim":"Severity modifier is not assessed due to lack of clinical or QALY shortfall data"
+"claim_type":"severity_modifier"
+"support_level":"verified"
+"supported":true
+"cited_sources":[]
+"checked_against":[]
+"reason":"The evidence packet contains no QALY shortfall or severity modifier data, making this assessment correct."
+"required_revision":NULL
+"origin":"llm"
+}
+11:{
+"claim":"Reasoning narrative summarizing the clinical efficacy, comparability to Tirzepatide, uncertainties around weight regain and duration, and missing economic evidence"
+"claim_type":"reasoning_narrative"
+"support_level":"verified"
+"supported":true
+"cited_sources":[]
+"checked_against":[]
+"reason":"The narrative accurately synthesizes the verified facts from the asset profile and the retrieved evidence chunks."
+"required_revision":NULL
+"origin":"llm"
+}
+]
+"deterministic_checks":[
+0:{
+"name":"cited_sources_resolve"
+"passed":true
+"detail":"All WS3 source citations resolve to the EvidencePacket."
+"offending_items":[]
+}
+1:{
+"name":"numeric_claims_traceable"
+"passed":true
+"detail":"Every material number in the WS3 reasoning traces to the EvidencePacket."
+"offending_items":[]
+}
+2:{
+"name":"precedent_comparison_consistent"
+"passed":true
+"detail":"The authoritative precedent_comparison matches the one recomputed from the packet."
+"offending_items":[]
+}
+3:{
+"name":"required_fields_present"
+"passed":true
+"detail":"All required WS3 fields are present."
+"offending_items":[]
+}
+4:{
+"name":"evidence_packet_not_mutated"
+"passed":true
+"detail":"EvidencePacket is unchanged after verification."
+"offending_items":[]
+}
+5:{
+"name":"reasoning_output_not_mutated"
+"passed":true
+"detail":"ReasoningOutput is unchanged after verification."
+"offending_items":[]
+}
+6:{
+"name":"precedent_comparison_not_mutated"
+"passed":true
+"detail":"Authoritative precedent_comparison is unchanged."
+"offending_items":[]
+}
+]
+"overall_status":"verified"
+"verification_summary":"Overall status: verified. 12 claim checks (12 verified). Deterministic checks: 7/7 passed. 0 critical issue(s)."
+"critical_issues":[]
+"support_level_counts":{
+"verified":12
+"partially_supported":0
+"unsupported":0
+"contradicted":0
+"unverifiable":0
+}
+"verified_at":"2026-09-03T09:11:28.203568+00:00"
+"generated_by":"reasoning_verification.ReasoningVerifier"
+"verifier_model_used":"gemini-3.5-flash"
+"reasoning_model_used":"gemini-3.5-flash"
